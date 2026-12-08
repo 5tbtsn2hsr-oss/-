@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>가전 · 가구 체크리스트</title>
+<style>
+  :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-sub: #F3EDE4;
+    --text: #2C2623;
+    --text-sub: #786D65;
+    --text-muted: #A49990;
+    --border: #E8DFD3;
+    --accent: #A06B54;
+    --accent-soft: #F5EAE4;
+    --done: #5F8267;
+    --done-soft: #E8F0EA;
+    --tip: #8B6F47;
+    --tip-soft: #F7F1E5;
+    --warn: #C45B4B;
+    --shadow: 0 2px 12px rgba(44, 38, 35, 0.05);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181513;
+      --surface: #231F1C;
+      --surface-sub: #2E2824;
+      --text: #F2EDE6;
+      --text-sub: #B5AAA0;
+      --text-muted: #7B7169;
+      --border: #36302B;
+      --accent: #D79683;
+      --accent-soft: #382722;
+      --done: #7FA788;
+      --done-soft: #223025;
+      --tip: #D9B782;
+      --tip-soft: #332B1E;
+      --warn: #E27D6D;
+      --shadow: 0 2px 14px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 14px calc(38px + env(safe-area-inset-bottom));
+  }
+
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+  }
+  .hero-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 22px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.02em;
+  }
+  .hero-sub { font-size: 13px; color: var(--text-sub); margin: 0; }
+  .stat-pill { text-align: right; flex-shrink: 0; }
+  .stat-pct {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.1;
+  }
+  .stat-cnt { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+
+  .sum-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border);
+    font-size: 13px;
+  }
+  .sum-bar strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px; color: var(--done);
+  }
+
+  .progress-track {
+    width: 100%; height: 8px; background: var(--surface-sub);
+    border-radius: 999px; overflow: hidden; margin-top: 10px;
+  }
+  .progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--done));
+    border-radius: 999px; transition: width 0.3s ease;
+  }
+
+  .cat-tabs {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;
+  }
+  .cat-tab {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-sub);
+    font-family: inherit; font-size: 13px; font-weight: 700;
+    padding: 10px 6px; border-radius: 14px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .cat-tab small {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; opacity: 0.8;
+  }
+  .cat-tab.active {
+    background: var(--text); color: var(--bg); border-color: var(--text);
+  }
+
+  .controls {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;
+  }
+  .seg {
+    display: inline-flex; background: var(--surface-sub); padding: 3px; border-radius: 12px; gap: 2px;
+  }
+  .seg button {
+    border: 0; background: transparent; color: var(--text-sub);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 9px; cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .add-btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 7px 12px; border-radius: 12px; cursor: pointer;
+  }
+
+  .add-panel {
+    display: none; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+  }
+  .add-panel.open { display: block; }
+  .add-grid { display: grid; gap: 8px; }
+  .add-panel input, .add-panel select {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 14px;
+  }
+  .add-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+  .btn-cancel, .btn-save {
+    border: 0; border-radius: 10px; padding: 8px 14px;
+    font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn-cancel { background: var(--surface-sub); color: var(--text-sub); }
+  .btn-save { background: var(--accent); color: #fff; }
+
+  .sections { display: grid; gap: 14px; }
+  .section {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
+  }
+  .sec-head {
+    width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit;
+    text-align: left; padding: 15px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+  }
+  .sec-sub { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+  .sec-title {
+    font-family: 'Hahmlet', 'Pretendard', serif; font-size: 16.5px; font-weight: 700; margin: 0;
+  }
+  .sec-meta { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .sec-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600;
+    padding: 4px 8px; border-radius: 8px; background: var(--surface-sub); color: var(--text-sub);
+  }
+  .sec-badge.all-done { background: var(--done-soft); color: var(--done); }
+  .chev { font-size: 12px; color: var(--text-muted); transition: transform 0.2s ease; }
+  .section.collapsed .chev { transform: rotate(-90deg); }
+  .section.collapsed .sec-list { display: none; }
+
+  .sec-list { border-top: 1px solid var(--border); padding: 6px 10px 10px; }
+  .item-wrap { border-radius: 12px; }
+  .item-wrap + .item-wrap { border-top: 1px dashed var(--border); }
+
+  .item {
+    display: flex; align-items: flex-start; gap: 11px; padding: 11px 6px;
+  }
+  .box {
+    width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--border);
+    background: var(--bg); flex-shrink: 0; margin-top: 1px;
+    display: grid; place-items: center; cursor: pointer; transition: all 0.15s ease;
+  }
+  .box svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 2.6; fill: none; opacity: 0; }
+  .item.done .box { background: var(--done); border-color: var(--done); }
+  .item.done .box svg { opacity: 1; }
+
+  .item-body { flex: 1; min-width: 0; cursor: pointer; }
+  .item-title { font-size: 14.5px; font-weight: 600; color: var(--text); }
+  .item.done .item-title { text-decoration: line-through; color: var(--text-muted); }
+  .item-note { font-size: 12.5px; color: var(--text-sub); margin-top: 3px; word-break: keep-all; }
+  .item.done .item-note { color: var(--text-muted); }
+
+  .picked-pill {
+    display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    margin-top: 5px; padding: 3px 8px; border-radius: 8px;
+    background: var(--done-soft); color: var(--done);
+    font-size: 11.5px; font-weight: 700;
+  }
+  .memo-preview {
+    margin-top: 4px; font-size: 12px; color: var(--accent); font-weight: 500;
+  }
+
+  .item-actions {
+    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .cmp-toggle {
+    border: 1px solid var(--border); background: var(--surface-sub); color: var(--text-sub);
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    padding: 5px 8px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+  }
+  .cmp-toggle.has { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .del-custom {
+    border: 0; background: transparent; color: var(--text-muted);
+    font-size: 16px; padding: 2px 6px; cursor: pointer;
+  }
+
+  /* 품목별 비교·메모 서랍 */
+  .drawer {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px; margin: 2px 6px 10px 36px;
+  }
+  @media (max-width: 480px) { .drawer { margin-left: 8px; } }
+  .drawer label {
+    display: block; font-size: 11.5px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px;
+  }
+  .drawer textarea {
+    width: 100%; padding: 8px 10px; border-radius: 9px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    font-family: inherit; font-size: 13px; resize: vertical; min-height: 50px;
+  }
+
+  .quotes-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 10px 0 6px;
+  }
+  .quotes-head span { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+  .btn-mini {
+    border: 1px solid var(--border); background: var(--surface); color: var(--accent);
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 4px 9px; border-radius: 8px; cursor: pointer;
+  }
+
+  .quote-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 10px; margin-bottom: 8px;
+  }
+  .quote-card.picked {
+    border-color: var(--done); box-shadow: 0 0 0 1px var(--done);
+  }
+  .quote-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;
+  }
+  @media (max-width: 460px) { .quote-grid { grid-template-columns: 1fr; } }
+  .quote-card input {
+    width: 100%; padding: 7px 9px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+    font-family: inherit; font-size: 12.5px;
+  }
+  .quote-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px;
+  }
+  .pick-btn {
+    border: 1px solid var(--border); background: var(--surface-sub); color: var(--text-sub);
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .pick-btn.on { background: var(--done); color: #fff; border-color: var(--done); }
+  .del-q {
+    border: 0; background: transparent; color: var(--warn);
+    font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+
+  /* 견적 비교 요약 탭 */
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 12px;
+  }
+  .summary-card h2 {
+    font-family: 'Hahmlet', 'Pretendard', serif; font-size: 16.5px; margin: 0 0 10px;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 480px; font-size: 12.5px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--surface-sub); font-weight: 700; color: var(--text-sub); }
+  .num { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+
+  .tip-box {
+    margin-top: 14px; background: var(--tip-soft); border: 1px solid var(--border);
+    border-radius: 16px; padding: 14px 16px; font-size: 12.5px; color: var(--tip); word-break: keep-all;
+  }
+  .tip-box strong { display: block; margin-bottom: 4px; font-size: 13px; }
+
+  .empty-state {
+    text-align: center; padding: 36px 16px; color: var(--text-sub); font-size: 14px;
+    background: var(--surface); border: 1px dashed var(--border); border-radius: 18px;
+  }
+
+  .ask-footer { margin-top: 18px; text-align: center; }
+  .ask-link {
+    display: inline-block; font-size: 13px; font-weight: 600;
+    color: var(--accent); text-decoration: none;
+    padding: 10px 16px; border-radius: 12px; background: var(--accent-soft);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:12.5px;font-weight:600;">
+  <a href="../" style="color:var(--text-sub);text-decoration:none;">← 전체 페이지</a>
+  <span style="color:var(--done);background:var(--done-soft);padding:3px 9px;border-radius:999px;font-size:11.5px;">자동 저장됨 ✓</span>
+</div>
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">🛋️ 혼수 · 가전 · 가구</div>
+        <h1>가전 · 가구 체크리스트</h1>
+        <p class="hero-sub">품목별로 제품명 · 비교처 · 금액을 여러 곳 적어두고 선택해요</p>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pct" id="pct">0%</div>
+        <div class="stat-cnt" id="cnt">0 / 0 완료</div>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="fill"></div></div>
+    <div class="sum-bar">
+      <span>선택한 구매처 합계</span>
+      <strong id="grandSum">0원</strong>
+    </div>
+  </section>
+
+  <nav class="cat-tabs" id="catTabs">
+    <button type="button" class="cat-tab active" data-cat="elec">🔌 가전<small id="stat-elec">0/0</small></button>
+    <button type="button" class="cat-tab" data-cat="furn">🛋️ 가구·패브릭<small id="stat-furn">0/0</small></button>
+    <button type="button" class="cat-tab" data-cat="compare">💰 견적 비교표<small id="stat-cmp">0건</small></button>
+  </nav>
+
+  <section class="controls" id="controlsBar">
+    <div class="seg" role="tablist">
+      <button type="button" class="active" data-filter="all">전체</button>
+      <button type="button" data-filter="todo">할 일</button>
+      <button type="button" data-filter="done">완료</button>
+    </div>
+    <button type="button" class="add-btn" id="toggleAdd">+ 품목 추가</button>
+  </section>
+
+  <section class="add-panel" id="addPanel">
+    <div class="add-grid">
+      <select id="newSection"></select>
+      <input type="text" id="newTitle" placeholder="추가할 품목 (예: 와인셀러, 서재 책상)">
+      <input type="text" id="newNote" placeholder="메모나 실측 수치 (선택)">
+      <div class="add-actions">
+        <button type="button" class="btn-cancel" id="cancelAdd">취소</button>
+        <button type="button" class="btn-save" id="saveAdd">추가하기</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainArea"></main>
+
+  <div class="tip-box" id="tipBox"></div>
+
+  <div class="ask-footer" style="font-size:12px;color:var(--text-muted);">입력한 체크·비교 견적은 이 브라우저에만 자동 저장돼요.</div>
+</div>
+
+<script>
+const SECTIONS = [
+  {
+    id: 'e1',
+    cat: 'elec',
+    sub: '가전 1 · 대형 필수 가전',
+    title: '냉장고 · 세탁기 · TV · 에어컨',
+    items: [
+      { id: 'e1_1', title: '냉장고 (+ 김치냉장고 / 변온실 선택)', note: '냉장고장 가로·깊이 실측 필수! 키친핏 vs 프리스탠딩, 도어 열림 각도 체크' },
+      { id: 'e1_2', title: '세탁기 & 건조기 (워시타워/일체형 vs 직렬·병렬)', note: '세탁실 문 폭(70cm↑), 수도꼭지 높이, 배수구 위치, 창문 가림 여부 확인' },
+      { id: 'e1_3', title: 'TV (거실 시청 거리별 인치 선택)', note: '3m 이상이면 65~75인치 추천 · 벽걸이 타공 가능 여부 확인' },
+      { id: 'e1_4', title: '에어컨 (스탠드+벽걸이 2in1 vs 시스템)', note: '실외기실 배관 구멍 위치·배수 호스 경로 확인' },
+      { id: 'e1_5', title: '가전 구매처 비교 (백화점·베스트샵/삼성스토어·온라인)', note: '오픈런/웨딩할인·카드 캐시백·상품권 혜택 포함 실체감가 비교 (배송 2~4주)' }
+    ]
+  },
+  {
+    id: 'e2',
+    cat: 'elec',
+    sub: '가전 2 · 주방 가전',
+    title: '가스레인지 · 식세기 · 밥솥 · 소형',
+    items: [
+      { id: 'e2_1', title: '가스레인지 (3구, 빌트인 vs 프리스탠딩)', note: '타공 사이즈(보통 560×480mm) · 도시가스(LNG) 연결 및 상판 재질(강화유리/스테인리스) 확인' },
+      { id: 'e2_2', title: '식기세척기 (12~14인용 빌트인/카운터탑)', note: '하부장 가로 600mm 공간 + 걸레받이 높이 확인 (전세 시 원상복구 확인)' },
+      { id: 'e2_3', title: '전기밥솥 (6인용 IH / 트윈프레셔)', note: '신혼은 6인용이 넉넉하고 자리 적게 차지함' },
+      { id: 'e2_4', title: '전자레인지 / 광파오븐 / 에어프라이어', note: '요리 스타일 맞춰 1~2개로 통합하면 주방 깔끔' },
+      { id: 'e2_5', title: '음식물처리기 (건조분쇄형 추천)', note: '싱크대 직결형은 전세 원상복구 문제 있어 스탠드형 선호' },
+      { id: 'e2_6', title: '정수기 (직수/얼음) & 커피머신/전기포트', note: '싱크대 조리공간 남는지 크기 체크' }
+    ]
+  },
+  {
+    id: 'e3',
+    cat: 'elec',
+    sub: '가전 3 · 생활 & 청소 가전',
+    title: '청소기 · 공청기 · 의류관리',
+    items: [
+      { id: 'e3_1', title: '무선청소기 (거치대/먼지비움 스테이션)', note: '무게·흡입력 직접 들어보고 결정' },
+      { id: 'e3_2', title: '로봇청소기 (물걸레 자동세척 스테이션)', note: '문턱 2cm 이하 통과 가능 여부, 직배수 키트 연결 자리 확인' },
+      { id: 'e3_3', title: '공기청정기 & 제습기', note: '드레스룸/장마철 대비 제습기 필수 추천' },
+      { id: 'e3_4', title: '의류관리기(스타일러/에어드레서) 또는 스팀다리미', note: '예복·정장 자주 입으면 의류관리기, 아니면 스탠드 스팀다리미' },
+      { id: 'e3_5', title: '비데 · 헤어드라이어 · 체중계', note: '변기 사이즈(일반/도기 일체형) 맞는지 확인' }
+    ]
+  },
+  {
+    id: 'f1',
+    cat: 'furn',
+    sub: '가구 1 · 침실 (우드&화이트 무드)',
+    title: '침대 · 매트리스 · 드레스룸',
+    items: [
+      { id: 'f1_1', title: '매트리스 직접 누워보고 계약 (킹/라지킹)', note: '두 사람 수면 취향(단단함/푹신함) 조율 필수 · 제작 배송 3~5주' },
+      { id: 'f1_2', title: '침대 프레임 (저상형/수납형/원목)', note: '원하는 인테리어 톤에 맞춰 헤드 높이·콘센트 내장 여부 확인' },
+      { id: 'f1_3', title: '침대 협탁 & 무드등 / 단스탠드', note: '방문 열었을 때 침대와 간섭 없는 폭으로 고르기' },
+      { id: 'f1_4', title: '화장대 & 스툴 (또는 수납형 거울)', note: '스킨케어·드라이기 콘센트 위치 고려' },
+      { id: 'f1_5', title: '옷장 / 시스템 행거 (붙박이장 부족 시)', note: '행거는 천장 높이 실측, 원목/화이트 컬러 통일' }
+    ]
+  },
+  {
+    id: 'f2',
+    cat: 'furn',
+    sub: '가구 2 · 거실 & 주방',
+    title: '소파 · 식탁 · 수납장',
+    items: [
+      { id: 'f2_1', title: '소파 (3~4인용, 패브릭 vs 가죽)', note: '로봇청소기 들어갈 다리 높이(10cm↑)인지 확인, 생활발수 패브릭 인기' },
+      { id: 'f2_2', title: '거실장 (TV 스탠드 vs 낮은 원목 거실장)', note: 'TV 인치보다 거실장이 양옆으로 20cm 이상 넓어야 안정감 있음' },
+      { id: 'f2_3', title: '소파 테이블 & 거실 러그', note: '물세탁 가능한 단모 러그가 관리 편함' },
+      { id: 'f2_4', title: '식탁 & 식탁 의자 (4인/6인 · 세라믹/원목)', note: '1400~1600mm 추천 · 의자 뺐을 때 뒤쪽 동선 최소 70cm 확보' },
+      { id: 'f2_5', title: '주방 팬트리 / 렌지대 / 홈카페 수납장', note: '밥솥·전자레인지·에어프라이어 치수 재고 수납장 고르기' }
+    ]
+  },
+  {
+    id: 'f3',
+    cat: 'furn',
+    sub: '가구 3 · 패브릭 & 입주 생필품',
+    title: '커튼 · 침구 · 주방/욕실용품',
+    items: [
+      { id: 'f3_1', title: '커튼 / 블라인드 (거실 쉬폰+암막, 안방 암막)', note: '입주 2~3주 전 창 가로·천장~바닥 높이 정확히 실측 후 주문' },
+      { id: 'f3_2', title: '사계절 침구 · 매트리스 방수커버 · 베개', note: '화이트/아이보리/베이지 계열로 깔끔하게, 여분 커버 1세트 더 준비' },
+      { id: 'f3_3', title: '식기 · 수저 · 조리도구 · 냄비/프라이팬 세트', note: '가스레인지용 일반/코팅 냄비·프라이팬, 자주 쓰는 그릇 위주로 구성' },
+      { id: 'f3_4', title: '수건(호텔식 10~15장) · 욕실화 · 빨래바구니', note: '톤 맞춘 수건·디스펜서로 욕실 정리' },
+      { id: 'f3_5', title: '현관 · 분리수거함 · 멀티탭 · 공구/줄자', note: '입주 첫날 당장 필요한 휴지·물티슈·쓰레기봉투·멀티탭 먼저 챙기기' }
+    ]
+  }
+];
+
+const TIPS = {
+  elec: '<strong>💡 가전 비교 팁</strong>각 품목의 <b>비교·메모</b> 버튼을 눌러 <b>제품명·어디서·금액(원)</b>을 여러 군데 적어두고, 가장 조건 좋은 곳에 <b>선택</b>을 눌러두면 총액이 자동 계산돼요!',
+  furn: '<strong>💡 가구 배치 팁</strong>집 전체 우드 톤(월넛/오크/화이트)을 한 가지로 통일하면 공간이 훨씬 넓고 정돈돼 보여요. 매트리스와 소파는 꼭 두 분이 같이 앉고 누워본 뒤 고르세요!',
+  compare: '<strong>💡 견적 비교표</strong>비교 견적을 1곳 이상 적어둔 품목만 모아서 보여줘요. 초록색으로 표시된 게 최종 선택한 구매처예요!'
+};
+
+const CUSTOM_KEY = 'home_furn_custom_v1';
+const EXTRA_KEY = 'hf_item_extra_v1';
+
+let activeCat = 'elec';
+let filter = 'all';
+let openDrawerId = null;
+
+function getCustomItems() {
+  try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]'); } catch { return []; }
+}
+function saveCustomItems(list) { localStorage.setItem(CUSTOM_KEY, JSON.stringify(list)); }
+
+function getAllExtra() {
+  try { return JSON.parse(localStorage.getItem(EXTRA_KEY) || '{}'); } catch { return {}; }
+}
+function getExtra(id) {
+  const all = getAllExtra();
+  return all[id] || { memo: '', quotes: [] };
+}
+function setExtra(id, val) {
+  const all = getAllExtra();
+  all[id] = val;
+  localStorage.setItem(EXTRA_KEY, JSON.stringify(all));
+}
+
+function isDone(item) { return localStorage.getItem('hf_chk_' + item.id) === '1'; }
+function toggleDone(item) {
+  localStorage.setItem('hf_chk_' + item.id, isDone(item) ? '0' : '1');
+  render();
+}
+
+function parsePrice(str) {
+  const n = String(str || '').replace(/[^0-9]/g, '');
+  return n ? parseInt(n, 10) : 0;
+}
+function fmtWon(num) {
+  return num ? num.toLocaleString('ko-KR') + '원' : '0원';
+}
+
+function getAllSections() {
+  const customs = getCustomItems();
+  return SECTIONS.map(s => ({
+    ...s,
+    items: [...s.items, ...customs.filter(c => c.section === s.id)]
+  }));
+}
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function renderSelect(allSections) {
+  const sel = document.getElementById('newSection');
+  sel.innerHTML = '';
+  const targetCat = activeCat === 'compare' ? 'elec' : activeCat;
+  allSections.filter(s => s.cat === targetCat).forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s.id;
+    opt.textContent = s.title;
+    sel.appendChild(opt);
+  });
+}
+
+function render() {
+  const allSections = getAllSections();
+  const extraAll = getAllExtra();
+
+  let grandTotal = 0, grandDone = 0, grandSum = 0, cmpCount = 0;
+  const catStats = { elec: [0,0], furn: [0,0] };
+
+  allSections.forEach(s => {
+    s.items.forEach(it => {
+      const d = isDone(it);
+      grandTotal++;
+      if (d) grandDone++;
+      catStats[s.cat][0]++;
+      if (d) catStats[s.cat][1]++;
+
+      const ex = extraAll[it.id];
+      if (ex && Array.isArray(ex.quotes) && ex.quotes.length) {
+        cmpCount++;
+        const picked = ex.quotes.find(q => q.picked);
+        if (picked) grandSum += parsePrice(picked.price);
+      }
+    });
+  });
+
+  const pct = grandTotal ? Math.round((grandDone / grandTotal) * 100) : 0;
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('cnt').textContent = `${grandDone} / ${grandTotal} 완료`;
+  document.getElementById('fill').style.width = pct + '%';
+  document.getElementById('grandSum').textContent = fmtWon(grandSum);
+
+  document.getElementById('stat-elec').textContent = `${catStats.elec[1]}/${catStats.elec[0]}`;
+  document.getElementById('stat-furn').textContent = `${catStats.furn[1]}/${catStats.furn[0]}`;
+  document.getElementById('stat-cmp').textContent = `${cmpCount}품목`;
+
+  renderSelect(allSections);
+  document.getElementById('tipBox').innerHTML = TIPS[activeCat];
+  document.getElementById('controlsBar').style.display = activeCat === 'compare' ? 'none' : 'flex';
+  if (activeCat === 'compare') document.getElementById('addPanel').classList.remove('open');
+
+  const main = document.getElementById('mainArea');
+  main.innerHTML = '';
+
+  if (activeCat === 'compare') {
+    renderCompare(main, allSections, extraAll);
+    return;
+  }
+
+  const wrap = document.createElement('div');
+  wrap.className = 'sections';
+  let shown = 0;
+
+  allSections.filter(s => s.cat === activeCat).forEach(s => {
+    const sDone = s.items.filter(isDone).length;
+    const visibleItems = s.items.filter(it => {
+      const d = isDone(it);
+      if (filter === 'todo') return !d;
+      if (filter === 'done') return d;
+      return true;
+    });
+    if (!visibleItems.length) return;
+    shown++;
+
+    const card = document.createElement('section');
+    card.className = 'section';
+    if (sessionStorage.getItem('hf_col_' + s.id) === '1') card.classList.add('collapsed');
+
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'sec-head';
+    head.innerHTML = `
+      <div>
+        <div class="sec-sub">${s.sub}</div>
+        <h2 class="sec-title">${s.title}</h2>
+      </div>
+      <div class="sec-meta">
+        <span class="sec-badge ${sDone === s.items.length ? 'all-done' : ''}">${sDone}/${s.items.length}</span>
+        <span class="chev">▾</span>
+      </div>
+    `;
+    head.onclick = () => {
+      const col = card.classList.toggle('collapsed');
+      sessionStorage.setItem('hf_col_' + s.id, col ? '1' : '0');
+    };
+
+    const list = document.createElement('div');
+    list.className = 'sec-list';
+
+    visibleItems.forEach(it => {
+      const d = isDone(it);
+      const ex = getExtra(it.id);
+      const qCnt = (ex.quotes || []).length;
+      const picked = (ex.quotes || []).find(q => q.picked);
+      const hasAny = qCnt > 0 || (ex.memo && ex.memo.trim());
+
+      const itemWrap = document.createElement('div');
+      itemWrap.className = 'item-wrap';
+
+      const row = document.createElement('div');
+      row.className = 'item' + (d ? ' done' : '');
+
+      const box = document.createElement('div');
+      box.className = 'box';
+      box.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      box.onclick = () => toggleDone(it);
+
+      const body = document.createElement('div');
+      body.className = 'item-body';
+      body.onclick = () => toggleDone(it);
+      body.innerHTML = `
+        <div class="item-title">${esc(it.title)}</div>
+        ${it.note ? `<div class="item-note">${esc(it.note)}</div>` : ''}
+        ${picked ? `<div class="picked-pill">✓ ${esc(picked.place || '구매처')} · ${esc(picked.model || '제품명 미입력')} · ${fmtWon(parsePrice(picked.price))}</div>` : ''}
+        ${ex.memo && ex.memo.trim() ? `<div class="memo-preview">📝 ${esc(ex.memo.trim())}</div>` : ''}
+      `;
+
+      const actions = document.createElement('div');
+      actions.className = 'item-actions';
+
+      const cmpBtn = document.createElement('button');
+      cmpBtn.type = 'button';
+      cmpBtn.className = 'cmp-toggle' + (hasAny ? ' has' : '');
+      cmpBtn.textContent = openDrawerId === it.id ? '닫기' : (qCnt ? `비교 ${qCnt}` : '비교·메모');
+      cmpBtn.onclick = (e) => {
+        e.stopPropagation();
+        openDrawerId = (openDrawerId === it.id ? null : it.id);
+        render();
+      };
+      actions.appendChild(cmpBtn);
+
+      if (it.custom) {
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'del-custom';
+        del.textContent = '×';
+        del.onclick = (e) => {
+          e.stopPropagation();
+          saveCustomItems(getCustomItems().filter(c => c.id !== it.id));
+          localStorage.removeItem('hf_chk_' + it.id);
+          render();
+        };
+        actions.appendChild(del);
+      }
+
+      row.appendChild(box);
+      row.appendChild(body);
+      row.appendChild(actions);
+      itemWrap.appendChild(row);
+
+      if (openDrawerId === it.id) {
+        itemWrap.appendChild(buildDrawer(it.id, ex));
+      }
+
+      list.appendChild(itemWrap);
+    });
+
+    card.appendChild(head);
+    card.appendChild(list);
+    wrap.appendChild(card);
+  });
+
+  if (!shown) {
+    main.innerHTML = `<div class="empty-state">${filter === 'done' ? '아직 완료한 품목이 없어요.' : '이 분류의 품목을 모두 끝냈어요! 🎉'}</div>`;
+  } else {
+    main.appendChild(wrap);
+  }
+}
+
+function buildDrawer(itemId, ex) {
+  const drawer = document.createElement('div');
+  drawer.className = 'drawer';
+  const quotes = Array.isArray(ex.quotes) ? ex.quotes : [];
+
+  drawer.innerHTML = `
+    <label>품목 메모 (실측 치수 · 원하는 조건)</label>
+    <textarea id="dmemo-${itemId}" placeholder="예: 3구 빌트인, 화이트 상판 원함 / 폭 105cm">${esc(ex.memo || '')}</textarea>
+    <div class="quotes-head">
+      <span>비교 견적 (${quotes.length}곳)</span>
+      <button type="button" class="btn-mini" id="qadd-${itemId}">+ 비교처 추가</button>
+    </div>
+    <div id="qlist-${itemId}"></div>
+  `;
+
+  drawer.querySelector(`#dmemo-${itemId}`).oninput = (e) => {
+    const cur = getExtra(itemId);
+    cur.memo = e.target.value;
+    setExtra(itemId, cur);
+  };
+
+  drawer.querySelector(`#qadd-${itemId}`).onclick = () => {
+    const cur = getExtra(itemId);
+    if (!Array.isArray(cur.quotes)) cur.quotes = [];
+    cur.quotes.push({ id: 'q_' + Date.now(), place: '', model: '', price: '', note: '', picked: false });
+    setExtra(itemId, cur);
+    render();
+  };
+
+  const qlist = drawer.querySelector(`#qlist-${itemId}`);
+  if (!quotes.length) {
+    qlist.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:4px 0;">"+ 비교처 추가"를 눌러 매장·온라인 가격과 제품명을 비교해 보세요.</div>';
+  } else {
+    quotes.forEach((q, idx) => {
+      const qc = document.createElement('div');
+      qc.className = 'quote-card' + (q.picked ? ' picked' : '');
+      qc.innerHTML = `
+        <div class="quote-grid">
+          <input type="text" data-k="place" value="${esc(q.place)}" placeholder="어디서 (예: 베스트샵 / 쿠팡)">
+          <input type="text" data-k="model" value="${esc(q.model)}" placeholder="제품명 / 모델명">
+          <input type="text" inputmode="numeric" data-k="price" value="${esc(q.price)}" placeholder="금액 (예: 350000)">
+          <input type="text" data-k="note" value="${esc(q.note)}" placeholder="혜택·조건 메모 (예: 카드할인 포함)">
+        </div>
+        <div class="quote-foot">
+          <button type="button" class="pick-btn ${q.picked ? 'on' : ''}">${q.picked ? '✓ 여기서 살래요' : '구매처 선택'}</button>
+          <button type="button" class="del-q">삭제</button>
+        </div>
+      `;
+
+      qc.querySelectorAll('input').forEach(inp => {
+        inp.oninput = () => {
+          const cur = getExtra(itemId);
+          cur.quotes[idx][inp.dataset.k] = inp.value;
+          setExtra(itemId, cur);
+        };
+      });
+
+      qc.querySelector('.pick-btn').onclick = () => {
+        const cur = getExtra(itemId);
+        const was = cur.quotes[idx].picked;
+        cur.quotes.forEach(x => x.picked = false);
+        cur.quotes[idx].picked = !was;
+        setExtra(itemId, cur);
+        render();
+      };
+
+      qc.querySelector('.del-q').onclick = () => {
+        const cur = getExtra(itemId);
+        cur.quotes.splice(idx, 1);
+        setExtra(itemId, cur);
+        render();
+      };
+
+      qlist.appendChild(qc);
+    });
+  }
+
+  return drawer;
+}
+
+function renderCompare(main, allSections, extraAll) {
+  const rows = [];
+  allSections.forEach(s => {
+    s.items.forEach(it => {
+      const ex = extraAll[it.id];
+      if (!ex || !Array.isArray(ex.quotes) || !ex.quotes.length) return;
+      ex.quotes.forEach(q => {
+        rows.push({ item: it.title, picked: q.picked, place: q.place, model: q.model, price: parsePrice(q.price), note: q.note });
+      });
+    });
+  });
+
+  if (!rows.length) {
+    main.innerHTML = `<div class="empty-state">아직 비교 견적이 없어요.<br>가전이나 가구 탭에서 <b>비교·메모</b>를 눌러 구매처·제품명·금액을 적어보세요!</div>`;
+    return;
+  }
+
+  const card = document.createElement('section');
+  card.className = 'summary-card';
+  card.innerHTML = `
+    <h2>💰 품목별 견적 비교표 (${rows.length}건)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>품목</th><th>구매처</th><th>제품명</th><th class="num">금액</th><th>메모</th></tr></thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr style="${r.picked ? 'background:var(--done-soft);' : ''}">
+              <td>${r.picked ? '✅ ' : ''}${esc(r.item)}</td>
+              <td>${esc(r.place || '-')}</td>
+              <td>${esc(r.model || '-')}</td>
+              <td class="num">${r.price ? fmtWon(r.price) : '-'}</td>
+              <td>${esc(r.note || '-')}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+  main.appendChild(card);
+}
+
+document.querySelectorAll('.cat-tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeCat = btn.dataset.cat;
+    render();
+  };
+});
+
+document.querySelectorAll('.seg button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.seg button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filter = btn.dataset.filter;
+    render();
+  };
+});
+
+const addPanel = document.getElementById('addPanel');
+document.getElementById('toggleAdd').onclick = () => addPanel.classList.toggle('open');
+document.getElementById('cancelAdd').onclick = () => addPanel.classList.remove('open');
+document.getElementById('saveAdd').onclick = () => {
+  const title = document.getElementById('newTitle').value.trim();
+  const note = document.getElementById('newNote').value.trim();
+  const section = document.getElementById('newSection').value;
+  if (!title) return;
+  const list = getCustomItems();
+  list.push({ id: 'hc_' + Date.now(), section, title, note, custom: true });
+  saveCustomItems(list);
+  document.getElementById('newTitle').value = '';
+  document.getElementById('newNote').value = '';
+  addPanel.classList.remove('open');
+  render();
+};
+
+render();
+</script>
+</body>
+</html>
