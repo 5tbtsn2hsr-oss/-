@@ -288,6 +288,19 @@
   .item.done .item-title { text-decoration: line-through; color: var(--text-muted); }
   .item-note { font-size: 12.5px; color: var(--text-sub); margin-top: 3px; word-break: keep-all; }
   .item.done .item-note { color: var(--text-muted); }
+  .item-memo {
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12.5px;
+  }
+  .item-memo::placeholder { color: var(--text-muted); }
+
   .del-custom {
     border: 0; background: transparent; color: var(--text-muted);
     font-size: 16px; padding: 2px 6px; cursor: pointer; flex-shrink: 0;
@@ -665,7 +678,7 @@ const PHASES = [
    저장 / 불러오기 (체크리스트만)
    ========================================================= */
 function freshData() {
-  return { version: 1, done: {}, custom: [] };
+  return { version: 1, done: {}, memos: {}, custom: [] };
 }
 
 function normalizeData(raw) {
@@ -677,6 +690,9 @@ function normalizeData(raw) {
 
   if (src.done && typeof src.done === 'object') {
     Object.keys(src.done).forEach(k => { if (src.done[k]) d.done[String(k)] = true; });
+  }
+  if (src.memos && typeof src.memos === 'object') {
+    Object.keys(src.memos).forEach(k => { if (src.memos[k]) d.memos[String(k)] = String(src.memos[k]); });
   }
   if (Array.isArray(src.custom)) {
     d.custom = src.custom
@@ -939,10 +955,20 @@ function renderChecklist() {
             <div class="item-title"></div>
           </div>
           ${it.note ? '<div class="item-note"></div>' : ''}
+          <input type="text" class="item-memo" placeholder="예약 업체·날짜·금액 등 메모...">
         </div>
       `;
       row.querySelector('.item-title').textContent = it.title;
       if (it.note) row.querySelector('.item-note').textContent = it.note;
+      const memoInp = row.querySelector('.item-memo');
+      memoInp.value = (DATA.memos && DATA.memos[it.id]) || '';
+      memoInp.onclick = (e) => e.stopPropagation();
+      memoInp.oninput = (e) => {
+        if (!DATA.memos) DATA.memos = {};
+        if (e.target.value) DATA.memos[it.id] = e.target.value;
+        else delete DATA.memos[it.id];
+        saveAll();
+      };
 
       if (it.custom) {
         const del = document.createElement('button');
