@@ -180,6 +180,53 @@
   .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
   /* ---------- checklist: add panel ---------- */
+  .who-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    min-width: 0;
+    scrollbar-width: none;
+  }
+  .who-row::-webkit-scrollbar { display: none; }
+  .who-btn {
+    flex-shrink: 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .who-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  .item-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .who-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+  .who-tag.common { background: var(--surface-sub); color: var(--text-sub); }
+  .who-tag.bride { background: #FBE9ED; color: #B84A62; }
+  .who-tag.groom { background: #E9F0FA; color: #3D65A3; }
+  @media (prefers-color-scheme: dark) {
+    .who-tag.bride { background: #3A2229; color: #EC98AA; }
+    .who-tag.groom { background: #212C3C; color: #94B7EC; }
+  }
+
   .add-panel {
     display: none; background: var(--surface); border: 1px solid var(--border);
     border-radius: 16px; padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow);
@@ -394,7 +441,7 @@
     <div class="topbar-head">
       <div class="brand">
         <h1>💍 결혼준비 체크리스트</h1>
-        <p class="sub-note">10단계 97항목 · 누구나 그대로 쓰는 공용 버전</p>
+        <p class="sub-note">10단계 110항목 · 공통/신부/신랑 담당 구분 · 공용 버전</p>
       </div>
       <span class="save-badge" id="saveBadge">자동 저장됨 ✓</span>
     </div>
@@ -433,181 +480,186 @@ const APP_ID = 'wedding-checklist';
 const PHASES = [
   {
     id: 'p1',
-    when: '1단계 · 시작 & 양가 인사',
+    when: '1단계 · D-12~10개월 (시작 & 양가 인사)',
     title: '양가 인사 · 택일 · 상견례',
     items: [
-      { id: 'p1_1', title: '양가 부모님 첫인사 선물 준비', note: '도라지정과·꽃차·한과 세트 등 과하지 않은 선물로 정하기' },
-      { id: 'p1_2', title: '예비 신랑 부모님께 첫인사', note: '결혼 전제 인사 · 약속 5~10분 전 도착, 단정한 니트+코트 차림' },
-      { id: 'p1_3', title: '예비 신부 부모님께 첫인사', note: '양가 인사 모두 마친 뒤 박람회·홀 투어 시작' },
-      { id: 'p1_4', title: '신랑 측 택일(예식 날짜) 받기', note: '날짜 확정 후 D-day 역산해 전체 일정표 만들기' },
-      { id: 'p1_4b', title: '하객 규모 & 예식 지역 확정', note: '신랑/신부 측 비율을 미리 파악해 홀 보증인원 기준 세우기' },
-      { id: 'p1_5', title: '결혼 전체 예산 & 양가·부부 분담 합의', note: '신혼집·혼수·예식(홀/스드메/스냅)·신혼여행 항목별 상한선 설정' },
-      { id: 'p1_6', title: '양가 상견례 날짜·장소·메뉴 예약', note: '한정식/호텔 룸 예약 (최소 3~4주 전 예약)' },
-      { id: 'p1_6b', title: '상견례 선물 준비 여부 결정 (도라지정과·꽃 등)', note: '양가 톤 맞춰 과하지 않게 준비하기' },
-      { id: 'p1_7', title: '결혼 자금 통장 분리 & 지출 장부 시작', note: '계약금·잔금 일정과 실제 지출액 기록하기' }
+      { id: 'p1_1', who: 'bride', title: '양가 부모님 첫인사 선물 준비', note: '도라지정과·꽃차·한과 세트 등 과하지 않은 선물로 정하기' },
+      { id: 'p1_2', who: 'common', title: '예비 신랑 부모님께 첫인사', note: '결혼 전제 인사 · 약속 5~10분 전 도착, 단정한 니트+코트 차림' },
+      { id: 'p1_3', who: 'common', title: '예비 신부 부모님께 첫인사', note: '양가 인사 모두 마친 뒤 박람회·홀 투어 시작' },
+      { id: 'p1_4', who: 'groom', title: '예식 날짜(택일) 조율·확정하기', note: '날짜 확정 후 D-day 역산해 전체 일정표 만들기' },
+      { id: 'p1_4b', who: 'common', title: '하객 규모 & 예식 지역 확정', note: '신랑/신부 측 비율을 미리 파악해 홀 보증인원 기준 세우기' },
+      { id: 'p1_5', who: 'common', title: '결혼 전체 예산 & 양가·부부 분담 합의', note: '신혼집·혼수·예식(홀/스드메/스냅)·신혼여행 항목별 상한선 설정' },
+      { id: 'p1_6', who: 'common', title: '양가 상견례 날짜·장소·메뉴 예약', note: '한정식/호텔 룸 예약 (최소 3~4주 전 예약)' },
+      { id: 'p1_6b', who: 'common', title: '상견례 선물 준비 여부 결정 (도라지정과·꽃 등)', note: '양가 톤 맞춰 과하지 않게 준비하기' },
+      { id: 'p1_7', who: 'common', title: '결혼 자금 통장 분리 & 예산 시트 시작', note: '계약금·잔금 일정과 실제 지출액 주기적으로 업데이트하기' }
     ]
   },
   {
     id: 'p2',
-    when: '2단계 · 웨딩홀 & 본식 촬영',
+    when: '2단계 · D-12~9개월 (웨딩홀 & 본식 촬영)',
     title: '박람회 · 웨딩홀 · 스냅 · DVD',
     items: [
-      { id: 'p2_1', title: '웨딩홀 투어 후보 1차 선별', note: '예식 지역·하객 규모에 맞춰 후보 4~5곳 추리고 밝은 홀·주차 우선순위 정하기' },
-      { id: 'p2_2', title: '웨딩박람회 방문하기', note: '양가 인사 이후 일정에 맞춰 방문 (지역별 박람회 일정 미리 확인)' },
-      { id: 'p2_3', title: '웨딩홀 투어 예약 & 현장 방문', note: '90분/60분 간격, 조명·천고·신부대기실·주차·연회장 동선 체크' },
-      { id: 'p2_3b', title: '웨딩홀 시식 진행', note: '음식 맛·가짓수·즉석 코너·디저트·혼주석 세팅 확인' },
-      { id: 'p2_4', title: '웨딩홀 최종 계약 & 계약금 납부', note: '대관료·식대(연도별 인상 특약)·보증인원·생화장식·위약금 계약서 확인' },
-      { id: 'p2_5', title: '본식 스냅(사진) 업체 비교 & 계약', note: '1인/2인 작가, 메이크업샵~원판~연회장 범위, 보정본 컷수·앨범 확인' },
-      { id: 'p2_5b', title: '본식 DVD(영상) 업체 비교 & 계약', note: '4K 화질, 캠 대수, 하이라이트·풀영상 구성, 식전영상 포함 여부' },
-      { id: 'p2_5c', title: '아이폰 스냅(서브 스냅) 진행 여부 결정 & 예약', note: '당일~다음 날 바로 받아볼 릴스/스냅 (홀 외부 반입 가능 여부 확인)' },
-      { id: 'p2_6', title: '포토부스·플라워샤워·폭죽 등 연출 옵션 결정', note: '외부 업체 반입비 유무와 홀 기본 제공 항목 체크' }
+      { id: 'p2_1', who: 'common', title: '웨딩홀 투어 후보 1차 선별', note: '희망 분위기(밝은/어두운 홀)·식사 형태·주차 편의를 기준으로 3~5곳 추리기' },
+      { id: 'p2_2', who: 'common', title: '웨딩박람회 방문하기', note: '제휴 혜택·스드메 패키지 시세 감 잡기' },
+      { id: 'p2_3', who: 'common', title: '웨딩홀 투어 예약 & 현장 방문', note: '인기 예식장은 1년 전 마감 · 예식 간격, 조명·천고·주차·연회장 체크' },
+      { id: 'p2_3b', who: 'common', title: '웨딩홀 시식 진행', note: '음식 맛·가짓수·즉석 코너·디저트·혼주석 세팅 확인' },
+      { id: 'p2_4', who: 'common', title: '웨딩홀 최종 계약 & 계약금 납부', note: '대관료·식대(인상 특약)·보증인원·생화장식·위약금 계약서 확인' },
+      { id: 'p2_5', who: 'common', title: '본식 스냅(사진) 업체 비교 & 계약', note: '인기 1인 작가는 1년 전부터 마감 · 메이크업샵~원판~연회장 범위, 보정본 컷수 확인' },
+      { id: 'p2_5b', who: 'common', title: '본식 DVD(영상) 업체 비교 & 계약', note: '4K 화질, 캠 대수, 하이라이트·풀영상 구성, 식전영상 포함 여부' },
+      { id: 'p2_5c', who: 'common', title: '아이폰 스냅(서브 스냅) 진행 여부 결정 & 예약', note: '당일~다음 날 바로 받아볼 릴스/비하인드 스냅 (홀 외부 반입 가능 여부 확인)' },
+      { id: 'p2_6', who: 'common', title: '포토부스·플라워샤워·폭죽 등 연출 옵션 결정', note: '외부 업체 반입비 유무와 홀 기본 제공 항목 체크' }
     ]
   },
   {
     id: 'p3',
-    when: '3단계 · 스드메 & 웨딩촬영',
+    when: '3단계 · D-9~4개월 (스드메 & 웨딩촬영)',
     title: '스드메 계약 · 웨딩촬영 · 셀렉',
     items: [
-      { id: 'p3_0', title: '플래너(동행/비동행) vs 워킹 결정', note: '패키지 포함 범위와 추가금(헬퍼비·드레스 업그레이드·원본비) 비교' },
-      { id: 'p3_1', title: '본식 드레스·촬영 룩 방향 정하기', note: '오프숄더·소매·소재 등 원하는 실루엣 후보 2~3개 정해두기' },
-      { id: 'p3_2', title: '스드메 계약 — 스튜디오 지정', note: '자연광·인물 중심 등 원하는 무드로 결정' },
-      { id: 'p3_2b', title: '스드메 계약 — 드레스샵 지정', note: '사선·롤 오프숄더 등 원하는 라인을 보유한 샵인지 확인해 비교' },
-      { id: 'p3_2c', title: '스드메 계약 — 메이크업·헤어샵 지정', note: '내 피부톤·얼굴형에 맞는 메이크업을 상담할 수 있는 샵인지 확인 (혼주 진행 가능 여부 포함)' },
-      { id: 'p3_3', title: '웨딩촬영 날짜 예약', note: '성수기 피해 최소 4~6개월 전 날짜 잡기 (야외/로드씬 유무 확인)' },
-      { id: 'p3_4a', title: '촬영용 드레스 셀렉 & 피팅', note: '촬영용 드레스 2~3벌 확정 (화이트·컬러·블랙 톤 조합)' },
-      { id: 'p3_4b', title: '촬영용 신랑 수트·셔츠·구두 준비', note: '드레스 벌 수에 맞춰 컬러·보타이·구두 세팅' },
-      { id: 'p3_4c', title: '촬영용 캐주얼 룩 준비', note: '데님&화이트 셔츠 또는 오트밀·베이지 톤온톤 니트' },
-      { id: 'p3_5', title: '촬영 소품 & 스태프 간식 준비', note: '생화/조화 부케, 구두, 립밤, 작가·헬퍼용 한입 다과·음료' },
-      { id: 'p3_6', title: '웨딩촬영 전날 관리 & 당일 촬영', note: '염색·네일·제모·팩 미리 하고 당일 단추/집업 옷 입고 샵 방문' },
-      { id: 'p3_7a', title: '촬영 원본 수령 & 앨범 컷 셀렉', note: '배경·표정·자세 골라 보정 요청할 컷 추리기' },
-      { id: 'p3_7b', title: '모바일 청첩장용 선수정본 받기', note: '피부결 자연스럽게 요청해 청첩장 제작 전 먼저 수령' },
-      { id: 'p3_7c', title: '아크릴 액자·포토테이블용 액자 선택', note: '스튜디오 기본 제공 액자 크기·프레임 고르기' }
+      { id: 'p3_0', who: 'common', title: '웨딩 플래너(동행/비동행) 선정·계약 vs 워킹 결정', note: '패키지 포함 범위와 추가금(헬퍼비·드레스 업그레이드·원본비) 비교' },
+      { id: 'p3_1', who: 'bride', title: '본식 드레스·촬영 룩 방향 정하기', note: '원하는 실루엣·소재·넥라인 키워드 모아 스크랩하기' },
+      { id: 'p3_2', who: 'common', title: '스드메 계약 — 스튜디오 지정', note: '자연광·인물 중심 등 원하는 무드로 결정' },
+      { id: 'p3_2b', who: 'bride', title: '스드메 계약 — 드레스샵 지정', note: '선호 라인을 잘 다루는 샵 위주로 비교' },
+      { id: 'p3_2c', who: 'bride', title: '스드메 계약 — 메이크업·헤어샵 지정', note: '피부톤·이목구비에 맞는 샵 지정 (혼주 진행 가능 여부 포함)' },
+      { id: 'p3_3', who: 'common', title: '웨딩촬영 날짜 예약', note: '성수기 피해 최소 4~6개월 전 날짜 잡기 (야외/로드씬 유무 확인)' },
+      { id: 'p3_3b', who: 'bride', title: '스튜디오 촬영용 헤어 변형 출장 아티스트 예약', note: '인기 아티스트는 9~7개월 전 마감 · 드레스 벌 수에 맞춰 스타일 변형 조율' },
+      { id: 'p3_4a', who: 'bride', title: '촬영용 드레스 셀렉 & 가봉', note: '풍성/슬림/유색 드레스 등 촬영용 2~3벌 확정' },
+      { id: 'p3_4b', who: 'groom', title: '촬영용 신랑 수트·셔츠·구두 준비', note: '드레스 벌 수에 맞춰 컬러·보타이·구두 세팅' },
+      { id: 'p3_4c', who: 'common', title: '촬영용 캐주얼 룩 준비', note: '커플 톤온톤 캐주얼 1~2벌 맞추기' },
+      { id: 'p3_5', who: 'common', title: '촬영 소품 & 스태프 간식 준비', note: '생화/조화 부케, 구두, 립밤, 작가·헬퍼용 한입 다과·음료' },
+      { id: 'p3_6', who: 'common', title: '웨딩촬영 전날 관리 & 당일 촬영', note: '염색·네일·제모·팩 미리 하고 당일 단추/집업 옷 입고 샵 방문' },
+      { id: 'p3_7a', who: 'common', title: '촬영 원본 수령 & 앨범 컷 셀렉', note: '배경·표정·자세 골라 보정 요청할 컷 추리기' },
+      { id: 'p3_7b', who: 'common', title: '모바일 청첩장용 선수정본 받기', note: '원하는 보정 방향 요청해 청첩장 제작 전 먼저 수령' },
+      { id: 'p3_7c', who: 'common', title: '아크릴 액자·포토테이블용 액자 선택', note: '스튜디오 기본 제공 액자 크기·프레임 고르기' }
     ]
   },
   {
     id: 'p4',
-    when: '4단계 · 본식 의상 & 혼주',
+    when: '4단계 · D-6~2개월 (본식 의상 & 혼주)',
     title: '본식 드레스 · 예복 · 혼주 한복',
     items: [
-      { id: 'p3_8a', title: '본식 드레스 투어 (샵별 피팅)', note: '한 샵당 3~4벌씩 입어보고 최종 샵 결정 (가봉 전)' },
-      { id: 'p3_8b', title: '본식 드레스 최종 1벌 셀렉', note: '베일(롱/숏)·티아라·헤어피스·귀걸이까지 매칭' },
-      { id: 'p3_9', title: '신랑 본식 예복(맞춤/대여) 계약', note: '최소 2~3개월 전 맞춤 진행 (촬영 대여 포함 여부 확인)' },
-      { id: 'p3_9b', title: '신랑 본식 구두·셔츠·타이·커프스 준비', note: '키높이 깔창·구두 굽 높이 미리 맞춰 착화감 테스트' },
-      { id: 'p3_10a', title: '신부 어머님 혼주 한복 맞춤/대여', note: '예식 3~4개월 전 진행, 노리개·가방·꽃신 포함 확인' },
-      { id: 'p3_10b', title: '신랑 어머님 혼주 한복 맞춤/대여', note: '신부 어머님과 색감 조화 맞추기' },
-      { id: 'p3_10c', title: '양가 아버님 혼주 예복·넥타이·구두 준비', note: '한복 톤과 맞춘 넥타이/행거치프 컬러 통일' },
-      { id: 'p3_11', title: '양가 부모님 본식 메이크업·헤어 예약', note: '신랑·신부 샵 또는 웨딩홀 내 혼주 메이크업실 시간 확정' }
+      { id: 'p3_8a', who: 'bride', title: '본식 드레스 투어 (샵 3곳 내외 피팅, 토탈샵 제외)', note: '한 샵당 3~4벌씩 입어보고 최종 샵 결정 (가봉 전)' },
+      { id: 'p3_8b', who: 'bride', title: '본식 드레스 최종 1벌 셀렉', note: '베일(롱/숏)·티아라·헤어피스·귀걸이까지 매칭' },
+      { id: 'p3_8c', who: 'bride', title: '피로연(2부) 드레스 셀렉 (진행 시)', note: '2부 인사·케이크 커팅용 드레스 대여/구매 여부 결정 (1~3개월 전)' },
+      { id: 'p3_9', who: 'groom', title: '신랑 본식 예복(맞춤/대여) 투어 & 계약', note: '최소 2~3개월 전 맞춤 진행 및 가봉 (촬영 대여 포함 여부 확인)' },
+      { id: 'p3_9b', who: 'groom', title: '신랑 본식 구두·셔츠·타이·커프스 준비', note: '키높이 깔창·구두 굽 높이 미리 맞춰 착화감 테스트' },
+      { id: 'p3_10a', who: 'bride', title: '신부 어머님 혼주 한복 맞춤/대여', note: '예식 3~4개월 전 진행, 노리개·가방·꽃신 포함 확인' },
+      { id: 'p3_10b', who: 'groom', title: '신랑 어머님 혼주 한복 맞춤/대여', note: '신부 어머님과 색감 조화 맞추기' },
+      { id: 'p3_10c', who: 'common', title: '양가 아버님 혼주 예복(양복)·넥타이·구두 준비', note: '한복 톤과 맞춘 넥타이/행거치프 컬러 통일 (2~4개월 전)' },
+      { id: 'p3_11', who: 'common', title: '양가 부모님 본식 메이크업·헤어 예약', note: '신랑·신부 샵 또는 웨딩홀 내 혼주 메이크업실 시간 확정' }
     ]
   },
   {
     id: 'p5',
-    when: '5단계 · 신혼집 & 혼수',
-    title: '신혼집 · 시공 · 가전 · 가구',
+    when: '5단계 · D-12~2개월 (신혼집 & 혼수)',
+    title: '신혼집 · 임장 · 시공 · 가전 · 가구',
     items: [
-      { id: 'p4_1', title: '신혼집 지역·평수·전세/매매 조건 정하기', note: '출퇴근·양가 접근성 고려해 후보 지역 좁히기' },
-      { id: 'p4_2', title: '신혼집 매물 투어 & 계약', note: '등기부등본·융자·전세보증보험 가입 가능 여부 확인' },
-      { id: 'p4_2c', title: '신혼부부 대출 알아보기 & 신청', note: '버팀목·신혼특례·디딤돌 등 금리·한도 비교' },
-      { id: 'p4_2b', title: '입주 전 시공 (도배·장판·줄눈·탄성코트·입주청소)', note: '공실 상태에서 진행할 항목만 골라 일정 잡기' },
-      { id: 'p4_3a', title: '대형 가전 계약 (냉장고·김치냉장고·세탁기·건조기)', note: '오픈런/웨딩할인·카드캐시백 비교, 설치 공간 실측 필수' },
-      { id: 'p4_3b', title: '생활 가전 계약 (TV·에어컨·청소기·식세기·인덕션·밥솥)', note: '꼭 필요한 것부터 우선순위 두고 구매' },
-      { id: 'p4_4a', title: '안방 가구 계약 (침대 프레임·매트리스·협탁)', note: '매트리스는 직접 누워보고 결정 (배송 3~5주)' },
-      { id: 'p4_4b', title: '거실·주방 가구 계약 (소파·거실장·식탁·의자)', note: '집 동선·크기 실측 후 주문' },
-      { id: 'p4_4c', title: '드레스룸·수납장·커튼/블라인드 실측 및 주문', note: '입주 2~3주 전 실측해야 이사 직후 설치 가능' },
-      { id: 'p4_5', title: '침구·주방용품·욕실·생활소모품 구매', note: '이불·베개·그릇·수저·냄비·수건·청소용품 구비' },
-      { id: 'p4_5b', title: '인터넷 · TV · 정수기 설치 예약', note: '이사 당일/다음 날 바로 쓸 수 있게 사전 예약' },
-      { id: 'p4_6', title: '이사 업체 견적 비교 & 예약', note: '손 없는 날·주말 피하면 비용 절약, 엘리베이터 사용 예약' }
+      { id: 'p4_1', who: 'common', title: '신혼집 지역·평수·전세/매매 조건 정하기', note: '출퇴근·양가 접근성 고려해 후보 지역 좁히기 (조건 따라 1년~4개월 전)' },
+      { id: 'p4_1b', who: 'common', title: '신혼집 임장 다니기 (후보 단지·매물 답사)', note: '채광·주차·주변 인프라 직접 둘러보며 시세 감 잡기' },
+      { id: 'p4_2', who: 'common', title: '신혼집 매물 최종 계약', note: '등기부등본·융자·전세보증보험 가입 가능 여부 확인' },
+      { id: 'p4_2c', who: 'common', title: '신혼부부 대출 알아보기 & 신청', note: '버팀목·신혼특례·디딤돌 등 금리·한도 비교' },
+      { id: 'p4_2b', who: 'common', title: '입주 전 시공 (도배·장판·줄눈·탄성코트·입주청소)', note: '공실 상태에서 진행할 항목만 골라 일정 잡기' },
+      { id: 'p4_3_0', who: 'common', title: '혼수 리스트 작성 & 우선순위 정하기', note: '가전·가구·생활용품 목록과 예산을 먼저 정리한 뒤 순차 구매' },
+      { id: 'p4_3a', who: 'common', title: '대형 가전 계약 (냉장고·김치냉장고·세탁기·건조기)', note: '오픈런/웨딩할인·카드캐시백 비교, 설치 공간 실측 필수' },
+      { id: 'p4_3b', who: 'common', title: '생활 가전 계약 (TV·에어컨·청소기·식세기·인덕션·밥솥)', note: '꼭 필요한 것부터 우선순위 두고 구매' },
+      { id: 'p4_4a', who: 'common', title: '안방 가구 계약 (침대 프레임·매트리스·협탁)', note: '원하는 인테리어 무드에 맞춰 매트리스 직접 누워보고 결정 (배송 3~5주)' },
+      { id: 'p4_4b', who: 'common', title: '거실·주방 가구 계약 (소파·거실장·식탁·의자)', note: '집 동선·크기 실측 후 주문' },
+      { id: 'p4_4c', who: 'common', title: '드레스룸·수납장·커튼/블라인드 실측 및 주문', note: '입주 2~3주 전 실측해야 이사 직후 설치 가능' },
+      { id: 'p4_5', who: 'common', title: '침구·주방용품·욕실·생활소모품 구매', note: '이불·베개·그릇·수저·냄비·수건·청소용품 구비' },
+      { id: 'p4_5b', who: 'common', title: '인터넷 · TV · 정수기 설치 예약', note: '이사 당일/다음 날 바로 쓸 수 있게 사전 예약' },
+      { id: 'p4_6', who: 'common', title: '이사 업체 견적 비교 & 신혼집 입주', note: '손 없는 날·주말 피하면 비용 절약, 엘리베이터 사용 예약' }
     ]
   },
   {
     id: 'p6',
-    when: '6단계 · 예물 · 예단 · 신혼여행',
+    when: '6단계 · D-8~2개월 (예물 · 예단 · 신혼여행)',
     title: '웨딩밴드 · 예단 · 허니문',
     items: [
-      { id: 'p5_1', title: '웨딩밴드(커플링) 투어 & 계약', note: '피부톤에 맞춰 로즈·샴페인골드·화이트골드 중 선택 (제작 1~2개월)' },
-      { id: 'p5_1b', title: '다이아·가드링 등 추가 예물 여부 결정', note: '평소 착용 빈도 고려해 실속 있게 결정' },
-      { id: 'p5_2', title: '양가 예단·예물(시계·가방·이불 등) 합의', note: '생략할지, 현금/품목으로 할지 양가와 미리 깔끔히 정리' },
-      { id: 'p5_3', title: '신혼여행지 결정 & 항공권 예약', note: '예식 당일 밤 출발 vs 다음 날 출발 결정, 직항/경유 비교' },
-      { id: 'p5_3b', title: '신혼여행 숙소(리조트·풀빌라·호텔) 예약', note: '허니문 특전(스파·플로팅 조식·룸 업그레이드) 확인' },
-      { id: 'p5_4', title: '여권 유효기간 확인 & 비자/ESTA·국제운전면허', note: '출국일 기준 여권 잔여 6개월 이상 필수' },
-      { id: 'p5_5a', title: '환전 · 트래블카드 · 여행자보험 가입', note: '결제 수수료 무료 카드와 비상 현금 챙기기' },
-      { id: 'p5_5b', title: '현지 투어 · 허니문 스냅 · 맛집 예약 & eSIM', note: '미리 예약 필요한 인기 액티비티 선점하기' },
-      { id: 'p5_6', title: '면세점 쇼핑 리스트 작성 & 주문', note: '출국 1~2개월 전 적립금·할인 챙겨서 구매' }
+      { id: 'p5_1', who: 'common', title: '웨딩밴드(커플링) 투어 & 계약', note: '피부톤에 맞는 골드/플래티넘 컬러 고르기 (제작 1~2개월)' },
+      { id: 'p5_1b', who: 'common', title: '다이아·가드링 등 추가 예물 여부 결정', note: '평소 착용 빈도 고려해 실속 있게 결정' },
+      { id: 'p5_2', who: 'common', title: '양가 예단·예물(시계·가방·이불 등) 합의 & 교환', note: '생략할지, 현금/품목으로 할지 양가와 미리 깔끔히 정리' },
+      { id: 'p5_2b', who: 'groom', title: '형제 꾸밈비 준비 여부 확인', note: '양가 형제·자매 옷값(꾸밈비) 관행 여부 미리 상의하기' },
+      { id: 'p5_3', who: 'common', title: '신혼여행지 결정 & 항공권 예약', note: '얼리버드 특가 확인 · 예식 당일 밤 vs 다음 날 출발 결정' },
+      { id: 'p5_3b', who: 'common', title: '신혼여행 숙소(리조트·풀빌라·호텔) 예약', note: '허니문 특전(스파·플로팅 조식·룸 업그레이드) 확인' },
+      { id: 'p5_4', who: 'common', title: '여권 유효기간 확인 & 비자/ESTA·국제운전면허', note: '출국일 기준 여권 잔여 6개월 이상 필수' },
+      { id: 'p5_5a', who: 'common', title: '환전 · 트래블카드 · 여행자보험 가입', note: '1개월 전까지 환전 완료, 결제 수수료 무료 카드·비상 현금 챙기기' },
+      { id: 'p5_5b', who: 'common', title: '현지 투어 · 허니문 스냅 · 맛집 예약 & eSIM', note: '미리 예약 필요한 인기 액티비티 선점하기' },
+      { id: 'p5_6', who: 'common', title: '면세점 쇼핑 리스트 작성 & 주문', note: '출국 1~2개월 전 적립금·할인 챙겨서 구매' }
     ]
   },
   {
     id: 'p7',
-    when: '7단계 · 청첩장 & 하객 관리',
-    title: '종이/모바일 청첩장 · 답례품',
+    when: '7단계 · D-4~1개월 (청첩장 & 하객 관리)',
+    title: '청첩장 · 식권 · 좌석 · 답례품',
     items: [
-      { id: 'p6_1a', title: '종이 청첩장 샘플 신청 & 디자인 선택', note: '무료 샘플 받아 종이 질감·봉투·여유분 확인' },
-      { id: 'p6_1b', title: '종이 청첩장 문구 검수 & 발주 (식권 포함)', note: '날짜·시간·홀 이름·약도·양가 부모님 성함 오타 3번 이상 체크' },
-      { id: 'p6_2', title: '모바일 청첩장 제작', note: '계좌번호·주차 안내·오시는 길·식전 사진·참석 여부 체크 넣기' },
-      { id: 'p6_3a', title: '하객 명단 정리 & 예상 인원 산정', note: '친척·친구·직장 구분해 보증인원 확정 자료로 쓰기' },
-      { id: 'p6_3b', title: '청첩장 모임 일정 잡기 & 진행', note: '직장·친구·동호회 등 1~2개월 전부터 천천히 돌기' },
-      { id: 'p6_7', title: '답례품 선정 & 발주 (필요 시)', note: '식사 못 하고 가는 하객용·직장 답례품 수량 체크' }
+      { id: 'p6_1a', who: 'common', title: '종이 청첩장 샘플 신청 & 디자인 선택', note: '무료 샘플 받아 종이 질감·봉투·여유분 확인' },
+      { id: 'p6_1b', who: 'common', title: '종이 청첩장 문구 검수 & 발주', note: '날짜·시간·홀 이름·약도·양가 부모님 성함 오타 3번 이상 체크' },
+      { id: 'p6_1c', who: 'common', title: '식권 별도 제작 & 여분 수량 확인', note: '청첩장 업체 포함 여부 확인 후 홀 기준에 맞춰 도장/여분 챙기기' },
+      { id: 'p6_2', who: 'common', title: '모바일 청첩장 제작', note: '계좌번호·주차 안내·오시는 길·식전 사진·참석 여부 체크 넣기' },
+      { id: 'p6_3a', who: 'common', title: '하객 명단 정리 & 예상 인원 산정', note: '친척·친구·직장 구분해 보증인원 확정 자료로 쓰기' },
+      { id: 'p6_3b', who: 'common', title: '청첩장 모임 일정 잡기 & 전달', note: '직장·친구·동호회 등 1~2개월 전부터 천천히 돌기' },
+      { id: 'p6_3c', who: 'common', title: '하객 좌석 배치(테이블 배치도) 확정', note: '양가 친척·직장·친구 구역 나눠 1개월~2주 전 확정' },
+      { id: 'p6_3d', who: 'common', title: '하객 버스 대절 예약 (필요 시)', note: '타 지역 하객 이동 필요 시 2~3개월 전 차량·집결지·인솔자 섭외' },
+      { id: 'p6_7', who: 'common', title: '답례품 선정 & 발주 (필요 시)', note: '식사 못 하고 가는 하객용·직장 답례품 수량 체크' }
     ]
   },
   {
     id: 'p8',
-    when: '8단계 · 본식 식순 · 섭외 · 연출',
-    title: '사회자 · 축가 · BGM · 부케',
+    when: '8단계 · D-4~1개월 (본식 식순 · 섭외 · 연출)',
+    title: '사회자 · 축가 · BGM · 포토테이블',
     items: [
-      { id: 'p6_4a', title: '주례 유무 결정 (주례 시 섭외 & 사례비)', note: '주례 없는 예식이면 양가 부모님 덕담으로 진행' },
-      { id: 'p6_4b', title: '사회자 섭외 (지인 vs 전문 사회자)', note: '2~3개월 전 확정, 2주 전 식순표·대본 공유 및 사전 통화' },
-      { id: 'p6_4c', title: '축가 섭외 (지인 vs 전문 축가 1~2팀)', note: 'MR 음원·핀마이크/스탠드마이크 개수 홀에 미리 확인' },
-      { id: 'p6_4d', title: '축사 · 양가 부모님 덕담 섭외 & 원고 준비', note: '2~3분 내외 분량으로 미리 부탁드리기' },
-      { id: 'p6_4e', title: '혼인서약서 & 성혼선언문 작성', note: '두 사람만의 서약 문구 쓰고 낭독자(아버님/사회자) 정하기' },
-      { id: 'p6_4f', title: '식전 영상 / 부모님 감사 영상 제작', note: '홀 스크린 비율(16:9 등) 맞춰 제작 후 USB·메일 전달' },
-      { id: 'p6_5', title: '본식 최종 식순표 확정 & BGM 선곡', note: '화촉점화·입장·서약·축가·부모님 인사·행진곡 음원 준비' },
-      { id: 'p6_6', title: '부케 · 부토니아 · 혼주/사회자 코사지 주문', note: '드레스 실루엣에 맞춘 부케 디자인 확정' },
-      { id: 'p6_6b', title: '부케 받을 친구 섭외 & 부케 말리기 여부 확인', note: '촬영 동선·던지는 타이밍 미리 공유' },
-      { id: 'p6_8a', title: '신부 측 축의대 담당자 섭외 (1~2명)', note: '믿을 만한 지인/친척 섭외 및 식권·장부 안내' },
-      { id: 'p6_8b', title: '신랑 측 축의대 담당자 섭외 (1~2명)', note: '방명록·식권 배부·축의금 가방 관리 역할 나누기' },
-      { id: 'p6_8c', title: '혼주·신랑신부 안내 도우미(가방순이 등) 확인', note: '원판 사진·연회장 인사 때 소지품 챙겨줄 친구 섭외 여부' }
+      { id: 'p6_4a', who: 'common', title: '주례 유무 결정 (주례 시 섭외 & 사례비)', note: '주례 없는 예식이면 양가 부모님 덕담으로 진행' },
+      { id: 'p6_4b', who: 'common', title: '사회자 섭외 (지인 vs 전문 사회자)', note: '2~3개월 전 확정' },
+      { id: 'p6_4b2', who: 'common', title: '사회자 사전 미팅 & 식순 리허설', note: '본식 2주 전 식순표·대본·돌발 상황 멘트 공유 및 사전 통화' },
+      { id: 'p6_4c', who: 'common', title: '축가 섭외 (지인 vs 전문 축가 1~2팀)', note: 'MR 음원·핀마이크/스탠드마이크 개수 홀에 미리 확인' },
+      { id: 'p6_4d', who: 'common', title: '축사 · 양가 부모님 덕담 섭외 & 원고 준비', note: '2~3분 내외 분량으로 미리 부탁드리기' },
+      { id: 'p6_4e', who: 'common', title: '혼인서약서 & 성혼선언문 작성', note: '두 사람만의 서약 문구 쓰고 낭독자(아버님/사회자) 정하기' },
+      { id: 'p6_4e2', who: 'common', title: '혼인서약서·성혼선언문 낭독 연습 & 출력본 지참', note: '1개월 전 멘트 맞춰보고, 당일 출력 종이 케이스에 챙기기' },
+      { id: 'p6_4f', who: 'common', title: '식전 영상 / 식중 감사 영상 제작', note: '보정본으로 홀 스크린 비율(16:9 등) 맞춰 제작 후 USB·메일 전달' },
+      { id: 'p6_5', who: 'common', title: '본식 최종 식순표 확정 & BGM 선곡', note: '화촉점화·입장곡·서약·축가·부모님 인사·행진곡 음원 준비' },
+      { id: 'p6_6', who: 'bride', title: '부케 · 부토니아 · 혼주/사회자 코사지 주문', note: '드레스 실루엣에 맞춘 부케 디자인 확정' },
+      { id: 'p6_6b', who: 'bride', title: '부케 받을 친구 섭외 & 부케 말리기 여부 확인', note: '촬영 동선·던지는 타이밍 미리 공유' },
+      { id: 'p6_6c', who: 'common', title: '포토테이블 사진 준비 (연애사·추억·가족사진)', note: '본식 1개월 전까지 액자/이젤 구성 맞춰 사진 선별·인화' },
+      { id: 'p6_8a', who: 'bride', title: '신부 측 축의대 담당자 섭외 (1~2명)', note: '믿을 만한 지인/친척 섭외 및 식권·장부 안내' },
+      { id: 'p6_8b', who: 'groom', title: '신랑 측 축의대 담당자 섭외 (1~2명)', note: '방명록·식권 배부·축의금 가방 관리 역할 나누기' },
+      { id: 'p6_8c', who: 'bride', title: '혼주·신랑신부 안내 도우미(가방순이 등) 확인', note: '원판 사진·연회장 인사 때 소지품 챙겨줄 친구 섭외 여부' }
     ]
   },
   {
     id: 'p9',
-    when: '9단계 · D-1개월 ~ D-1',
-    title: '뷰티 관리 · 최종 미팅 · 봉투',
+    when: '9단계 · D-3개월~D-1 (뷰티 · 최종 미팅 · 봉투)',
+    title: '뷰티 관리 · 플라워 미팅 · 당일 짐',
     items: [
-      { id: 'p7_1', title: '웨딩네일 시안 확정', note: '드레스·부케와 어울리는 컬러로 시안 확정 (아몬드·스퀘어 쉐입 등)' },
-      { id: 'p7_2a', title: '본식 1주 전 — 헤어 염색 · 클리닉 · 피부 관리', note: '트러블 위험 있는 강한 시술은 최소 2주 전 마무리' },
-      { id: 'p7_2b', title: '본식 2~4일 전 — 웨딩네일 · 패디 · 속눈썹', note: '젤네일 뜯어지지 않게 식 직전 주에 예약' },
-      { id: 'p7_3', title: '본식 드레스 최종 가봉 & 이너·플랫슈즈 챙기기', note: '체중 변화 반영 수선, 누브라·속바지·플랫 슈즈 확인' },
-      { id: 'p7_4', title: '웨딩홀 최종 미팅 (보증인원·식순·음원/영상 테스트)', note: '최종 식수 확정, BGM·식전영상 실제 홀에서 재생 테스트' },
-      { id: 'p7_4b', title: '폐백 진행 여부 확인 (진행 시 폐백음식·수모비)', note: '폐백 생략 시 패스, 진행 시 이바지/폐백음식 주문' },
-      { id: 'p7_5a', title: '사례비 봉투 — 사회자 · 축가 · 주례', note: '신권으로 준비해 이름 적어두기' },
-      { id: 'p7_5b', title: '사례비/잔금 봉투 — 헬퍼 이모님 · 축의대 · 스냅/DVD', note: '헬퍼비·발렛비·잔금 계좌이체/현금 구분 정리' },
-      { id: 'p7_5c', title: '웨딩카 / 당일 샵→홀→공항 이동 수단 확인', note: '드레스·짐 실을 차량, 운전 담당자, 공항 이동 예약' },
-      { id: 'p7_6a', title: '본식 당일 비상 파우치 싸기', note: '여분 스타킹, 밴드, 진통제, 소화제, 보조배터리, 립, 한입 간식' },
-      { id: 'p7_6b', title: '신혼여행 캐리어 싸기 (여권·바우처·상비약)', note: '식 전날 밤까지 모두 싸두고 여권·지갑 재확인' }
+      { id: 'p7_1', who: 'bride', title: '웨딩네일 시안 & 샵 예약 확정', note: '드레스·피부톤에 맞는 자연스러운 톤으로 고르기' },
+      { id: 'p7_1b', who: 'bride', title: 'D-3개월부터 피부관리·경락 정기 케어', note: '장기 케어는 3개월 전 시작, 트러블 위험 있는 강한 시술은 2주 전 마감' },
+      { id: 'p7_2a', who: 'bride', title: '본식 1주 전 — 헤어 염색 · 클리닉 · 팩 관리', note: '톤 정리와 보습 위주로 무리 없는 관리만 진행' },
+      { id: 'p7_2b', who: 'bride', title: '본식 2~4일 전 — 웨딩네일 · 패디 · 속눈썹', note: '젤네일 뜯어지지 않게 식 직전 주에 예약' },
+      { id: 'p7_3', who: 'bride', title: '본식 드레스 최종 리얼 가봉 & 이너·구두 챙기기', note: '본식 2~3주 전 체중 변화 반영 수선, 누브라·속바지·구두 확인' },
+      { id: 'p7_4c', who: 'common', title: '웨딩홀 플라워 미팅 (생화 장식·버진로드 톤 확정)', note: '2~3개월 전 홀 측과 생화 컬러·단상 연출 최종 조율' },
+      { id: 'p7_4', who: 'common', title: '웨딩홀 최종 점검 (보증인원·시식·MR·대본·영상 테스트)', note: '최종 식수·테이블 배치·MR 음원·성혼선언문 사본·식전영상 재생 테스트 완료' },
+      { id: 'p7_4b', who: 'common', title: '폐백 진행 여부 확인 (진행 시 폐백음식·수모비)', note: '폐백 생략 시 패스, 진행 시 이바지/폐백음식 주문' },
+      { id: 'p7_5a', who: 'common', title: '사례비 봉투 — 사회자 · 축가 · 주례', note: '신권으로 준비해 이름 적어두기' },
+      { id: 'p7_5b', who: 'common', title: '사례비/잔금 봉투 — 헬퍼 이모님 · 축의대 · 스냅/DVD', note: '헬퍼비·발렛비·잔금 계좌이체/현금 구분 정리' },
+      { id: 'p7_5c', who: 'groom', title: '웨딩카 / 당일 샵→홀→공항 이동 수단 확인', note: '드레스·짐 실을 차량, 운전 담당자, 공항 이동 예약' },
+      { id: 'p7_6a', who: 'bride', title: '본식 당일 비상 파우치 싸기', note: '대왕 면봉(눈물 방지), 초콜릿·에너지바, 여분 스타킹, 밴드, 진통제, 보조배터리' },
+      { id: 'p7_6c', who: 'groom', title: '본식 당일 신랑 구두·검은 양말·예물반지 챙기기', note: '양말은 반드시 긴 검은 양말로, 웨딩밴드(반지 케이스) 전날 밤 가방에 넣기' },
+      { id: 'p7_6b', who: 'common', title: '신혼여행 캐리어 싸기 (여권·바우처·상비약)', note: '식 전날 밤까지 모두 싸두고 여권·지갑 재확인' }
     ]
   },
   {
     id: 'p10',
-    when: '10단계 · D-Day ~ 예식 후',
+    when: '10단계 · D-Day ~ 예식 후 (본식 · 정산 · 행정)',
     title: '본식 당일 · 정산 · 행정 마무리',
     items: [
-      { id: 'p8_1', title: '본식 메이크업샵 출발 & 본식 진행', note: '여유 있게 도착하고 식 중엔 천천히 걸으며 많이 웃기' },
-      { id: 'p8_1b', title: '원판 기념사진 & 부케 던지기 촬영', note: '가족·친척·친구 순서 안내, 연회장 인사 돌기' },
-      { id: 'p8_2', title: '식대·대관료 잔금 정산 & 축의금 장부 정리', note: '축의대 담당자와 봉투·장부·모바일 축의금 대조해 정리' },
-      { id: 'p8_3', title: '신혼여행 출발 & 귀국 후 양가 부모님 인사', note: '귀국 선물 전달 및 양가 찾아뵙고 인사드리기' },
-      { id: 'p8_4', title: '하객 · 사회자 · 축가 · 축의대 감사 인사', note: '참석자/도움 주신 분들께 감사 연락 및 답례 기프티콘 발송' },
-      { id: 'p8_5', title: '혼인신고 · 전입신고 · 보험/명의 변경', note: '신분증·증인 2명 서명 지참해 구청/주민센터 방문' },
-      { id: 'p8_6', title: '본식 스냅 · DVD 원본 셀렉 & 앨범/영상 수령', note: '보정 컷 고르고 최종 앨범·영상 받아 보관하기' }
+      { id: 'p8_1', who: 'common', title: '본식 메이크업샵 출발 & 본식 진행', note: '여유 있게 도착하고 식 중엔 천천히 걸으며 많이 웃기' },
+      { id: 'p8_1b', who: 'common', title: '원판 기념사진 · 부케 던지기 · 아이폰 스냅 촬영', note: '가족·친척·친구 순서 안내, 연회장 인사 돌기' },
+      { id: 'p8_2', who: 'common', title: '식대·대관료 잔금 정산 & 축의금 장부 정리', note: '축의대 담당자와 봉투·장부·모바일 축의금 대조해 정리' },
+      { id: 'p8_3', who: 'common', title: '신혼여행 출발 & 귀국 후 양가 부모님 인사', note: '귀국 선물 전달 및 양가 찾아뵙고 인사드리기' },
+      { id: 'p8_4', who: 'common', title: '하객 · 사회자 · 축가 · 축의대 감사 인사', note: '참석자/도움 주신 분들께 감사 연락 및 답례 기프티콘 발송' },
+      { id: 'p8_5', who: 'common', title: '혼인신고 · 전입신고 · 보험/명의 변경', note: '신분증·증인 2명 서명 지참해 구청/주민센터 방문' },
+      { id: 'p8_6', who: 'common', title: '본식 스냅 · DVD 원본 셀렉 & 앨범/영상 수령', note: '보정 컷 고르고 최종 앨범·영상 받아 보관하기' }
     ]
   }
 ];
-
-/* =========================================================
-   유틸
-   ========================================================= */
-function esc(v) {
-  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
 
 /* =========================================================
    저장 / 불러오기 (체크리스트만)
@@ -632,6 +684,7 @@ function normalizeData(raw) {
       .map(c => ({
         id: String(c.id),
         phase: String(c.phase || 'p1'),
+        who: String(c.who || 'common'),
         title: String(c.title),
         note: c.note ? String(c.note) : '',
         custom: true
@@ -673,6 +726,7 @@ function saveAll() {
    화면 상태
    ========================================================= */
 let checklistFilter = 'all';
+let activeWho = 'all';
 let activePhase = 'all';
 let addPanelOpen = false;
 let pendingItemDelete = null;
@@ -729,12 +783,19 @@ function renderChecklist() {
         </div>
         <button type="button" class="add-btn" id="toggleAdd">+ 항목 추가</button>
       </div>
+      <div class="who-row" id="whoRow">
+        <button type="button" class="who-btn ${activeWho === 'all' ? 'active' : ''}" data-who="all">담당 전체</button>
+        <button type="button" class="who-btn ${activeWho === 'common' ? 'active' : ''}" data-who="common">🤝 공통</button>
+        <button type="button" class="who-btn ${activeWho === 'bride' ? 'active' : ''}" data-who="bride">👰 신부</button>
+        <button type="button" class="who-btn ${activeWho === 'groom' ? 'active' : ''}" data-who="groom">🤵 신랑</button>
+      </div>
       <div class="chips" id="phaseChips"></div>
     </section>
 
     <section class="add-panel ${addPanelOpen ? 'open' : ''}" id="addPanel">
       <div class="add-grid">
         <select id="newPhase" aria-label="단계 선택"></select>
+        <select id="newWho" aria-label="담당자 선택"><option value="common">🤝 공통 담당</option><option value="bride">👰 신부 담당</option><option value="groom">🤵 신랑 담당</option></select>
         <input type="text" id="newTitle" placeholder="추가할 항목 이름 (예: 축가 핀마이크 확인)" maxlength="120">
         <input type="text" id="newNote" placeholder="메모나 기한 (선택)" maxlength="200">
         <div class="add-msg" id="addMsg"></div>
@@ -750,6 +811,9 @@ function renderChecklist() {
 
   document.querySelectorAll('.seg button').forEach(btn => {
     btn.onclick = () => { checklistFilter = btn.dataset.filter; render(); };
+  });
+  document.querySelectorAll('.who-btn').forEach(btn => {
+    btn.onclick = () => { activeWho = btn.dataset.who; render(); };
   });
   document.getElementById('toggleAdd').onclick = () => {
     addPanelOpen = !addPanelOpen;
@@ -767,6 +831,7 @@ function renderChecklist() {
     const titleEl = document.getElementById('newTitle');
     const noteEl = document.getElementById('newNote');
     const phaseEl = document.getElementById('newPhase');
+    const whoEl = document.getElementById('newWho');
     const msg = document.getElementById('addMsg');
     const title = titleEl.value.trim();
     if (!title) {
@@ -777,6 +842,7 @@ function renderChecklist() {
     DATA.custom.push({
       id: 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       phase: phaseEl.value,
+      who: whoEl ? whoEl.value : 'common',
       title: title,
       note: noteEl.value.trim(),
       custom: true
@@ -798,8 +864,10 @@ function renderChecklist() {
     const pDone = p.items.filter(isDone).length;
     const visibleItems = p.items.filter(it => {
       const d = isDone(it);
-      if (checklistFilter === 'todo') return !d;
-      if (checklistFilter === 'done') return d;
+      if (checklistFilter === 'todo' && d) return false;
+      if (checklistFilter === 'done' && !d) return false;
+      const w = it.who || 'common';
+      if (activeWho !== 'all' && w !== activeWho) return false;
       return true;
     });
     if (visibleItems.length === 0) return;
@@ -861,10 +929,15 @@ function renderChecklist() {
       const d = isDone(it);
       const row = document.createElement('div');
       row.className = 'item' + (d ? ' done' : '');
+      const w = it.who || 'common';
+      const wLabel = w === 'bride' ? '신부' : (w === 'groom' ? '신랑' : '공통');
       row.innerHTML = `
         <div class="box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
         <div class="item-body">
-          <div class="item-title"></div>
+          <div class="item-top">
+            <span class="who-tag ${w}">${wLabel}</span>
+            <div class="item-title"></div>
+          </div>
           ${it.note ? '<div class="item-note"></div>' : ''}
         </div>
       `;
