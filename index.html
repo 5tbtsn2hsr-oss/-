@@ -610,7 +610,11 @@ const HALL_BLANK = {
 
 function blankHall(id) {
   return Object.assign(
-    { id: id || ('h_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), example: false },
+    {
+      id: id || ('h_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+      example: false,
+      scores: Object.assign({}, DEFAULT_SCORES)
+    },
     JSON.parse(JSON.stringify(HALL_BLANK))
   );
 }
@@ -1401,8 +1405,8 @@ function renderHallDetail(h) {
 
       <div class="est-box" id="estBox">
         <div class="est-line"><span>대관료</span><span id="eFee">${fmtMan(est.fee)}</span></div>
-        <div class="est-line"><span>예상 식대 (<span id="eGuar">${est.guar}</span>명 × ${est.meal ? est.meal.toLocaleString() + '원' : '0원'})</span><span id="eMeal">${fmtMan(est.guar * est.meal)}</span></div>
-        <div class="est-line"><span>부가세 설정</span><span>${h.vatInc === '별도' ? '10% 별도 가산' : '포함(또는 미지정)'}</span></div>
+        <div class="est-line"><span>예상 식대 (<span id="eGuar">${est.guar}</span>명 × <span id="eMealUnit">${est.meal ? est.meal.toLocaleString('ko-KR') + '원' : '0원'}</span>)</span><span id="eMeal">${fmtMan(est.guar * est.meal)}</span></div>
+        <div class="est-line"><span>부가세 설정</span><span id="eVat">${h.vatInc === '별도' ? '10% 별도 가산' : '포함(또는 미지정)'}</span></div>
         <div class="est-total"><span>예상 총 견적</span><span id="eTotal">${fmtMan(est.total)}</span></div>
         <div class="est-line" style="margin-top:6px;margin-bottom:0;">
           <span>축의금(${DATA.settings.guests}명×${Math.round(DATA.settings.avgGift / 10000)}만) 대비</span>
@@ -1516,7 +1520,7 @@ function renderHallDetail(h) {
 }
 
 function refreshVatLine(h) {
-  const box = document.querySelector('#estBox .est-line:nth-child(3) span:last-child');
+  const box = document.getElementById('eVat');
   if (box) box.textContent = h.vatInc === '별도' ? '10% 별도 가산' : '포함(또는 미지정)';
 }
 
@@ -1527,6 +1531,8 @@ function updateEstUi(h) {
   eFee.textContent = fmtMan(est.fee);
   const guarEl = document.getElementById('eGuar');
   if (guarEl) guarEl.textContent = est.guar;
+  const mealUnitEl = document.getElementById('eMealUnit');
+  if (mealUnitEl) mealUnitEl.textContent = est.meal ? est.meal.toLocaleString('ko-KR') + '원' : '0원';
   document.getElementById('eMeal').textContent = fmtMan(est.guar * est.meal);
   document.getElementById('eTotal').textContent = fmtMan(est.total);
   const netEl = document.getElementById('eNet');
