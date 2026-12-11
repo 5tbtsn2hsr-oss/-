@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF5EF">
-<meta name="description" content="@hyezziii__ 의 웨딩 플래너. 예산·실지출 대시보드, 본식 111항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만 저장되는 무료 웨딩 기록 도구.">
+<meta name="description" content="@hyezziii__ 의 웨딩 플래너. 예산·실지출 대시보드, 본식 130항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만 저장되는 무료 웨딩 기록 도구.">
 <title>hyezziii__ 웨딩 플래너 | 예산 · 체크리스트 · 허니문 · 캘린더</title>
 <link rel="canonical" href="https://5tbtsn2hsr-oss.github.io/-/checklist/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="hyezziii__ 웨딩 기록">
 <meta property="og:title" content="hyezziii__ 웨딩 플래너 | 예산 · 체크리스트 · 허니문 · 캘린더">
-<meta property="og:description" content="@hyezziii__ 의 웨딩 플래너. 예산·실지출 대시보드와 D-day, 본식 111항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만.">
+<meta property="og:description" content="@hyezziii__ 의 웨딩 플래너. 예산·실지출 대시보드와 D-day, 본식 130항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만.">
 <meta property="og:url" content="https://5tbtsn2hsr-oss.github.io/-/checklist/">
 <meta property="og:image" content="https://5tbtsn2hsr-oss.github.io/-/og-cover.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="hyezziii__ 웨딩 플래너 | 예산 · 체크리스트 · 허니문 · 캘린더">
-<meta name="twitter:description" content="@hyezziii__ 의 웨딩 플래너. 예산 대시보드 · 111항목 체크리스트 · 허니문 · 캘린더.">
+<meta name="twitter:description" content="@hyezziii__ 의 웨딩 플래너. 예산 대시보드 · 130항목 체크리스트 · 허니문 · 캘린더.">
 <meta name="twitter:image" content="https://5tbtsn2hsr-oss.github.io/-/og-cover.png">
 <style>
   :root {
@@ -172,6 +172,60 @@
   .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #DCAE96, #B47462); transition: width .3s ease; }
   .fill.alt { background: linear-gradient(90deg, #C6A6C4, #A9717F); }
 
+  /* ---------- D-day timeline ---------- */
+  .tl {
+    background: linear-gradient(160deg, #FFFCF9 0%, #FAF2EA 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 9px 10px 9px;
+    margin-bottom: 9px;
+  }
+  .tl-hero { display: flex; align-items: center; gap: 9px; padding: 1px 1px 8px; min-width: 0; }
+  .tl-dday {
+    flex: 0 0 auto; font-size: 14px; font-weight: 800; letter-spacing: -.02em;
+    color: var(--accent-deep); background: #F8E9E1; border: 1px solid #F0D8CC;
+    border-radius: 10px; padding: 4px 9px; white-space: nowrap;
+  }
+  .tl-dday.soon { background: #F6E3DC; }
+  .tl-hero-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+  .tl-hero-txt b { font-size: 12px; font-weight: 800; color: var(--text); line-height: 1.3; }
+  .tl-hero-txt b em { font-style: normal; color: var(--accent-deep); }
+  .tl-hero-txt span { font-size: 10px; color: var(--muted); line-height: 1.35; }
+  .tl-pin {
+    flex: 0 0 auto; font-size: 9px; font-weight: 800; letter-spacing: .02em; color: #fff;
+    background: linear-gradient(135deg, #C08A7A, #A9717F); padding: 3px 8px; border-radius: 99px;
+    white-space: nowrap; box-shadow: 0 2px 7px rgba(169,113,127,.24);
+  }
+  .tl-set { flex: 0 0 auto; font-size: 10.5px; padding: 6px 9px; }
+  .tl-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+  .tl-seg {
+    position: relative; display: flex; flex-direction: column; gap: 1px; align-items: flex-start;
+    text-align: left; border: 1px solid #EFE2D4; background: #fff; border-radius: 10px;
+    padding: 6px 7px 7px; cursor: pointer; min-width: 0;
+    transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+  }
+  .tl-seg:hover { border-color: #E4C8B8; background: #FFFCFA; }
+  .tl-seg-dd { font-size: 9px; font-weight: 800; color: var(--text-sub); letter-spacing: -.01em; white-space: nowrap; }
+  .tl-seg-name { font-size: 8.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .tl-mini { width: 100%; height: 4px; border-radius: 99px; background: #F1E6DA; overflow: hidden; margin-top: 3px; }
+  .tl-mini i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #DCAE96, #B47462); transition: width .3s ease; }
+  .tl-seg-n { font-size: 8.5px; font-weight: 700; color: var(--muted); }
+  .tl-seg.is-past { opacity: .6; }
+  .tl-seg.is-done .tl-mini i { background: linear-gradient(90deg, #9DBBA4, #5F8267); }
+  .tl-seg.is-done .tl-seg-n { color: #4F7A58; }
+  .tl-seg.is-cur {
+    border-color: #C08A7A; background: linear-gradient(160deg, #FDF1EA, #F8E4DC);
+    box-shadow: 0 3px 12px rgba(180, 116, 98, .18);
+  }
+  .tl-seg.is-cur .tl-seg-dd, .tl-seg.is-cur .tl-seg-n { color: var(--accent-deep); }
+  .tl-cur-tag {
+    position: absolute; top: -6px; right: -3px; font-size: 8px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #C08A7A, #A9717F); border-radius: 99px; padding: 1px 5px;
+    box-shadow: 0 2px 5px rgba(169, 113, 127, .3);
+  }
+  .tl-hint { margin-top: 6px; font-size: 9.5px; color: var(--muted); line-height: 1.35; }
+
   /* ---------- tabs ---------- */
   .tabs {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
@@ -259,6 +313,21 @@
   .pl { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
   .pk { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; color: var(--accent-deep); }
   .pk .when { color: #A79A90; font-weight: 700; letter-spacing: 0; }
+  .pstep { font-size: 9.5px; font-weight: 800; color: var(--accent-deep); }
+  .ddbadge {
+    font-size: 9px; font-weight: 800; letter-spacing: 0; color: var(--accent-deep);
+    background: var(--accent-soft); border: 1px solid #F0D8CC; padding: 1px 6px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  .pnow {
+    font-size: 8.5px; font-weight: 800; letter-spacing: .01em; color: #fff;
+    background: linear-gradient(135deg, #C08A7A, #A9717F); padding: 1px 6px; border-radius: 99px;
+    white-space: nowrap;
+  }
+  .pgroup.now { box-shadow: inset 3px 0 0 #C08A7A; }
+  .pgroup.now .phead { background: linear-gradient(180deg, #FFF8F3, #FDF1EA); }
+  .pgroup.flash .phead { animation: pflash 1.5s ease; }
+  @keyframes pflash { 0% { background: #FBE3D6; } 100% { background: linear-gradient(180deg, #FFFDFA, #FDF8F2); } }
   .ptitle { font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--text); white-space: normal; overflow-wrap: anywhere; }
   .pr { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
   .pbadge { font-size: 10px; font-weight: 800; color: var(--text-sub); background: #F3EAE0; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
@@ -498,6 +567,9 @@
     .tab .n { font-size: 10px; }
   }
   @media (max-width: 780px) {
+    .tl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tl-hero { flex-wrap: wrap; }
+    .tl-seg-name { font-size: 8px; }
     .cal-layout { grid-template-columns: 1fr; }
     .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
     .tab { gap: 3px; padding: 9px 2px; font-size: 11px; }
@@ -610,7 +682,7 @@ const STORAGE_KEY = 'wedding-checklist.data.v1';
 const APP_ID = 'wedding-checklist';
 
 /* =========================================================
-   결혼준비 체크리스트 (10단계 · 111항목)
+   결혼준비 체크리스트 (11단계 · 130항목)
    ========================================================= */
 const PHASES = [
   {
@@ -657,6 +729,7 @@ const PHASES = [
       { id: 'p3_2c', who: 'bride', title: '스드메 계약 — 메이크업·헤어샵 지정', note: '피부톤·이목구비에 맞는 샵 지정 (혼주 진행 가능 여부 포함)' },
       { id: 'p3_3', who: 'common', title: '웨딩촬영 날짜 예약', note: '성수기 피해 최소 4~6개월 전 날짜 잡기 (야외/로드씬 유무 확인)' },
       { id: 'p3_3b', who: 'bride', title: '스튜디오 촬영용 헤어 변형 출장 아티스트 예약', note: '인기 아티스트는 9~7개월 전 마감 · 드레스 벌 수에 맞춰 스타일 변형 조율' },
+      { id: 'p3_3d', who: 'common', title: '야외 스냅 촬영 시 작가·헬퍼 예약', note: '야외·로드씬 촬영이면 작가·헬퍼·장소 섭외와 우천 대체일까지 확인' },
       { id: 'p3_4a', who: 'bride', title: '촬영용 드레스 셀렉 & 가봉', note: '풍성/슬림/유색 드레스 등 촬영용 2~3벌 확정' },
       { id: 'p3_4b', who: 'groom', title: '촬영용 신랑 수트·셔츠·구두 준비', note: '드레스 벌 수에 맞춰 컬러·보타이·구두 세팅' },
       { id: 'p3_4c', who: 'common', title: '촬영용 캐주얼 룩 준비', note: '커플 톤온톤 캐주얼 1~2벌 맞추기' },
@@ -680,7 +753,8 @@ const PHASES = [
       { id: 'p3_10a', who: 'bride', title: '신부 어머님 혼주 한복 맞춤/대여', note: '예식 3~4개월 전 진행, 노리개·가방·꽃신 포함 확인' },
       { id: 'p3_10b', who: 'groom', title: '신랑 어머님 혼주 한복 맞춤/대여', note: '신부 어머님과 색감 조화 맞추기' },
       { id: 'p3_10c', who: 'common', title: '양가 아버님 혼주 예복(양복)·넥타이·구두 준비', note: '한복 톤과 맞춘 넥타이/행거치프 컬러 통일 (2~4개월 전)' },
-      { id: 'p3_11', who: 'common', title: '양가 부모님 본식 메이크업·헤어 예약', note: '신랑·신부 샵 또는 웨딩홀 내 혼주 메이크업실 시간 확정' }
+      { id: 'p3_11', who: 'common', title: '양가 부모님 본식 메이크업·헤어 예약', note: '신랑·신부 샵 또는 웨딩홀 내 혼주 메이크업실 시간 확정' },
+      { id: 'p4_7a', who: 'common', title: '본식 헬퍼(드레스 도우미) 필요 여부 확인 & 섭외', note: '홀 기본 포함 여부 확인 후 드레스샵 헬퍼나 지인 도우미섭외' }
     ]
   },
   {
@@ -692,6 +766,7 @@ const PHASES = [
       { id: 'p4_1b', who: 'common', title: '신혼집 임장 다니기 (후보 단지·매물 답사)', note: '채광·주차·주변 인프라 직접 둘러보며 시세 감 잡기' },
       { id: 'p4_2', who: 'common', title: '신혼집 매물 최종 계약', note: '등기부등본·융자·전세보증보험 가입 가능 여부 확인' },
       { id: 'p4_2c', who: 'common', title: '신혼부부 대출 알아보기 & 신청', note: '버팀목·신혼특례·디딤돌 등 금리·한도 비교' },
+      { id: 'p4_2d', who: 'common', title: '신혼집 계약 일정·대출 실행·입주일 점검', note: '잔금일·대출 실행일·입주일·전입신고 순서를 한 눈에 정리' },
       { id: 'p4_2b', who: 'common', title: '입주 전 시공 (도배·장판·줄눈·탄성코트·입주청소)', note: '공실 상태에서 진행할 항목만 골라 일정 잡기' },
       { id: 'p4_3_0', who: 'common', title: '혼수 리스트 작성 & 우선순위 정하기', note: '가전·가구·생활용품 목록과 예산을 먼저 정리한 뒤 순차 구매' },
       { id: 'p4_3a', who: 'common', title: '대형 가전 계약 (냉장고·김치냉장고·세탁기·건조기)', note: '오픈런/웨딩할인·카드캐시백 비교, 설치 공간 실측 필수' },
@@ -701,7 +776,8 @@ const PHASES = [
       { id: 'p4_4c', who: 'common', title: '드레스룸·수납장·커튼/블라인드 실측 및 주문', note: '입주 2~3주 전 실측해야 이사 직후 설치 가능' },
       { id: 'p4_5', who: 'common', title: '침구·주방용품·욕실·생활소모품 구매', note: '이불·베개·그릇·수저·냄비·수건·청소용품 구비' },
       { id: 'p4_5b', who: 'common', title: '인터넷 · TV · 정수기 설치 예약', note: '이사 당일/다음 날 바로 쓸 수 있게 사전 예약' },
-      { id: 'p4_6', who: 'common', title: '이사 업체 견적 비교 & 신혼집 입주', note: '손 없는 날·주말 피하면 비용 절약, 엘리베이터 사용 예약' }
+      { id: 'p4_6', who: 'common', title: '이사 업체 견적 비교 & 신혼집 입주', note: '손 없는 날·주말 피하면 비용 절약, 엘리베이터 사용 예약' },
+      { id: 'p4_6b', who: 'common', title: '신혼집 입주·가전·가구 배송 일정 점검', note: '입주일 기준 배송·설치·시공 예약을 한 표로 정리해 겹치지 않게' }
     ]
   },
   {
@@ -715,6 +791,7 @@ const PHASES = [
       { id: 'p5_2b', who: 'groom', title: '형제 꾸밈비 준비 여부 확인', note: '양가 형제·자매 옷값(꾸밈비) 관행 여부 미리 상의하기' },
       { id: 'p5_3', who: 'common', title: '신혼여행지 결정 & 항공권 예약', note: '얼리버드 특가 확인 · 예식 당일 밤 vs 다음 날 출발 결정' },
       { id: 'p5_3b', who: 'common', title: '신혼여행 숙소(리조트·풀빌라·호텔) 예약', note: '허니문 특전(스파·플로팅 조식·룸 업그레이드) 확인' },
+      { id: 'p5_3c', who: 'common', title: '신혼여행 일정표·현지 이동 계획 정리', note: '항공·숙소·투어 시간 맞춰 날짜별 동선과 공항 이동 수단 정리' },
       { id: 'p5_4', who: 'common', title: '여권 유효기간 확인 & 비자/ESTA·국제운전면허', note: '출국일 기준 여권 잔여 6개월 이상 필수' },
       { id: 'p5_5a', who: 'common', title: '환전 · 트래블카드 · 여행자보험 가입', note: '1개월 전까지 환전 완료, 결제 수수료 무료 카드·비상 현금 챙기기' },
       { id: 'p5_5b', who: 'common', title: '현지 투어 · 허니문 스냅 · 맛집 예약 & eSIM', note: '미리 예약 필요한 인기 액티비티 선점하기' },
@@ -730,7 +807,9 @@ const PHASES = [
       { id: 'p6_1b', who: 'common', title: '종이 청첩장 문구 검수 & 발주', note: '날짜·시간·홀 이름·약도·양가 부모님 성함 오타 3번 이상 체크' },
       { id: 'p6_1c', who: 'common', title: '식권 별도 제작 & 여분 수량 확인', note: '청첩장 업체 포함 여부 확인 후 홀 기준에 맞춰 도장/여분 챙기기' },
       { id: 'p6_2', who: 'common', title: '모바일 청첩장 제작', note: '계좌번호·주차 안내·오시는 길·식전 사진·참석 여부 체크 넣기' },
+      { id: 'p6_2b', who: 'common', title: '모바일 청첩장 발송', note: '단톡·문자로 돌리고 참석 여부 회신 기한을 함께 안내' },
       { id: 'p6_3a', who: 'common', title: '하객 명단 정리 & 예상 인원 산정', note: '친척·친구·직장 구분해 보증인원 확정 자료로 쓰기' },
+      { id: 'p6_3e', who: 'common', title: '하객 참석 여부(RSVP) 최종 취합', note: '보증인원·식권 수량 확정 전에 참석·불참 인원 최종 정리' },
       { id: 'p6_3b', who: 'common', title: '청첩장 모임 일정 잡기 & 전달', note: '직장·친구·동호회 등 1~2개월 전부터 천천히 돌기' },
       { id: 'p6_3c', who: 'common', title: '하객 좌석 배치(테이블 배치도) 확정', note: '양가 친척·직장·친구 구역 나눠 1개월~2주 전 확정' },
       { id: 'p6_3d', who: 'common', title: '하객 버스 대절 예약 (필요 시)', note: '타 지역 하객 이동 필요 시 2~3개월 전 차량·집결지·인솔자 섭외' },
@@ -750,6 +829,7 @@ const PHASES = [
       { id: 'p6_4e', who: 'common', title: '혼인서약서 & 성혼선언문 작성', note: '두 사람만의 서약 문구 쓰고 낭독자(아버님/사회자) 정하기' },
       { id: 'p6_4e2', who: 'common', title: '혼인서약서·성혼선언문 낭독 연습 & 출력본 지참', note: '1개월 전 멘트 맞춰보고, 당일 출력 종이 케이스에 챙기기' },
       { id: 'p6_4f', who: 'common', title: '식전 영상 / 식중 감사 영상 제작', note: '보정본으로 홀 스크린 비율(16:9 등) 맞춰 제작 후 USB·메일 전달' },
+      { id: 'p6_4f2', who: 'common', title: '식전영상·본식 음악 파일 최종 완성', note: '홀 스크린 해상도·음원 길이 확인하고 파일명까지 정리해 두기' },
       { id: 'p6_5', who: 'common', title: '본식 최종 식순표 확정 & BGM 선곡', note: '화촉점화·입장곡·서약·축가·부모님 인사·행진곡 음원 준비' },
       { id: 'p6_6', who: 'bride', title: '부케 · 부토니아 · 혼주/사회자 코사지 주문', note: '드레스 실루엣에 맞춘 부케 디자인 확정' },
       { id: 'p6_6b', who: 'bride', title: '부케 받을 친구 섭외 & 부케 말리기 여부 확인', note: '촬영 동선·던지는 타이밍 미리 공유' },
@@ -769,22 +849,40 @@ const PHASES = [
       { id: 'p7_2a', who: 'bride', title: '본식 1주 전 — 헤어 염색 · 클리닉 · 팩 관리', note: '톤 정리와 보습 위주로 무리 없는 관리만 진행' },
       { id: 'p7_2b', who: 'bride', title: '본식 2~4일 전 — 웨딩네일 · 패디 · 속눈썹', note: '젤네일 뜯어지지 않게 식 직전 주에 예약' },
       { id: 'p7_3', who: 'bride', title: '본식 드레스 최종 리얼 가봉 & 이너·구두 챙기기', note: '본식 2~3주 전 체중 변화 반영 수선, 누브라·속바지·구두 확인' },
+      { id: 'p7_3b', who: 'bride', title: '본식 드레스 픽업·반납 방법 확인', note: '픽업일·반납 기한·보증금·오염 책임 조항까지 확인' },
       { id: 'p7_4c', who: 'common', title: '웨딩홀 플라워 미팅 (생화 장식·버진로드 톤 확정)', note: '2~3개월 전 홀 측과 생화 컬러·단상 연출 최종 조율' },
       { id: 'p7_4', who: 'common', title: '웨딩홀 최종 점검 (보증인원·시식·MR·대본·영상 테스트)', note: '최종 식수·테이블 배치·MR 음원·성혼선언문 사본·식전영상 재생 테스트 완료' },
       { id: 'p7_4b', who: 'common', title: '폐백 진행 여부 확인 (진행 시 폐백음식·수모비)', note: '폐백 생략 시 패스, 진행 시 이바지/폐백음식 주문' },
       { id: 'p7_5a', who: 'common', title: '사례비 봉투 — 사회자 · 축가 · 주례', note: '신권으로 준비해 이름 적어두기' },
       { id: 'p7_5b', who: 'common', title: '사례비/잔금 봉투 — 헬퍼 이모님 · 축의대 · 스냅/DVD', note: '헬퍼비·발렛비·잔금 계좌이체/현금 구분 정리' },
       { id: 'p7_5c', who: 'groom', title: '웨딩카 / 당일 샵→홀→공항 이동 수단 확인', note: '드레스·짐 실을 차량, 운전 담당자, 공항 이동 예약' },
-      { id: 'p7_6a', who: 'bride', title: '본식 당일 비상 파우치 싸기', note: '대왕 면봉(눈물 방지), 초콜릿·에너지바, 여분 스타킹, 밴드, 진통제, 보조배터리' },
+      { id: 'p7_6a', who: 'bride', title: '본식 당일 비상 파우치 싸기', note: '대왕 면봉(눈물 방지), 수정용 화장품(립·파우더), 초콜릿·에너지바, 여분 스타킹, 밴드, 진통제, 보조배터리' },
       { id: 'p7_6c', who: 'groom', title: '본식 당일 신랑 구두·검은 양말·예물반지 챙기기', note: '양말은 반드시 긴 검은 양말로, 웨딩밴드(반지 케이스) 전날 밤 가방에 넣기' },
       { id: 'p7_6b', who: 'common', title: '신혼여행 캐리어 싸기 (여권·바우처·상비약)', note: '식 전날 밤까지 모두 싸두고 여권·지갑 재확인' }
     ]
   },
   {
+    id: 'p9b',
+    when: '10단계 · D-2~1주 (최종 점검 · 전달 · 연락망)',
+    title: '최종 점검 · 웨딩홀 전달 · 잔금',
+    items: [
+      { id: 'p9b_1', who: 'common', title: '웨딩홀 보증인원 최종 전달 기한 확인', note: '보증인원 통보 마감일과 초과분·미달분 정산 기준 확인' },
+      { id: 'p9b_2', who: 'common', title: '식순표·음악·영상 파일 웨딩홀 전달', note: '입장·행진·축가 MR과 식전영상을 USB·메일로 전달하고 담당자 확인' },
+      { id: 'p9b_3', who: 'common', title: '사회자·헬퍼·작가 연락망 공유 & 일정 재확인', note: '당일 도착 시간·주차·대기 장소를 단톡방으로 한 번에 공유' },
+      { id: 'p9b_4', who: 'common', title: '당일 이동 동선·시간표 작성', note: '메이크업실→홀→원판→연회장→공항 이동 시간과 담당자 정리' },
+      { id: 'p9b_5', who: 'bride', title: '신랑·신부·혼주 의상·소품 최종 점검', note: '예복·드레스·혼주 한복·구두·액세서리를 한 곳에 모아두고 체크' },
+      { id: 'p9b_6', who: 'common', title: '신혼여행 항공권·숙소·여권 최종 점검', note: '탑승 시간·수하물 규정보고·여권 이름까지 다시 확인' },
+      { id: 'p9b_7', who: 'common', title: '잔금 결제 일정·금액 확인', note: '식대·대관료·스냅·DVD 잔금과 카드 한도, 결제 담당자까지 정리' }
+    ]
+  },
+  {
     id: 'p10',
-    when: '10단계 · D-Day ~ 예식 후 (본식 · 정산 · 행정)',
+    when: '11단계 · D-1일~당일 이후 (본식 · 정산 · 행정)',
     title: '본식 당일 · 정산 · 행정 마무리',
     items: [
+      { id: 'p8_0a', who: 'bride', title: '부케·코사지 수령 & 상태 확인', note: '냉장 보관 요청, 시든 꽃 교체·코사지 핀 수량까지 확인' },
+      { id: 'p8_0b', who: 'common', title: '식권·도장·현금봉투·혼인서약서 챙기기', note: '축의대 가방·장부와 함께 한곳에 모아두고 전날 밤 최종 확인' },
+      { id: 'p8_0c', who: 'common', title: '전날 무리하지 않고 식사·충분한 수면', note: '늦은 밤 작업은 피하고 물을 충분히 마셔 다음 날 부기를 빼기' },
       { id: 'p8_1', who: 'common', title: '본식 메이크업샵 출발 & 본식 진행', note: '여유 있게 도착하고 식 중엔 천천히 걸으며 많이 웃기' },
       { id: 'p8_1b', who: 'common', title: '원판 기념사진 · 부케 던지기 · 아이폰 스냅 촬영', note: '가족·친척·친구 순서 안내, 연회장 인사 돌기' },
       { id: 'p8_2', who: 'common', title: '식대·대관료 잔금 정산 & 축의금 장부 정리', note: '축의대 담당자와 봉투·장부·모바일 축의금 대조해 정리' },
@@ -795,6 +893,34 @@ const PHASES = [
     ]
   }
 ];
+
+/* =========================================================
+   시기별 D-day 타임라인 (8구간)
+   각 구간은 단계(p1~p10)와 1:1로 묶어 진행률을 계산한다.
+   ========================================================= */
+const TIMELINE = [
+  { dd: 'D-12~10개월', name: '시작 · 큰 계약', phases: ['p1', 'p2'] },
+  { dd: 'D-9~7개월', name: '스드메 · 촬영 · 허니문', phases: ['p3', 'p6'] },
+  { dd: 'D-6~5개월', name: '의상 · 신혼집', phases: ['p4', 'p5'] },
+  { dd: 'D-4~3개월', name: '청첩장 준비', phases: ['p7'] },
+  { dd: 'D-3~2개월', name: '식순 · 섭외', phases: ['p8'] },
+  { dd: 'D-1개월', name: '최종 미팅 · 뷰티', phases: ['p9'] },
+  { dd: 'D-2~1주', name: '최종 점검 · 전달', phases: ['p9b'] },
+  { dd: 'D-1일~당일', name: '본식 · 정산', phases: ['p10'] }
+];
+
+/* 남은 일수 → 현재 타임라인 구간 (예식일 미정이면 -1) */
+function segIndexForDays(d) {
+  if (d == null) return -1;
+  if (d <= 7) return 7;
+  if (d <= 29) return 6;
+  if (d <= 59) return 5;
+  if (d <= 90) return 4;
+  if (d <= 151) return 3;
+  if (d <= 212) return 2;
+  if (d <= 304) return 1;
+  return 0;
+}
 
 
 /* =========================================================
@@ -1213,8 +1339,79 @@ function rowShell(id, kind, open, st, leftTag, title, note, custom) {
 function phaseMeta(p) {
   const parts = String(p.when || '').split('·');
   const step = (parts[0] || '').trim();
-  let rest = (parts.slice(1).join('·') || '').trim().replace(/\(.*$/, '').trim();
-  return { step, rest };
+  const rest = (parts.slice(1).join('·') || '').trim();
+  const dd = rest.replace(/\s*\(.*$/, '').trim();
+  const m = /\(([^)]*)\)\s*$/.exec(rest);
+  const sub = m ? m[1].trim() : '';
+  return { step, dd, sub };
+}
+
+/* 시기별 타임라인 — 지금 시기 하이라이트 + 구간별 진행률 */
+function timelineHTML(phases) {
+  const dd = ddayInfo();
+  const cur = segIndexForDays(dd);
+  const byId = {};
+  phases.forEach(p => { byId[p.id] = p; });
+
+  const segCount = s => {
+    let total = 0, done = 0;
+    (s.phases || []).forEach(pid => {
+      const ph = byId[pid];
+      if (!ph) return;
+      ph.items.forEach(it => { total++; if (isDoneId(it.id)) done++; });
+    });
+    return { total, done };
+  };
+
+  const segs = TIMELINE.map((s, i) => {
+    const c = segCount(s);
+    const pct = c.total ? Math.round(c.done / c.total * 100) : 0;
+    const cls = ['tl-seg'];
+    if (i === cur) cls.push('is-cur');
+    else if (cur >= 0 && i < cur) cls.push('is-past');
+    if (c.total && c.done === c.total) cls.push('is-done');
+    return `<button type="button" class="${cls.join(' ')}" data-act="seg-jump" data-seg="${i}" aria-label="${esc(s.dd)} ${esc(s.name)} ${c.done}/${c.total} 완료" title="${esc(s.dd)} · ${esc(s.name)}">
+      ${i === cur ? '<span class="tl-cur-tag">지금</span>' : ''}
+      <span class="tl-seg-dd">${esc(s.dd)}</span>
+      <span class="tl-seg-name">${esc(s.name)}</span>
+      <span class="tl-mini"><i style="width:${pct}%"></i></span>
+      <span class="tl-seg-n">${c.done}/${c.total}</span>
+    </button>`;
+  }).join('');
+
+  let hero;
+  if (dd == null) {
+    hero = `<span class="tl-dday">D-?</span>
+      <div class="tl-hero-txt"><b>예식일을 넣으면 지금 시기를 짚어 드려요</b><span>설정에서 예식일을 입력하면 타임라인에 ‘지금’ 표시가 생겨요</span></div>
+      <button type="button" class="btn-primary tl-set" data-act="open-settings">예식일 입력</button>`;
+  } else {
+    const s = TIMELINE[cur];
+    const c = segCount(s);
+    const label = dd > 0 ? 'D-' + dd : (dd === 0 ? 'D-DAY ♥' : 'D+' + Math.abs(dd));
+    let b, sub, pin;
+    if (dd > 0) {
+      b = `지금은 <em>${esc(s.dd)}</em> 시기예요`;
+      sub = `이 시기 할 일 ${c.total}개 중 ${c.done}개 완료 · 남은 ${c.total - c.done}개`;
+      pin = '지금 할 시기';
+    } else if (dd === 0) {
+      b = `오늘이 예식일이에요 · <em>${esc(s.dd)}</em>`;
+      sub = `이 시기 할 일 ${c.total}개 중 ${c.done}개 완료`;
+      pin = '오늘';
+    } else {
+      b = '예식 후 마무리 시기예요';
+      sub = '정산 · 감사 인사 · 혼인신고까지 남은 일을 확인해 보세요';
+      pin = '마무리';
+    }
+    hero = `<span class="tl-dday${dd >= 0 && dd <= 60 ? ' soon' : ''}">${label}</span>
+      <div class="tl-hero-txt"><b>${b}</b><span>${sub}</span></div>
+      <span class="tl-pin">${pin}</span>`;
+  }
+
+  return `<section class="tl" aria-label="D-day 타임라인">
+    <div class="tl-hero">${hero}</div>
+    <div class="tl-grid">${segs}</div>
+    <div class="tl-hint">시기를 누르면 그 시기 단계가 펼쳐져요 · 항목을 완료하면 진행률이 함께 올라가요</div>
+  </section>`;
 }
 
 function statusOptions(cur) {
@@ -1229,8 +1426,13 @@ function renderChecklistView() {
   const all = weddingItems();
   const q = (document.getElementById('wSearch') || {}).value || '';
   const allCollapsed = phases.every(p => state.collapsed.has(p.id));
+  const ddToday = ddayInfo();
+  const curSeg = segIndexForDays(ddToday);
+  const curSegObj = curSeg >= 0 ? TIMELINE[curSeg] : null;
 
   let html = `
+    ${timelineHTML(phases)}
+
     <section class="panel filter-panel">
       <div class="frow">
         <select class="f-sel" id="wStatusFilter" aria-label="상태 필터">${statusOptions(state.wStatus)}</select>
@@ -1264,11 +1466,12 @@ function renderChecklistView() {
     const doneCnt = p.items.filter(it => isDoneId(it.id)).length;
     const meta = phaseMeta(p);
     const collapsed = state.collapsed.has(p.id);
+    const isNow = !!curSegObj && curSegObj.phases.indexOf(p.id) >= 0;
     html += `
-      <div class="pgroup${collapsed ? ' collapsed' : ''}" data-pid="${p.id}">
+      <div class="pgroup${collapsed ? ' collapsed' : ''}${isNow ? ' now' : ''}" data-pid="${p.id}">
         <button type="button" class="phead" data-act="collapse" data-pid="${p.id}" aria-expanded="${collapsed ? 'false' : 'true'}">
           <span class="pl">
-            <span class="pk">${esc(meta.step)}${meta.rest ? `<span class="when">· ${esc(meta.rest)}</span>` : ''}</span>
+            <span class="pk"><span class="pstep">${esc(meta.step)}</span><span class="ddbadge">${esc(meta.dd)}</span>${isNow ? '<span class="pnow">지금</span>' : ''}${meta.sub ? `<span class="when">${esc(meta.sub)}</span>` : ''}</span>
             <span class="ptitle">${esc(p.title)}</span>
           </span>
           <span class="pr">
@@ -2044,6 +2247,22 @@ function init() {
     }
     if (act === 'chip-who') { state.wWho = el.dataset.who; renderChecklistView(); return; }
     if (act === 'chip-phase') { state.wPhase = el.dataset.phase; renderChecklistView(); return; }
+    if (act === 'seg-jump') {
+      const s = TIMELINE[Number(el.dataset.seg)];
+      if (!s) return;
+      s.phases.forEach(pid => state.collapsed.delete(pid));
+      state.wPhase = 'all'; state.wStatus = 'all'; state.wWho = 'all';
+      renderChecklistView();
+      const first = document.querySelector('.pgroup[data-pid="' + s.phases[0] + '"]');
+      if (first) {
+        first.classList.add('flash');
+        setTimeout(() => first.classList.remove('flash'), 1600);
+        try { first.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+      }
+      toast(s.dd + ' 시기 단계를 펼쳤어요.');
+      return;
+    }
+    if (act === 'open-settings') { openSettings(); return; }
     if (act === 'chip-cat') { state.hCat = el.dataset.cat; renderHoneyView(); return; }
     if (act === 'add-toggle') {
       const k = el.dataset.kind;
