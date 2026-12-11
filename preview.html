@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>preview</title>
+<style>
+  html,body{margin:0;background:#e8e4de;font:12px/1.4 -apple-system,sans-serif}
+  .phone{width:390px;margin:0 auto;background:#fff}
+  iframe{display:block;width:390px;border:0;height:2400px}
+</style>
+</head>
+<body>
+<div class="phone"><iframe id="fr" src="./"></iframe></div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search).get('p');
+  document.getElementById('fr').src = (p ? './' + p + '/' : './') + '?v=' + Date.now();
+})();
+</script>
+</body></html>

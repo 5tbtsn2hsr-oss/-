@@ -90,13 +90,13 @@
   }
   .couple:focus { background: #fff; box-shadow: 0 0 0 2px #F0D8CC; }
   .csub {
-    margin-top: 1px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
-    color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    display: flex; align-items: center; gap: 4px; min-width: 0;
+    margin-top: 1px; font-size: 9.5px; font-weight: 700; letter-spacing: .05em;
+    color: var(--muted); min-width: 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px;
   }
+  .csub > span, .csub > a { min-width: 0; white-space: nowrap; }
   .csub .csep { color: var(--border); }
-  .csub > span, .csub > a { min-width: 0; }
-  .csub .hdl { color: var(--accent-deep); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+  .csub .hdl { color: var(--accent-deep); text-decoration: none; }
   .csub .hdl:hover { text-decoration: underline; }
   .tacts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .dday {
