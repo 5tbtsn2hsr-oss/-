@@ -11,7 +11,7 @@
 <script>
 (function(){
   var p = new URLSearchParams(location.search).get('p');
-  if (p) document.getElementById('fr').src = './' + p + '/';
+  document.getElementById('fr').src = (p ? './' + p + '/' : './') + '?v=' + Date.now();
 })();
 </script>
 </body></html>
