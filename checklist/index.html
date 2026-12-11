@@ -95,6 +95,7 @@
     display: flex; align-items: center; gap: 4px; min-width: 0;
   }
   .csub .csep { color: var(--border); }
+  .csub > span, .csub > a { min-width: 0; }
   .csub .hdl { color: var(--accent-deep); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
   .csub .hdl:hover { text-decoration: underline; }
   .tacts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
@@ -1125,7 +1126,7 @@ function renderDash() {
     else { badge.textContent = 'D+' + Math.abs(dd); badge.classList.remove('soon'); }
   }
   const tag = document.getElementById('wedDateTag');
-  if (tag) tag.textContent = s.weddingDate ? 'Wedding Date · ' + fmtDateShort(s.weddingDate) : '예식일 미정';
+  if (tag) tag.textContent = s.weddingDate ? fmtDateShort(s.weddingDate) : '예식일 미정';
 
   set('tabN1', String(weddingItems().length));
   set('tabN2', String(honeyItems().length));
