@@ -417,6 +417,7 @@
     .t-full { display: none; }
     .t-short { display: inline; }
     .kpi-label .en, .kpi-label .dotsep { display: none; }
+    .eyebrow .sep, .pwhen-extra { display: none; }
     .kpi-label { font-size: 10px; letter-spacing: .04em; }
     .couple { font-size: 17px; }
     .acts { width: 100%; }
@@ -446,8 +447,9 @@
     .trow .cell[data-label]::before {
       content: attr(data-label);
       display: block; font-size: 9px; font-weight: 800; letter-spacing: .05em;
-      color: #BCAFA4; margin-bottom: 3px;
+      color: #BCAFA4; margin-bottom: 3px; text-align: left;
     }
+    .trow input[type="date"].f { font-size: 9.5px; }
     .c-title[data-label]::before, .c-who[data-label]::before { content: none; }
     .c-who { padding-right: 26px; }
     .status-sel { font-size: 11px; padding: 6px 8px; }
@@ -1153,7 +1155,7 @@ function renderChecklistView() {
         <button type="button" class="phead" data-act="collapse" data-pid="${p.id}">
           <span class="pwhen">${esc(when)}</span>
           <span class="ptitle">${esc(p.title)}</span>
-          ${whenRest ? `<span class="ptitle" style="flex:0 0 auto;font-weight:600;color:#A79A90;font-size:10.5px">${esc(whenRest)}</span>` : ''}
+          ${whenRest ? `<span class="ptitle pwhen-extra" style="flex:0 0 auto;font-weight:600;color:#A79A90;font-size:10.5px">${esc(whenRest)}</span>` : ''}
           <span class="pbadge${doneCnt === p.items.length ? ' all' : ''}">${doneCnt}/${p.items.length}</span>
           <span class="chev">▾</span>
         </button>
