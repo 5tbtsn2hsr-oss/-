@@ -313,10 +313,10 @@
   .cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10px; color: var(--muted); margin-bottom: 9px; }
   .cal-legend .dot { margin-right: 4px; }
   .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; vertical-align: 1px; }
-  .dot.wed { background: var(--rose); }
-  .dot.honey { background: var(--gold); }
-  .dot.dday { background: #8E6A9B; }
-  .dot.etc { background: #8A9A8B; }
+  .dot.dw { background: var(--rose); }
+  .dot.dh { background: var(--gold); }
+  .dot.dd { background: #8E6A9B; }
+  .dot.de { background: #8A9A8B; }
   .cal-head { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 10px; font-weight: 800; color: var(--muted); text-align: center; padding: 0 0 5px; letter-spacing: .06em; }
   .cal-head .sun { color: #C4675C; }
   .cal-head .sat { color: #5B7A9B; }
@@ -767,10 +767,10 @@ const STATUS = {
   paid:   { label: '결제완료', cls: 'st-paid' }
 };
 const EVTYPE = {
-  wedding: { label: '본식 준비', dot: 'wed' },
-  honey:   { label: '신혼여행', dot: 'honey' },
-  dday:    { label: 'Wedding D-Day', dot: 'dday' },
-  etc:     { label: '기타', dot: 'etc' }
+  wedding: { label: '본식 준비', dot: 'dw' },
+  honey:   { label: '신혼여행', dot: 'dh' },
+  dday:    { label: 'Wedding D-Day', dot: 'dd' },
+  etc:     { label: '기타', dot: 'de' }
 };
 
 /* =========================================================
@@ -1473,7 +1473,7 @@ function renderCalendarView() {
     const isToday = ds === today;
     const isSel = ds === state.calSel;
     const isDday = !!DATA.settings.weddingDate && ds === DATA.settings.weddingDate;
-    const dots = evs.slice(0, 4).map(e => `<i class="dot ${EVTYPE[e.type] ? EVTYPE[e.type].dot : 'etc'}"></i>`).join('');
+    const dots = evs.slice(0, 4).map(e => `<i class="dot ${EVTYPE[e.type] ? EVTYPE[e.type].dot : 'de'}"></i>`).join('');
     cells += `<button type="button" class="cell${other ? ' other' : ''}${dow === 0 ? ' sun' : ''}${dow === 6 ? ' sat' : ''}${isToday ? ' today' : ''}${isSel ? ' sel' : ''}${isDday ? ' ddaycell' : ''}"
       data-act="pick" data-date="${ds}" ${other ? 'data-other="1"' : ''}>
       <span class="dnum">${cd}</span>
@@ -1506,9 +1506,9 @@ function renderCalendarView() {
           <button type="button" class="icon-btn" data-act="cal-next" aria-label="다음 달">›</button>
         </div>
         <div class="cal-legend">
-          <span><i class="dot wed"></i>본식 준비 일정</span>
-          <span><i class="dot honey"></i>신혼여행 일정</span>
-          <span><i class="dot dday"></i>Wedding D-Day</span>
+          <span><i class="dot dw"></i>본식 준비 일정</span>
+          <span><i class="dot dh"></i>신혼여행 일정</span>
+          <span><i class="dot dd"></i>Wedding D-Day</span>
         </div>
         <div class="cal-head"><span class="sun">SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span class="sat">SAT</span></div>
         <div class="grid">${cells}</div>
