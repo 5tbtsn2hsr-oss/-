@@ -1138,7 +1138,10 @@ function statusPicksHTML(id, st) {
 }
 
 function rowShell(id, kind, open, st, leftTag, title, note, custom) {
-  return `<div class="row${open ? ' open' : ''}${isDoneId(id) ? ' is-done' : ''}" data-id="${esc(id)}" data-kind="${kind}" data-status="${st}">
+  const d0 = detail(id);
+  const searchTxt = [title, note, d0.vendor, d0.memo, kind === 'honey' ? '' : '']
+    .filter(Boolean).join(' ').toLowerCase();
+  return `<div class="row${open ? ' open' : ''}${isDoneId(id) ? ' is-done' : ''}" data-id="${esc(id)}" data-kind="${kind}" data-status="${st}" data-search="${esc(searchTxt)}">
       <div class="row-main" data-act="row-toggle" data-id="${esc(id)}" role="button" tabindex="0" aria-expanded="${open ? 'true' : 'false'}">
         ${leftTag}
         <span class="row-body">
@@ -1540,7 +1543,10 @@ function setStatus(id, st, silent) {
   syncRow(id);
   refreshGroupBadges();
   renderDash();
-  if (!silent) toast(st === 'none' ? '상태를 미정으로 되돌렸어요.' : STATUS[st].label + '으로 바꿨어요.');
+  if (!silent) {
+    const msg = { none: '상태를 미정으로 되돌렸어요.', review: '검토필요로 표시했어요.', booked: '예약완료로 표시했어요.', paid: '결제완료로 표시했어요.' };
+    toast(msg[st] || '상태를 바꿨어요.');
+  }
 }
 
 function cycleStatus(id) {
