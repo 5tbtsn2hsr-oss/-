@@ -60,14 +60,14 @@
     box-shadow: var(--shadow);
     margin-bottom: 12px;
   }
-  .brand { display: flex; gap: 12px; align-items: center; min-width: 0; }
+  .brand { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1 1 300px; }
   .mark {
     width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px;
     background: linear-gradient(140deg, #F5DFD2, #EBC8C5);
     display: grid; place-items: center; font-size: 20px;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(180,116,98,.16);
   }
-  .brand-text { min-width: 0; }
+  .brand-text { min-width: 0; flex: 1 1 auto; }
   .eyebrow {
     display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
     font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
@@ -80,7 +80,7 @@
     max-width: 100%; cursor: text;
   }
   .couple:focus { background: #fff; box-shadow: 0 0 0 2px #F0D8CC; }
-  .acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex: 0 0 auto; }
   .dday {
     font-size: 12px; font-weight: 700; color: var(--accent-deep);
     background: #F8E9E1; border: 1px solid #F0D8CC;
@@ -223,7 +223,7 @@
   .tbl { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .tbl-head, .trow {
     display: grid;
-    grid-template-columns: 70px minmax(0,1.75fr) 106px minmax(0,0.95fr) 96px 96px 118px minmax(0,1.15fr) 30px;
+    grid-template-columns: 66px minmax(0,1.7fr) 104px minmax(0,0.9fr) 92px 92px 132px minmax(0,1.1fr) 28px;
     gap: 8px; align-items: center;
   }
   .tbl-head {
@@ -270,7 +270,7 @@
   .f:focus { border-color: #E3BFAF; box-shadow: 0 0 0 3px #FBEDE6; }
   .f::placeholder { color: #C6B9AE; }
   input.money { text-align: right; font-variant-numeric: tabular-nums; }
-  input[type="date"].f { font-size: 10.5px; padding: 5px 4px; }
+  input[type="date"].f { font-size: 10.5px; padding: 4px 2px; }
   .status-sel {
     width: 100%; font-size: 10.5px; font-weight: 700; padding: 4px 5px; border-radius: 99px;
     border: 1px solid; text-align: center; cursor: pointer; outline: none;
@@ -1058,6 +1058,10 @@ function renderDash() {
   set('tabN1', String(weddingItems().length));
   set('tabN2', String(honeyItems().length));
   set('tabN3', String(buildEvents().length));
+  set('wSumEst', fmtW(t.w.est));
+  set('wSumAct', fmtW(t.w.act));
+  set('hSumEst', fmtW(t.h.est));
+  set('hSumAct', fmtW(t.h.act));
 
   const nameEl = document.getElementById('coupleName');
   if (nameEl && document.activeElement !== nameEl) nameEl.textContent = s.couple || '혜진 ♥ 신랑 웨딩 플래너';
@@ -1073,8 +1077,9 @@ function statusSelect(id, kind, st) {
   </select>`;
 }
 function moneyInput(id, kind, f, val, label) {
-  return `<input class="f money" type="number" inputmode="numeric" min="0" step="1000"
-    data-k="${kind}" data-id="${esc(id)}" data-f="${f}" value="${val ? val : ''}" placeholder="0" aria-label="${esc(label)}">`;
+  const shown = val ? Number(val).toLocaleString('ko-KR') : '';
+  return `<input class="f money" type="text" inputmode="numeric" autocomplete="off"
+    data-k="${kind}" data-id="${esc(id)}" data-f="${f}" value="${shown}" aria-label="${esc(label)}">`;
 }
 function textInput(id, kind, f, val, ph, label) {
   return `<input class="f" type="text" data-k="${kind}" data-id="${esc(id)}" data-f="${f}"
@@ -1116,9 +1121,9 @@ function renderChecklistView() {
     </section>
 
     <div class="sumstrip">
-      <span>본식 전체 금액 <b>${fmtW(t.w.est)}</b></span>
+      <span>본식 전체 금액 <b id="wSumEst">${fmtW(t.w.est)}</b></span>
       <span class="tag">·</span>
-      <span>실지출 합계 <b>${fmtW(t.w.act)}</b></span>
+      <span>실지출 합계 <b id="wSumAct">${fmtW(t.w.act)}</b></span>
       <span class="tag">필터와 관계없이 본식 전체 기준</span>
     </div>
 
@@ -1214,9 +1219,9 @@ function renderHoneyView() {
     </section>
 
     <div class="sumstrip">
-      <span>허니문 전체 금액 <b>${fmtW(t.h.est)}</b></span>
+      <span>허니문 전체 금액 <b id="hSumEst">${fmtW(t.h.est)}</b></span>
       <span class="tag">·</span>
-      <span>실지출 합계 <b>${fmtW(t.h.act)}</b></span>
+      <span>실지출 합계 <b id="hSumAct">${fmtW(t.h.act)}</b></span>
       <span class="tag">예상·실지출은 위 대시보드에 합산돼요</span>
     </div>
 
@@ -1890,6 +1895,17 @@ function init() {
 
   document.addEventListener('input', handleField);
   document.addEventListener('change', handleField);
+
+  document.addEventListener('focusin', (e) => {
+    const el = e.target.closest && e.target.closest('input.money');
+    if (el) el.value = String(el.value || '').replace(/[^0-9]/g, '');
+  });
+  document.addEventListener('focusout', (e) => {
+    const el = e.target.closest && e.target.closest('input.money');
+    if (!el) return;
+    const v = toNum((detail(el.dataset.id) || {})[el.dataset.f]);
+    el.value = v ? v.toLocaleString('ko-KR') : '';
+  });
 
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && document.querySelector('.overlay')) { closeModal(); pendingConfirm = null; }
