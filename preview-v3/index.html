@@ -147,7 +147,7 @@
   .bar .bl { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 9.5px; color: var(--text-sub); margin-bottom: 3px; }
   .bar .bl b { font-size: 10.5px; font-weight: 800; color: var(--text); }
   .bar .bl .v { display: none; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
-  .dash.open .bar .bl .v { display: inline; }
+  .dash.open .bar .bl .v { display: none; }
   .track { height: 5px; border-radius: 99px; background: #EFE3D6; overflow: hidden; }
   .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #DCAE96, #B47462); transition: width .3s ease; }
   .fill.alt { background: linear-gradient(90deg, #C6A6C4, #A9717F); }
@@ -431,6 +431,7 @@
     .couple { font-size: 19px; }
     .mark { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; font-size: 19px; }
     .dash { padding: 11px 14px 12px; border-radius: 20px; }
+    .dash.open .bar .bl .v { display: inline; }
     .dash-sum { flex-direction: row; flex-wrap: wrap; gap: 3px 16px; align-items: baseline; }
     .dline { gap: 3px 16px; }
     .dsum b { font-size: 15px; }
@@ -464,9 +465,9 @@
   @media (max-width: 780px) {
     .cal-layout { grid-template-columns: 1fr; }
     .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
-    .tab { flex-direction: column; gap: 2px; }
-    .tab .ic { font-size: 12px; }
-    .tab .n { font-size: 9px; }
+    .tab { gap: 3px; padding: 9px 2px; font-size: 11px; }
+    .tab .ic { display: none; }
+    .tab .n { font-size: 8.5px; padding: 1px 4px; }
   }
 </style>
 </head>
@@ -1302,8 +1303,8 @@ function renderHoneyView() {
       <div class="pgroup${collapsed ? ' collapsed' : ''}" data-pid="h_${esc(cat)}">
         <button type="button" class="phead" data-act="collapse" data-pid="h_${esc(cat)}" aria-expanded="${collapsed ? 'false' : 'true'}">
           <span class="pl">
-            <span class="pk">${esc(cat)}<span class="when">· ${catItems.length}개 항목</span></span>
-            <span class="ptitle">${esc(cat)} 준비</span>
+            <span class="pk"><span class="when">${catItems.length}개 항목</span></span>
+            <span class="ptitle">${esc(cat)}</span>
           </span>
           <span class="pr">
             <span class="pbadge${doneCnt === catItems.length ? ' all' : ''}">${doneCnt}/${catItems.length}</span>

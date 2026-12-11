@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -13,9 +13,10 @@
     --surface: #FFFFFF;
     --surface-sub: #F6EEE5;
     --text: #2E2723;
-    --text-sub: #7C6F66;
-    --muted: #A79A90;
+    --text-sub: #7A6D64;
+    --muted: #A2948A;
     --border: #EBE0D3;
+    --line: #F7F0E7;
     --accent: #B47462;
     --accent-deep: #9B5D53;
     --accent-soft: #F8EAE3;
@@ -24,8 +25,8 @@
     --gold: #C49A5C;
     --done: #5F8267;
     --warn: #C25B4B;
-    --shadow: 0 4px 18px rgba(74, 52, 40, 0.06);
-    --radius: 18px;
+    --shadow: 0 3px 14px rgba(74, 52, 40, 0.05);
+    --radius: 16px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   [hidden] { display: none !important; }
@@ -44,65 +45,49 @@
   button, input, select, textarea { font-family: inherit; }
 
   .wrap {
-    max-width: 1160px;
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    padding: 10px 10px calc(26px + env(safe-area-inset-bottom));
   }
 
   /* ---------- header ---------- */
   .top {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; flex-wrap: wrap;
-    padding: 15px 18px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 12px;
     background: linear-gradient(135deg, #FFFDFB 0%, #FBF1E9 100%);
     border: 1px solid var(--border);
-    border-radius: 22px;
+    border-radius: 18px;
     box-shadow: var(--shadow);
-    margin-bottom: 12px;
+    margin-bottom: 9px;
   }
-  .brand { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1 1 300px; }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1 1 auto; }
   .mark {
-    width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px;
+    width: 36px; height: 36px; flex: 0 0 36px; border-radius: 11px;
     background: linear-gradient(140deg, #F5DFD2, #EBC8C5);
-    display: grid; place-items: center; font-size: 20px;
-    box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 2px 6px rgba(180,116,98,.16);
+    display: grid; place-items: center; font-size: 17px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.7), 0 2px 5px rgba(180,116,98,.14);
   }
-  .brand-text { min-width: 0; flex: 1 1 auto; }
-  .eyebrow {
-    display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
-    font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--muted); font-weight: 700;
-  }
-  .eyebrow .sep { width: 1px; height: 9px; background: #DCCFC1; }
+  .btext { min-width: 0; flex: 1 1 auto; }
   .couple {
-    margin: 2px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -.015em;
-    outline: none; border-radius: 7px; padding: 1px 4px; margin-left: -4px;
-    max-width: 100%; cursor: text;
+    margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; line-height: 1.22;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    outline: none; border-radius: 6px; padding: 0 3px; margin-left: -3px; cursor: text;
   }
   .couple:focus { background: #fff; box-shadow: 0 0 0 2px #F0D8CC; }
-  .acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex: 0 0 auto; }
+  .csub {
+    margin-top: 1px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
+    color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tacts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .dday {
-    font-size: 12px; font-weight: 700; color: var(--accent-deep);
+    font-size: 11.5px; font-weight: 800; color: var(--accent-deep);
     background: #F8E9E1; border: 1px solid #F0D8CC;
-    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
   }
   .dday.soon { background: #F6E3DC; }
-  .btn {
-    border: 1px solid var(--border); background: #fff; color: var(--text);
-    font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 10px;
-    cursor: pointer; white-space: nowrap; transition: background .15s ease, border-color .15s ease;
-  }
-  .btn:hover { background: #FFFBF7; border-color: #E0D2C3; }
-  .btn-primary {
-    border: 0; background: linear-gradient(135deg, #C08A7A, #A9717F); color: #fff;
-    font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px;
-    cursor: pointer; box-shadow: 0 4px 12px rgba(169,113,127,.24); white-space: nowrap;
-  }
-  .btn-primary:hover { filter: brightness(1.04); }
-  .btn-danger { border: 1px solid #EDC7BE; background: #fff; color: var(--warn); font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
   .icon-btn {
-    width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border);
-    background: #fff; color: var(--text-sub); cursor: pointer; font-size: 14px; line-height: 1;
+    width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+    background: #fff; color: var(--text-sub); cursor: pointer; font-size: 15px; line-height: 1;
     display: grid; place-items: center;
   }
   .icon-btn:hover { background: #FFF6F1; color: var(--accent-deep); }
@@ -111,224 +96,265 @@
   .dash {
     background: linear-gradient(168deg, #FCF4EC 0%, #F9F0E8 55%, #FAF2EE 100%);
     border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 13px;
+    border-radius: 18px;
+    padding: 9px 11px 10px;
     box-shadow: var(--shadow);
-    margin-bottom: 12px;
+    margin-bottom: 9px;
   }
-  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 9px; }
+  .dash-head {
+    width: 100%; display: flex; align-items: center; gap: 8px;
+    border: 0; background: transparent; padding: 0; cursor: pointer; text-align: left; min-width: 0;
+  }
+  .dash-sum { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
+  .dline { display: flex; align-items: baseline; gap: 3px 12px; flex-wrap: wrap; min-width: 0; }
+  .dsum { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+  .dsum .k { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--muted); }
+  .dsum b { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
+  .dsum b.rose { color: #B4645E; }
+  .dsum b.green { color: #4F7A58; }
+  .dsum b.minus { color: var(--warn); }
+  .dsum i { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+  .dash-more { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; color: var(--accent-deep); flex: 0 0 auto; }
+  .dash-more .chev { transition: transform .2s ease; color: var(--accent-deep); font-size: 9px; }
+  .dash.open .dash-more .chev { transform: rotate(180deg); }
+  .dash-more .lbl::after { content: '상세'; }
+  .dash.open .dash-more .lbl::after { content: '접기'; }
+
+  .kpis { display: none; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 9px; }
+  .dash.open .kpis { display: grid; }
   .kpi {
-    position: relative;
-    background: #fff; border: 1px solid #F2E7DA; border-radius: 15px;
-    padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 3px;
-    box-shadow: 0 1px 3px rgba(74,52,40,.04); min-width: 0; text-align: left;
-    transition: box-shadow .16s ease, transform .16s ease;
+    background: #fff; border: 1px solid #F2E7DA; border-radius: 13px;
+    padding: 8px 10px 9px; display: flex; flex-direction: column; gap: 2px; min-width: 0; text-align: left;
   }
   .kpi.editable { cursor: pointer; }
-  .kpi.editable:hover { box-shadow: 0 4px 14px rgba(74,52,40,.10); }
-  .kpi-label {
+  .kpi.editable:hover { box-shadow: 0 4px 14px rgba(74,52,40,.09); }
+  .klabel {
     display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-    color: var(--muted);
+    font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
   }
-  .kpi-label .ic { font-size: 10px; opacity: .8; }
-  .kpi-value {
-    font-size: 19px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap;
-    overflow: hidden; text-overflow: ellipsis;
-  }
-  .kpi-value.rose { color: #B4645E; }
-  .kpi-value.green { color: #4F7A58; }
-  .kpi-value.minus { color: var(--warn); }
-  .kpi-sub { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
-  .kpi-sub .up { color: var(--warn); font-weight: 700; }
+  .kval { font-size: 16px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kval.rose { color: #B4645E; }
+  .kval.green { color: #4F7A58; }
+  .kval.minus { color: var(--warn); }
+  .ksub { font-size: 9.5px; color: var(--muted); line-height: 1.35; }
+  .ksub .up { color: var(--warn); font-weight: 700; }
   .kpi-input {
-    width: 100%; border: 1px solid #E7C7BB; border-radius: 8px; padding: 3px 6px;
-    font-size: 16px; font-weight: 800; color: var(--text); background: #fff; outline: none;
+    width: 100%; border: 1px solid #E7C7BB; border-radius: 7px; padding: 2px 5px;
+    font-size: 15px; font-weight: 800; color: var(--text); background: #fff; outline: none;
   }
-  .kpi-hint { position: absolute; top: 8px; right: 9px; font-size: 10px; color: #C9B6A6; }
 
-  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 12px 6px 3px; }
-  .bar-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--text-sub); margin-bottom: 5px; }
-  .bar-label b { color: var(--text); font-weight: 700; }
-  .bar-label .val { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-  .track { height: 7px; border-radius: 99px; background: #EFE3D6; overflow: hidden; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 7px; }
+  .bar .bl { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 9.5px; color: var(--text-sub); margin-bottom: 3px; }
+  .bar .bl b { font-size: 10.5px; font-weight: 800; color: var(--text); }
+  .bar .bl .v { display: none; font-size: 9.5px; color: var(--muted); white-space: nowrap; }
+  .dash.open .bar .bl .v { display: none; }
+  .track { height: 5px; border-radius: 99px; background: #EFE3D6; overflow: hidden; }
   .fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #DCAE96, #B47462); transition: width .3s ease; }
   .fill.alt { background: linear-gradient(90deg, #C6A6C4, #A9717F); }
 
   /* ---------- tabs ---------- */
   .tabs {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-    background: #F2E8DE; border-radius: 16px; padding: 5px; margin-bottom: 12px;
+    background: #F2E8DE; border-radius: 14px; padding: 4px; margin-bottom: 9px;
   }
   .tab {
     border: 0; background: transparent; color: var(--text-sub);
-    font-size: 12px; font-weight: 700; line-height: 1.2;
-    padding: 10px 6px; border-radius: 12px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 11.5px; font-weight: 700; line-height: 1.2;
+    padding: 8px 4px; border-radius: 11px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap;
     transition: background .16s ease, color .16s ease;
   }
-  .tab .ic { font-size: 12px; }
-  .tab .n {
-    font-size: 10px; font-weight: 700; background: rgba(46,39,35,.06);
-    color: inherit; border-radius: 99px; padding: 1px 6px;
-  }
-  .tab.active {
-    background: linear-gradient(135deg, #C08A7A, #A9717F); color: #fff;
-    box-shadow: 0 4px 12px rgba(169,113,127,.28);
-  }
+  .tab .ic { font-size: 11px; }
+  .tab .n { font-size: 9.5px; font-weight: 700; background: rgba(46,39,35,.06); color: inherit; border-radius: 99px; padding: 1px 5px; }
+  .tab.active { background: linear-gradient(135deg, #C08A7A, #A9717F); color: #fff; box-shadow: 0 3px 10px rgba(169,113,127,.26); }
   .tab.active .n { background: rgba(255,255,255,.26); }
 
   /* ---------- panels / toolbar ---------- */
   .panel {
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius); box-shadow: var(--shadow);
-    padding: 12px; margin-bottom: 10px;
+    padding: 9px 10px; margin-bottom: 9px;
   }
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .frow { display: flex; gap: 6px; align-items: center; }
   .f-sel {
-    font-size: 12px; font-weight: 600; padding: 8px 10px; border: 1px solid var(--border);
-    border-radius: 10px; background: #fff; color: var(--text-sub); cursor: pointer;
+    flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 600; padding: 7px 8px;
+    border: 1px solid var(--border); border-radius: 9px; background: #fff; color: var(--text-sub);
+    cursor: pointer; -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, #B9ACA1 50%), linear-gradient(135deg, #B9ACA1 50%, transparent 50%);
+    background-position: calc(100% - 13px) 14px, calc(100% - 9px) 14px;
+    background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
   }
+  .tool-btn {
+    width: 32px; height: 32px; flex: 0 0 32px; border: 1px solid var(--border); background: #fff;
+    border-radius: 9px; color: var(--text-sub); font-size: 13px; cursor: pointer; display: grid; place-items: center;
+  }
+  .tool-btn:hover { background: #FFF6F1; color: var(--accent-deep); }
+  .btn-primary {
+    border: 0; background: linear-gradient(135deg, #C08A7A, #A9717F); color: #fff;
+    font-size: 11.5px; font-weight: 700; padding: 8px 11px; border-radius: 9px;
+    cursor: pointer; box-shadow: 0 3px 10px rgba(169,113,127,.2); white-space: nowrap;
+  }
+  .btn-primary:hover { filter: brightness(1.04); }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--text); font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: #FFFBF7; border-color: #E0D2C3; }
+  .btn-danger { border: 1px solid #EDC7BE; background: #fff; color: var(--warn); font-size: 12px; font-weight: 700; padding: 7px 11px; border-radius: 9px; cursor: pointer; }
   .search {
-    flex: 1 1 170px; min-width: 140px; font-size: 12.5px; padding: 8px 12px;
-    border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
-    outline: none;
+    width: 100%; margin-top: 6px; font-size: 12px; padding: 7px 10px;
+    border: 1px solid var(--border); border-radius: 9px; background: #fff; color: var(--text); outline: none;
+    -webkit-appearance: none; appearance: none;
   }
   .search:focus { border-color: #E3BFAF; box-shadow: 0 0 0 3px #FBEDE6; }
-  .chips { display: flex; gap: 6px; overflow-x: auto; padding: 9px 0 2px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip {
+  .chiprow { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 7px 0 1px; scrollbar-width: none; min-width: 0; }
+  .chiprow::-webkit-scrollbar { display: none; }
+  .cgroup { display: flex; gap: 5px; flex: 0 0 auto; }
+  .csep { flex: 0 0 auto; width: 1px; height: 16px; background: #EDE2D5; margin: 0 3px; }
+  .chip, .who-chip {
     flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--text-sub);
-    font-size: 11.5px; font-weight: 600; padding: 6px 11px; border-radius: 99px;
-    cursor: pointer; white-space: nowrap;
+    font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 99px; cursor: pointer; white-space: nowrap;
   }
-  .chip .n { font-size: 10px; color: var(--muted); margin-left: 3px; }
+  .chip .n { font-size: 9px; color: var(--muted); margin-left: 3px; }
   .chip.active { background: var(--accent-soft); border-color: #E9C9BD; color: var(--accent-deep); }
   .chip.active .n { color: var(--accent-deep); opacity: .8; }
-  .who-row { display: flex; gap: 6px; flex-wrap: wrap; padding-top: 9px; border-top: 1px dashed #F0E5D8; margin-top: 9px; }
-  .who-chip {
-    border: 1px solid var(--border); background: #fff; color: var(--text-sub);
-    font-size: 11.5px; font-weight: 600; padding: 5px 11px; border-radius: 99px; cursor: pointer;
-  }
   .who-chip.active { background: #F3EAE1; border-color: #E2D3C2; color: var(--text); }
 
   .sumstrip {
-    display: flex; gap: 6px 16px; flex-wrap: wrap; align-items: center;
-    font-size: 11.5px; color: var(--text-sub); padding: 2px 4px 10px;
+    display: flex; gap: 4px 10px; flex-wrap: wrap; align-items: center;
+    font-size: 10.5px; color: var(--text-sub); padding: 0 4px 7px;
   }
   .sumstrip b { color: var(--text); font-weight: 700; }
-  .sumstrip .tag { font-size: 10.5px; color: var(--muted); }
+  .sumstrip .tag { color: #C3B6AA; }
+  .linkbtn { border: 0; background: transparent; color: var(--accent-deep); font-size: 10.5px; font-weight: 700; cursor: pointer; padding: 2px 0; margin-left: auto; white-space: nowrap; }
+  .linkbtn:hover { text-decoration: underline; }
 
-  /* ---------- table ---------- */
-  .tbl { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-  .tbl-head, .trow {
-    display: grid;
-    grid-template-columns: 66px minmax(0,1.7fr) 104px minmax(0,0.9fr) 92px 92px 132px minmax(0,1.1fr) 28px;
-    gap: 8px; align-items: center;
-  }
-  .tbl-head {
-    background: #FBF4EC; border-bottom: 1px solid var(--border);
-    padding: 8px 12px; font-size: 10px; font-weight: 800; letter-spacing: .06em;
-    color: var(--muted);
-  }
-  .tbl-head .r { text-align: right; }
+  /* ---------- list ---------- */
+  .list { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
   .pgroup { border-bottom: 1px solid #F3EAE0; }
   .pgroup:last-child { border-bottom: 0; }
   .phead {
-    width: 100%; display: flex; align-items: center; gap: 8px;
+    position: relative; width: 100%; display: flex; align-items: center; gap: 8px;
     background: linear-gradient(180deg,#FFFDFA,#FDF8F2);
     border: 0; border-bottom: 1px solid #F4EBE1;
-    padding: 9px 12px; font: inherit; text-align: left; cursor: pointer;
+    padding: 8px 11px 10px; font: inherit; text-align: left; cursor: pointer;
   }
-  .pwhen {
-    font-size: 9.5px; font-weight: 800; letter-spacing: .02em; color: var(--accent-deep);
-    background: var(--accent-soft); padding: 2px 7px; border-radius: 99px; white-space: nowrap;
-  }
-  .ptitle { font-size: 12.5px; font-weight: 700; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pbadge { font-size: 10.5px; font-weight: 700; color: var(--text-sub); background: #F3EAE0; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+  .pl { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+  .pk { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 9.5px; font-weight: 800; letter-spacing: .02em; color: var(--accent-deep); }
+  .pk .when { color: #A79A90; font-weight: 700; letter-spacing: 0; }
+  .ptitle { font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--text); white-space: normal; overflow-wrap: anywhere; }
+  .pr { display: flex; align-items: center; gap: 7px; flex: 0 0 auto; }
+  .pbadge { font-size: 10px; font-weight: 800; color: var(--text-sub); background: #F3EAE0; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
   .pbadge.all { background: #E8F0EA; color: #4F7A58; }
   .chev { color: #B9ACA1; font-size: 10px; transition: transform .18s ease; }
   .pgroup.collapsed .pbody { display: none; }
   .pgroup.collapsed .chev { transform: rotate(-90deg); }
+  .pgroup.force-open .pbody { display: block; }
+  .pgroup.force-open .chev { transform: none; }
+  .pbar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #F4EBE1; }
+  .pbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #DCAE96, #B47462); transition: width .3s ease; }
 
-  .trow { padding: 7px 12px; border-bottom: 1px solid #F7F0E7; }
-  .trow:last-child { border-bottom: 0; }
-  .trow:hover { background: #FFFCF9; }
-  .trow.is-done .it-title { color: #6B7E6F; }
-  .it-title { font-size: 12.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-  .it-note { font-size: 10.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; overflow-wrap: anywhere; }
-  .who-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; display: inline-block; white-space: nowrap; }
+  .row { border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row.is-done { background: #FCFDFB; }
+  .row-main {
+    display: grid; grid-template-columns: auto minmax(0,1fr) auto auto;
+    gap: 8px; align-items: start; padding: 9px 11px; cursor: pointer;
+  }
+  .row-main:hover { background: #FFFCF9; }
+  .row-main:focus-visible { outline: 2px solid #E5C6B7; outline-offset: -2px; }
+  .who-tag { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; display: inline-block; white-space: nowrap; margin-top: 1px; }
   .who-tag.common { background: #F1ECE4; color: #7C6F66; }
   .who-tag.bride { background: #F9E9EE; color: #B4617A; }
   .who-tag.groom { background: #E9EFF6; color: #5B7590; }
-  .cat-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: #F7EFE4; color: #8B7156; display: inline-block; white-space: nowrap; }
-
-  .f {
-    width: 100%; font-size: 11.5px; padding: 5px 7px; border: 1px solid #EEE4D8;
-    border-radius: 8px; background: #fff; color: var(--text); outline: none; min-width: 0;
+  .cat-tag { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: #F7EFE4; color: #8B7156; display: inline-block; white-space: nowrap; margin-top: 1px; }
+  .row-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row-title { font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--text); overflow-wrap: anywhere; }
+  .row.is-done .row-title { color: #63776A; }
+  .row-note { font-size: 10.5px; color: var(--muted); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .tagchip {
+    font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+    background: #F8F3EC; color: #7C6F66; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
-  .f:focus { border-color: #E3BFAF; box-shadow: 0 0 0 3px #FBEDE6; }
-  .f::placeholder { color: #C6B9AE; }
-  input.money { text-align: right; font-variant-numeric: tabular-nums; }
-  input[type="date"].f { font-size: 10.5px; padding: 4px 2px; }
-  .status-sel {
-    width: 100%; font-size: 10.5px; font-weight: 700; padding: 4px 5px; border-radius: 99px;
-    border: 1px solid; text-align: center; cursor: pointer; outline: none;
-    -webkit-appearance: none; appearance: none; text-align-last: center;
+  .tagchip.paid { background: #EDF6EE; color: #4B7A55; }
+  .tagchip.date { background: #F7EFF4; color: #8A6B7C; }
+  .tagchip.blank { background: transparent; color: #C7BAB0; font-weight: 600; padding-left: 0; }
+  .st-badge {
+    font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 99px;
+    border: 1px solid; cursor: pointer; white-space: nowrap; line-height: 1.1;
+    -webkit-appearance: none; appearance: none;
   }
   .st-none { color: #8A7D73; border-color: #E7DCCF; background: #F8F2EA; }
   .st-review { color: #A9762B; border-color: #EED9B4; background: #FCF3E2; }
   .st-booked { color: #3F6C86; border-color: #CFE0EA; background: #EEF6FA; }
   .st-paid { color: #4B7A55; border-color: #CFE2D2; background: #EDF6EE; }
-  .c-del { display: flex; justify-content: flex-end; }
-  .row-del {
-    border: 0; background: transparent; color: #C3B6AA; font-size: 15px; line-height: 1;
-    cursor: pointer; padding: 3px 4px; border-radius: 6px;
+  .row-end { display: flex; align-items: center; gap: 3px; margin-top: 2px; }
+  .redit { display: none; font-size: 9.5px; font-weight: 700; color: #B9ACA1; }
+  .rchev { font-size: 10px; color: #C0B3A8; line-height: 1; transition: transform .18s ease; }
+  .row.open .rchev { transform: rotate(180deg); }
+
+  .edit { max-height: 0; overflow: hidden; opacity: 0; background: #FFFDFA; transition: max-height .26s ease, opacity .2s ease; }
+  .row.open .edit { max-height: 560px; opacity: 1; border-top: 1px dashed #F0E5D8; }
+  .edit-inner { padding: 9px 11px 11px; }
+  .edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .ef { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .ef.span2 { grid-column: span 2; }
+  .ef > span { font-size: 9px; font-weight: 800; letter-spacing: .05em; color: var(--muted); }
+  .ef input {
+    width: 100%; font-size: 12.5px; padding: 7px 8px; border: 1px solid #EEE4D8;
+    border-radius: 8px; background: #fff; color: var(--text); outline: none; min-width: 0;
   }
-  .row-del:hover { background: #FBECE9; color: var(--warn); }
-  .empty { padding: 30px 18px; text-align: center; font-size: 12.5px; color: var(--muted); }
+  .ef input:focus { border-color: #E3BFAF; box-shadow: 0 0 0 3px #FBEDE6; }
+  .ef input::placeholder { color: #C6B9AE; }
+  .ef input.money { text-align: right; font-variant-numeric: tabular-nums; }
+  .ef input[type="date"] { font-size: 12px; padding: 6px 6px; }
+  .edit-acts { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+  .st-picks { display: flex; gap: 4px; flex-wrap: wrap; }
+  .st-pick {
+    font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 99px;
+    border: 1px solid var(--border); background: #fff; color: var(--text-sub); cursor: pointer;
+  }
+  .st-pick.active { background: var(--accent-soft); border-color: #E0BDAE; color: var(--accent-deep); }
+  .link-danger { border: 0; background: transparent; color: #C25B4B; font-size: 11px; font-weight: 700; cursor: pointer; padding: 4px 2px; }
+  .empty { padding: 26px 18px; text-align: center; font-size: 12px; color: var(--muted); }
 
   /* ---------- add form ---------- */
-  .addform {
-    background: #FFFCF8; border: 1px solid #F0E2D2; border-radius: 14px;
-    padding: 12px; margin-top: 10px;
-  }
-  .addform-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
-  .af { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .af label { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
-  .af input, .af select {
-    font-size: 12.5px; padding: 8px 9px; border: 1px solid var(--border);
-    border-radius: 9px; background: #fff; color: var(--text); outline: none; min-width: 0;
-  }
+  .addform { background: #FFFCF8; border: 1px solid #F0E2D2; border-radius: 13px; padding: 10px; margin-top: 9px; }
+  .addform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .af { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .af.span2 { grid-column: span 2; }
-  .addform-acts { display: flex; gap: 7px; justify-content: flex-end; margin-top: 10px; }
+  .af label { font-size: 9px; font-weight: 800; letter-spacing: .05em; color: var(--muted); }
+  .af input, .af select {
+    font-size: 12.5px; padding: 7px 8px; border: 1px solid var(--border);
+    border-radius: 8px; background: #fff; color: var(--text); outline: none; min-width: 0;
+  }
+  .af input:focus, .af select:focus { border-color: #E3BFAF; box-shadow: 0 0 0 3px #FBEDE6; }
+  .addform-acts { display: flex; gap: 7px; justify-content: flex-end; margin-top: 9px; }
   .addform-msg { font-size: 11px; color: var(--warn); margin-top: 6px; }
 
   /* ---------- calendar ---------- */
-  .cal-layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; align-items: start; }
-  .cal { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px; }
-  .cal-top { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-  .cal-title { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: -.02em; }
+  .cal-layout { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; align-items: start; }
+  .cal { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px; }
+  .cal-top { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; flex-wrap: wrap; }
+  .cal-title { font-size: 15px; font-weight: 800; margin: 0; letter-spacing: -.02em; }
   .cal-top .spacer { flex: 1; }
-  .cal-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 10px; color: var(--muted); margin-bottom: 9px; }
+  .cal-legend { display: flex; gap: 11px; flex-wrap: wrap; font-size: 9.5px; color: var(--muted); margin-bottom: 8px; }
   .cal-legend .dot { margin-right: 4px; }
   .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; vertical-align: 1px; }
   .dot.dw { background: var(--rose); }
   .dot.dh { background: var(--gold); }
   .dot.dd { background: #8E6A9B; }
   .dot.de { background: #8A9A8B; }
-  .cal-head { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 10px; font-weight: 800; color: var(--muted); text-align: center; padding: 0 0 5px; letter-spacing: .06em; }
+  .cal-head { display: grid; grid-template-columns: repeat(7, 1fr); font-size: 9.5px; font-weight: 800; color: var(--muted); text-align: center; padding: 0 0 4px; letter-spacing: .06em; }
   .cal-head .sun { color: #C4675C; }
   .cal-head .sat { color: #5B7A9B; }
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
   .cell {
-    position: relative; min-height: 58px; border: 1px solid transparent; background: transparent;
-    border-radius: 10px; padding: 4px 2px 3px; cursor: pointer; font: inherit; color: var(--text);
+    position: relative; min-height: 52px; border: 1px solid transparent; background: transparent;
+    border-radius: 9px; padding: 4px 2px 3px; cursor: pointer; font: inherit; color: var(--text);
     display: flex; flex-direction: column; align-items: center; gap: 3px;
   }
   .cell:hover { background: #FDF7F1; }
   .cell.other { opacity: .3; }
-  .cell .dnum { font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .cell .dnum { font-size: 10.5px; font-weight: 700; line-height: 1.2; }
   .cell.sun .dnum { color: #C4675C; }
   .cell.sat .dnum { color: #5B7A9B; }
   .cell.today { background: #FBF1E9; }
@@ -337,38 +363,30 @@
   .cell .dots i { width: 5px; height: 5px; border-radius: 50%; display: block; }
   .cell .more { font-size: 8px; color: var(--muted); line-height: 1; }
   .cell.ddaycell .dnum { color: #8E6A9B; }
-  .cell.ddaycell::after {
-    content: '♥'; position: absolute; top: 2px; right: 4px; font-size: 8px; color: #B98DBF;
-  }
+  .cell.ddaycell::after { content: '♥'; position: absolute; top: 2px; right: 4px; font-size: 8px; color: #B98DBF; }
 
-  .side { display: flex; flex-direction: column; gap: 12px; }
+  .side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .side .panel { margin: 0; }
-  .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
-  .panel-head small { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .panel-head b { font-size: 14px; font-weight: 800; letter-spacing: -.01em; }
-  .panel-head .btn-primary { font-size: 11.5px; padding: 6px 11px; }
-  .ev {
-    display: flex; gap: 8px; align-items: flex-start;
-    border: 1px solid #F2E8DC; border-radius: 12px; background: #FFFDFA;
-    padding: 9px 10px; margin-bottom: 6px;
-  }
+  .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .panel-head small { display: block; font-size: 9px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .panel-head b { font-size: 13px; font-weight: 800; letter-spacing: -.01em; }
+  .panel-head .btn-primary { font-size: 11px; padding: 6px 10px; }
+  .ev { display: flex; gap: 8px; align-items: flex-start; border: 1px solid #F2E8DC; border-radius: 11px; background: #FFFDFA; padding: 8px 9px; margin-bottom: 6px; }
   .ev:last-child { margin-bottom: 0; }
   .ev .body { flex: 1; min-width: 0; }
-  .ev .t { font-size: 12px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-  .ev .m { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .ev .t { font-size: 11.5px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+  .ev .m { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
   .ev .x { border: 0; background: transparent; color: #C3B6AA; cursor: pointer; font-size: 14px; line-height: 1; padding: 2px 3px; border-radius: 6px; }
   .ev .x:hover { background: #FBECE9; color: var(--warn); }
-  .ev .when { font-size: 10px; font-weight: 700; color: var(--text-sub); white-space: nowrap; padding-top: 2px; }
+  .ev .when { font-size: 9.5px; font-weight: 700; color: var(--text-sub); white-space: nowrap; padding-top: 2px; }
   .ev.pickable { cursor: pointer; }
-  .ev.pickable:hover { background: #FFF7F1; }
-  .up-list .ev { border: 0; border-bottom: 1px solid #F6EFE6; border-radius: 0; background: transparent; padding: 8px 2px; }
+  .up-list .ev { border: 0; border-bottom: 1px solid #F6EFE6; border-radius: 0; background: transparent; padding: 7px 2px; }
   .up-list .ev:last-child { border-bottom: 0; }
-  .panel-empty { padding: 26px 12px; text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .panel-empty { padding: 22px 12px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.5; }
 
   /* ---------- footer / toast ---------- */
-  .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 14px 4px 0; font-size: 10.5px; color: var(--muted); }
-  .save-badge { font-size: 10.5px; font-weight: 700; color: var(--done); background: #E9F0EA; padding: 3px 9px; border-radius: 99px; transition: opacity .2s ease; }
-  .save-badge.flash { opacity: .45; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 4px 0; font-size: 10px; color: var(--muted); }
+  .save-badge { font-size: 10px; font-weight: 700; color: var(--done); background: #E9F0EA; padding: 3px 8px; border-radius: 99px; transition: opacity .2s ease; }
   .toast {
     position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
     transform: translateX(-50%) translateY(16px); opacity: 0; pointer-events: none;
@@ -386,88 +404,70 @@
     backdrop-filter: blur(2px);
   }
   .modal {
-    background: #fff; border-radius: 20px; width: 100%; max-width: 420px;
-    padding: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.26); max-height: 88vh; overflow: auto;
+    background: #fff; border-radius: 18px; width: 100%; max-width: 420px;
+    padding: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.26); max-height: 88vh; overflow: auto;
   }
-  .modal h2 { margin: 0 0 3px; font-size: 17px; letter-spacing: -.02em; }
-  .modal .lead { margin: 0 0 14px; font-size: 12px; color: var(--text-sub); line-height: 1.5; }
-  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
-  .field label { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
+  .modal h2 { margin: 0 0 3px; font-size: 16px; letter-spacing: -.02em; }
+  .modal .lead { margin: 0 0 12px; font-size: 11.5px; color: var(--text-sub); line-height: 1.5; }
+  .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 9px; }
+  .field label { font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
   .field input, .field select {
-    font-size: 13.5px; padding: 9px 11px; border: 1px solid var(--border);
-    border-radius: 10px; background: #fff; color: var(--text); outline: none;
+    font-size: 13px; padding: 9px 10px; border: 1px solid var(--border);
+    border-radius: 9px; background: #fff; color: var(--text); outline: none;
   }
   .field input:focus, .field select:focus { border-color: #E3BFAF; box-shadow: 0 0 0 3px #FBEDE6; }
-  .field .hint { font-size: 10.5px; color: var(--muted); }
+  .field .hint { font-size: 10px; color: var(--muted); }
+  .msect { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed #F0E5D8; }
+  .msect > .mlabel { font-size: 9.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 7px; }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .mgrid .btn, .mgrid .btn-danger { font-size: 11px; padding: 8px 6px; }
   .modal-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
-  .modal-msg { font-size: 11.5px; color: var(--warn); margin-top: 2px; }
+  .modal-msg { font-size: 11px; color: var(--warn); margin-top: 2px; }
 
-
-  .t-short { display: none; }
-  .kpi-label .en { font-weight: 800; }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 1000px) {
-    .cal-layout { grid-template-columns: 1fr; }
-    .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  /* ---------- wide ---------- */
+  @media (min-width: 781px) {
+    .wrap { padding: 14px 14px calc(30px + env(safe-area-inset-bottom)); }
+    .top { padding: 11px 16px; border-radius: 20px; }
+    .couple { font-size: 19px; }
+    .mark { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; font-size: 19px; }
+    .dash { padding: 11px 14px 12px; border-radius: 20px; }
+    .dash.open .bar .bl .v { display: inline; }
+    .dash-sum { flex-direction: row; flex-wrap: wrap; gap: 3px 16px; align-items: baseline; }
+    .dline { gap: 3px 16px; }
+    .dsum b { font-size: 15px; }
+    .kpi { padding: 10px 12px 11px; }
+    .kval { font-size: 19px; }
+    .ksub { font-size: 10px; }
+    .chiprow { flex-wrap: wrap; overflow-x: visible; }
+    .search { max-width: 340px; }
+    .frow { gap: 8px; }
+    .f-sel { flex: 0 0 170px; }
+    .row-main { padding: 10px 14px; grid-template-columns: 62px minmax(0,1fr) auto 62px; }
+    .row-title { font-size: 13px; }
+    .row-note { font-size: 11px; }
+    .redit { display: inline; }
+    .st-badge { font-size: 10.5px; padding: 5px 10px; }
+    .edit-inner { padding: 12px 14px 14px; }
+    .edit-grid { grid-template-columns: 2fr 1fr 1fr 1.15fr; gap: 8px; }
+    .ef.span2 { grid-column: span 1; }
+    .ef.wide { grid-column: 1 / -1; }
+    .phead { padding: 10px 14px 11px; }
+    .ptitle { font-size: 13.5px; }
+    .addform-grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .af.span2 { grid-column: span 2; }
+    .sumstrip { font-size: 11px; }
+    .cal-layout { grid-template-columns: 1.6fr 1fr; gap: 12px; }
+    .cal { padding: 14px; }
+    .cell { min-height: 62px; }
+    .tab { font-size: 12.5px; padding: 9px 6px; }
+    .tab .n { font-size: 10px; }
   }
   @media (max-width: 780px) {
-    .wrap { padding: 10px 10px calc(24px + env(safe-area-inset-bottom)); }
-    .top { gap: 8px; padding: 12px 14px; }
-    .t-full { display: none; }
-    .t-short { display: inline; }
-    .kpi-label .en, .kpi-label .dotsep { display: none; }
-    .eyebrow .sep, .pwhen-extra { display: none; }
-    .kpi-label { font-size: 10px; letter-spacing: .04em; }
-    .couple { font-size: 17px; }
-    .acts { width: 100%; }
-    .dday { order: -1; }
-    .bars { grid-template-columns: 1fr; gap: 12px; padding: 11px 4px 2px; }
-    .kpi-value { font-size: 17px; }
-    .tab { flex-direction: column; gap: 3px; padding: 9px 4px; font-size: 11px; }
-    .tab .n { font-size: 9.5px; }
-    .tbl-head { display: none; }
-    .pgroup { position: relative; }
-    .trow {
-      position: relative;
-      grid-template-columns: auto 1fr 1fr;
-      gap: 8px;
-      padding: 12px 12px 12px;
-      border-bottom: 1px solid #F7F0E7;
-    }
-    .c-who { order: 1; }
-    .c-status { order: 2; grid-column: 2 / -1; justify-self: end; max-width: 130px; }
-    .c-title { order: 3; grid-column: 1 / -1; }
-    .c-vendor { order: 4; grid-column: 1 / -1; }
-    .c-est { order: 5; grid-column: 1 / 2; }
-    .c-actual { order: 6; grid-column: 2 / 3; }
-    .c-date { order: 7; grid-column: 3 / 4; }
-    .c-memo { order: 8; grid-column: 1 / -1; }
-    .c-del { position: absolute; top: 6px; right: 6px; }
-    .trow .cell[data-label]::before {
-      content: attr(data-label);
-      display: block; font-size: 9px; font-weight: 800; letter-spacing: .05em;
-      color: #BCAFA4; margin-bottom: 3px; text-align: left;
-    }
-    .trow input[type="date"].f { font-size: 9.5px; }
-    .c-title[data-label]::before, .c-who[data-label]::before { content: none; }
-    .c-who { padding-right: 26px; }
-    .status-sel { font-size: 11px; padding: 6px 8px; }
-    .addform-grid { grid-template-columns: 1fr 1fr; }
-    .af.span2 { grid-column: span 2; }
-    .sumstrip { font-size: 11px; gap: 4px 12px; }
-    .cell { min-height: 50px; }
-    .cell .dnum { font-size: 10.5px; }
-    .cal { padding: 11px 8px; }
-    .cal-title { font-size: 15px; }
-    .modal { padding: 16px; }
-  }
-  @media (max-width: 420px) {
-    .kpi { padding: 10px 10px 11px; }
-    .kpi-value { font-size: 16px; }
-    .kpi-sub { font-size: 10px; }
-    .filters .f-sel, .filters .search { flex: 1 1 100%; }
-    .cell { min-height: 44px; }
+    .cal-layout { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .tab { gap: 3px; padding: 9px 2px; font-size: 11px; }
+    .tab .ic { display: none; }
+    .tab .n { font-size: 8.5px; padding: 1px 4px; }
   }
 </style>
 </head>
@@ -477,55 +477,62 @@
   <header class="top">
     <div class="brand">
       <div class="mark" aria-hidden="true">💍</div>
-      <div class="brand-text">
-        <div class="eyebrow">
-          <span>Wedding Planner</span>
-          <span class="sep"></span>
-          <span id="wedDateTag">예식일 미정</span>
-        </div>
-        <h1 class="couple" id="coupleName" contenteditable="true" spellcheck="false" aria-label="커플 이름 (눌러서 수정)">혜진 ♥ 신랑 웨딩 플래너</h1>
+      <div class="btext">
+        <h1 class="couple" id="coupleName" contenteditable="true" spellcheck="false" aria-label="커플 이름 (눌러서 수정)">혜진 ♥ 신랑</h1>
+        <div class="csub" id="wedDateTag">예식일 미정</div>
       </div>
     </div>
-    <div class="acts">
-      <span class="dday" id="ddayBadge">Wedding Day D-?</span>
-      <button type="button" class="btn" id="btnSettings">⚙ <span class="t-full">예산/디데이 설정</span><span class="t-short">설정</span></button>
-      <button type="button" class="btn" id="btnExport">⬇ 백업</button>
-      <button type="button" class="btn" id="btnImport">⬆ 복원</button>
-      <button type="button" class="icon-btn" id="btnReset" title="전체 초기화" aria-label="전체 초기화">⟲</button>
+    <div class="tacts">
+      <span class="dday" id="ddayBadge">D-?</span>
+      <button type="button" class="icon-btn" id="btnSettings" aria-label="설정 (예산 · 디데이 · 백업)" title="설정">⚙</button>
       <input type="file" id="fileInput" accept=".json,application/json" hidden>
     </div>
   </header>
 
-  <section class="dash" aria-label="예산 · 진행 요약">
+  <section class="dash" id="dash" aria-label="예산 · 진행 요약">
+    <button type="button" class="dash-head" data-act="dash-toggle" id="dashHead" aria-expanded="false">
+      <span class="dash-sum">
+        <span class="dline">
+          <span class="dsum"><span class="k">예산</span><b id="sumBudget">₩0</b></span>
+          <span class="dsum"><span class="k">지출</span><b class="rose" id="sumPaid">₩0</b><i id="sumPaidPct">0%</i></span>
+        </span>
+        <span class="dline">
+          <span class="dsum"><span class="k">잔여</span><b class="green" id="sumRemain">₩0</b></span>
+        </span>
+      </span>
+      <span class="dash-more"><span class="lbl"></span><span class="chev">⌄</span></span>
+    </button>
+
     <div class="kpis">
       <div class="kpi editable" id="kpiBudget" tabindex="0" role="button" title="눌러서 총 예산 수정">
-        <span class="kpi-label"><span><span class="en">Total Budget</span><span class="dotsep"> · </span>총 설정 예산</span><span class="ic">👑</span></span>
-        <span class="kpi-value" id="kpiBudgetVal">₩0</span>
-        <span class="kpi-sub" id="kpiBudgetSub">눌러서 예산을 입력해 보세요</span>
+        <span class="klabel"><span>총 설정 예산</span><span>👑</span></span>
+        <span class="kval" id="kpiBudgetVal">₩0</span>
+        <span class="ksub" id="kpiBudgetSub">눌러서 예산을 입력해 보세요</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label"><span><span class="en">Estimated Cost</span><span class="dotsep"> · </span>예상 비용</span><span class="ic">🧾</span></span>
-        <span class="kpi-value" id="kpiEstVal">₩0</span>
-        <span class="kpi-sub" id="kpiEstSub">본식 ₩0 · 허니문 ₩0</span>
+        <span class="klabel"><span>예상 비용</span><span>🧾</span></span>
+        <span class="kval" id="kpiEstVal">₩0</span>
+        <span class="ksub" id="kpiEstSub">본식 ₩0 · 허니문 ₩0</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label"><span><span class="en">Actual Paid</span><span class="dotsep"> · </span>지출 완료</span><span class="ic">💳</span></span>
-        <span class="kpi-value rose" id="kpiPaidVal">₩0</span>
-        <span class="kpi-sub" id="kpiPaidSub">본식 ₩0 · 허니문 ₩0</span>
+        <span class="klabel"><span>지출 완료</span><span>💳</span></span>
+        <span class="kval rose" id="kpiPaidVal">₩0</span>
+        <span class="ksub" id="kpiPaidSub">본식 ₩0 · 허니문 ₩0</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label"><span><span class="en">Remaining</span><span class="dotsep"> · </span>잔여 예산</span><span class="ic">🌿</span></span>
-        <span class="kpi-value green" id="kpiRemainVal">₩0</span>
-        <span class="kpi-sub" id="kpiRemainSub">예상비용 기준 잔여 ₩0</span>
+        <span class="klabel"><span>잔여 예산</span><span>🌿</span></span>
+        <span class="kval green" id="kpiRemainVal">₩0</span>
+        <span class="ksub" id="kpiRemainSub">예상비용 기준 잔여 ₩0</span>
       </div>
     </div>
+
     <div class="bars">
       <div class="bar">
-        <div class="bar-label"><span>예산 소진율 <b id="budgetPct">0%</b></span><span class="val" id="budgetPctVal">지출 ₩0 / 예산 ₩0</span></div>
+        <div class="bl"><span>예산 소진 <b id="budgetPct">0%</b></span><span class="v" id="budgetPctVal">지출 ₩0 / 예산 ₩0</span></div>
         <div class="track"><div class="fill" id="budgetFill" style="width:0%"></div></div>
       </div>
       <div class="bar">
-        <div class="bar-label"><span>체크리스트 진행 완료율 <b id="progPct">0%</b></span><span class="val" id="progPctVal">예약·결제 완료 0 / 0 항목</span></div>
+        <div class="bl"><span>체크리스트 진행 <b id="progPct">0%</b></span><span class="v" id="progPctVal">완료 0 / 0 항목</span></div>
         <div class="track"><div class="fill alt" id="progFill" style="width:0%"></div></div>
       </div>
     </div>
@@ -533,20 +540,20 @@
 
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button type="button" class="tab active" role="tab" data-act="tab" data-tab="checklist">
-      <span class="ic" aria-hidden="true">✦</span> <span class="t-full">본식 준비 체크리스트</span><span class="t-short">본식 체크리스트</span> <span class="n" id="tabN1">0</span>
+      <span class="ic" aria-hidden="true">✦</span> 본식 체크리스트 <span class="n" id="tabN1">0</span>
     </button>
     <button type="button" class="tab" role="tab" data-act="tab" data-tab="honey">
-      <span class="ic" aria-hidden="true">✈</span> <span class="t-full">신혼여행 (허니문)</span><span class="t-short">신혼여행</span> <span class="n" id="tabN2">0</span>
+      <span class="ic" aria-hidden="true">✈</span> 신혼여행 <span class="n" id="tabN2">0</span>
     </button>
     <button type="button" class="tab" role="tab" data-act="tab" data-tab="calendar">
-      <span class="ic" aria-hidden="true">▦</span> <span class="t-full">예약 및 일정 캘린더</span><span class="t-short">캘린더</span> <span class="n" id="tabN3">0</span>
+      <span class="ic" aria-hidden="true">▦</span> 캘린더 <span class="n" id="tabN3">0</span>
     </button>
   </nav>
 
   <main id="view"></main>
 
   <div class="foot">
-    <span>기록은 이 브라우저에만 저장돼요 · 백업(JSON)으로 다른 기기와 그대로 옮길 수 있어요.</span>
+    <span>기록은 이 브라우저에만 저장돼요 · ⚙ 설정에서 백업(JSON)으로 옮길 수 있어요.</span>
     <span class="save-badge" id="saveBadge">자동 저장됨 ✓</span>
   </div>
 </div>
@@ -555,9 +562,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* =========================================================
-   저장 키 / 기본값
-   ========================================================= */
 const STORAGE_KEY = 'wedding-checklist.data.v1';
 const APP_ID = 'wedding-checklist';
 
@@ -1015,6 +1019,14 @@ function ddayInfo() {
   const t = new Date();
   return daysBetween(t, wd);
 }
+/* =========================================================
+   화면 상태 (확장)
+   ========================================================= */
+state.open = new Set();
+PHASES.slice(1).forEach(p => state.collapsed.add(p.id));
+
+const ST_CYCLE = ['none', 'review', 'booked', 'paid'];
+const cssEsc = s => String(s).replace(/["\\]/g, '\\$&');
 
 /* =========================================================
    대시보드
@@ -1023,45 +1035,51 @@ function renderDash() {
   const s = DATA.settings;
   const t = totals();
   const p = progress();
-  const remaining = toNum(s.budget) - t.act;
-  const remainByEst = toNum(s.budget) - t.est;
+  const budget = toNum(s.budget);
+  const remaining = budget - t.act;
+  const remainByEst = budget - t.est;
+  const bp = budget > 0 ? Math.round((t.act / budget) * 100) : 0;
 
   const set = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
 
-  set('kpiBudgetVal', fmtW(s.budget));
-  set('kpiBudgetSub', toNum(s.budget) > 0 ? '눌러서 예산을 바로 수정할 수 있어요' : '눌러서 총 예산을 입력해 보세요');
+  set('sumBudget', fmtW(budget));
+  set('sumPaid', fmtW(t.act));
+  set('sumPaidPct', bp + '%');
+  set('sumRemain', fmtW(remaining));
+  const sr = document.getElementById('sumRemain');
+  if (sr) sr.className = remaining < 0 ? 'minus' : 'green';
+
+  set('kpiBudgetVal', fmtW(budget));
+  set('kpiBudgetSub', budget > 0 ? '눌러서 예산을 바로 수정할 수 있어요' : '눌러서 총 예산을 입력해 보세요');
   set('kpiEstVal', fmtW(t.est));
   set('kpiEstSub', `본식 ${fmtW(t.w.est)} · 허니문 ${fmtW(t.h.est)}`);
   set('kpiPaidVal', fmtW(t.act));
   set('kpiPaidSub', `본식 ${fmtW(t.w.act)} · 허니문 ${fmtW(t.h.act)}`);
   set('kpiRemainVal', fmtW(remaining));
   const remEl = document.getElementById('kpiRemainVal');
-  if (remEl) remEl.className = 'kpi-value ' + (remaining < 0 ? 'minus' : 'green');
+  if (remEl) remEl.className = 'kval ' + (remaining < 0 ? 'minus' : 'green');
   const remSub = document.getElementById('kpiRemainSub');
-  if (remSub) {
-    remSub.innerHTML = '예상비용 기준 잔여 ' + (remainByEst < 0
-      ? `<span class="up">-${fmtW(Math.abs(remainByEst)).replace('₩', '₩')}</span>`
-      : fmtW(remainByEst));
-  }
+  if (remSub) remSub.innerHTML = '예상비용 기준 잔여 ' + (remainByEst < 0
+    ? `<span class="up">${fmtW(remainByEst)}</span>`
+    : fmtW(remainByEst));
 
-  const bp = toNum(s.budget) > 0 ? Math.round((t.act / toNum(s.budget)) * 100) : 0;
   set('budgetPct', bp + '%');
-  set('budgetPctVal', `지출 ${fmtW(t.act)} / 예산 ${fmtW(s.budget)}`);
+  set('budgetPctVal', `지출 ${fmtW(t.act)} / 예산 ${fmtW(budget)}`);
   const bf = document.getElementById('budgetFill');
   if (bf) bf.style.width = Math.min(100, bp) + '%';
 
   set('progPct', p.pct + '%');
-  set('progPctVal', `예약·결제 완료 ${p.done} / ${p.total} 항목`);
+  set('progPctVal', `완료 ${p.done} / ${p.total} 항목`);
   const pf = document.getElementById('progFill');
   if (pf) pf.style.width = Math.min(100, p.pct) + '%';
 
   const dd = ddayInfo();
   const badge = document.getElementById('ddayBadge');
   if (badge) {
-    if (dd == null) { badge.textContent = 'Wedding Day D-?'; badge.classList.remove('soon'); }
-    else if (dd > 0) { badge.textContent = 'Wedding Day D-' + dd; badge.classList.toggle('soon', dd <= 60); }
-    else if (dd === 0) { badge.textContent = 'Wedding Day D-DAY ♥'; badge.classList.add('soon'); }
-    else { badge.textContent = 'Wedding Day D+' + Math.abs(dd); badge.classList.remove('soon'); }
+    if (dd == null) { badge.textContent = 'D-?'; badge.classList.remove('soon'); }
+    else if (dd > 0) { badge.textContent = 'D-' + dd; badge.classList.toggle('soon', dd <= 60); }
+    else if (dd === 0) { badge.textContent = 'D-DAY ♥'; badge.classList.add('soon'); }
+    else { badge.textContent = 'D+' + Math.abs(dd); badge.classList.remove('soon'); }
   }
   const tag = document.getElementById('wedDateTag');
   if (tag) tag.textContent = s.weddingDate ? 'Wedding Date · ' + fmtDateShort(s.weddingDate) : '예식일 미정';
@@ -1075,106 +1093,155 @@ function renderDash() {
   set('hSumAct', fmtW(t.h.act));
 
   const nameEl = document.getElementById('coupleName');
-  if (nameEl && document.activeElement !== nameEl) nameEl.textContent = s.couple || '혜진 ♥ 신랑 웨딩 플래너';
+  if (nameEl && document.activeElement !== nameEl) nameEl.textContent = s.couple || '혜진 ♥ 신랑';
 }
 
 /* =========================================================
-   공통 조각
+   행 요약 · 편집 조각
    ========================================================= */
-function statusSelect(id, kind, st) {
-  const cur = STATUS[st] ? st : 'none';
-  return `<select class="f status-sel ${STATUS[cur].cls}" data-k="${kind}" data-id="${esc(id)}" data-f="status" aria-label="진행 상태">
-    ${Object.keys(STATUS).map(k => `<option value="${k}"${k === cur ? ' selected' : ''}>${STATUS[k].label}</option>`).join('')}
-  </select>`;
+function chipsHTML(id) {
+  const d = detail(id);
+  const out = [];
+  if (d.vendor) out.push(`<span class="tagchip">🏪 ${esc(d.vendor)}</span>`);
+  if (toNum(d.est)) out.push(`<span class="tagchip">예상 ${fmtW(d.est)}</span>`);
+  if (toNum(d.actual)) out.push(`<span class="tagchip paid">지출 ${fmtW(d.actual)}</span>`);
+  if (d.date) out.push(`<span class="tagchip date">📅 ${esc(fmtDateShort(d.date))}</span>`);
+  if (!out.length) out.push('<span class="tagchip blank">+ 업체 · 금액 · 날짜 입력</span>');
+  return out.join('');
 }
-function moneyInput(id, kind, f, val, label) {
-  const shown = val ? Number(val).toLocaleString('ko-KR') : '';
-  return `<input class="f money" type="text" inputmode="numeric" autocomplete="off"
-    data-k="${kind}" data-id="${esc(id)}" data-f="${f}" value="${shown}" aria-label="${esc(label)}">`;
+
+function editFieldsHTML(id, kind, d) {
+  const isH = kind === 'honey';
+  const money = v => (toNum(v) ? Number(toNum(v)).toLocaleString('ko-KR') : '');
+  return `<div class="edit-grid">
+      <label class="ef span2"><span>업체명${isH ? ' · 지역' : ''}</span>
+        <input type="text" data-k="${kind}" data-id="${esc(id)}" data-f="vendor" value="${esc(d.vendor || '')}" placeholder="${isH ? '업체 · 지역 (선택)' : '업체명 (선택)'}" maxlength="80">
+      </label>
+      <label class="ef"><span>예상 비용</span>
+        <input class="money" type="text" inputmode="numeric" autocomplete="off" data-k="${kind}" data-id="${esc(id)}" data-f="est" value="${money(d.est)}" placeholder="0">
+      </label>
+      <label class="ef"><span>실제 지출</span>
+        <input class="money" type="text" inputmode="numeric" autocomplete="off" data-k="${kind}" data-id="${esc(id)}" data-f="actual" value="${money(d.actual)}" placeholder="0">
+      </label>
+      <label class="ef span2"><span>예약 / 일정일</span>
+        <input type="date" data-k="${kind}" data-id="${esc(id)}" data-f="date" value="${esc(d.date || '')}">
+      </label>
+      <label class="ef span2 memo"><span>메모</span>
+        <input type="text" data-k="${kind}" data-id="${esc(id)}" data-f="memo" value="${esc(d.memo || '')}" placeholder="상세 메모 (선택)" maxlength="200">
+      </label>
+    </div>`;
 }
-function textInput(id, kind, f, val, ph, label) {
-  return `<input class="f" type="text" data-k="${kind}" data-id="${esc(id)}" data-f="${f}"
-    value="${esc(val || '')}" placeholder="${esc(ph)}" maxlength="80" aria-label="${esc(label)}">`;
+
+function statusPicksHTML(id, st) {
+  return `<div class="st-picks">
+    ${ST_CYCLE.map(k => `<button type="button" class="st-pick${k === st ? ' active' : ''}" data-act="set-status" data-id="${esc(id)}" data-st="${k}">${STATUS[k].label}</button>`).join('')}
+  </div>`;
 }
-function dateInput(id, kind, val) {
-  return `<input class="f" type="date" data-k="${kind}" data-id="${esc(id)}" data-f="date"
-    value="${esc(val || '')}" aria-label="예약 또는 일정일">`;
+
+function rowShell(id, kind, open, st, leftTag, title, note, custom) {
+  const d0 = detail(id);
+  const searchTxt = [title, note, d0.vendor, d0.memo, kind === 'honey' ? '' : '']
+    .filter(Boolean).join(' ').toLowerCase();
+  return `<div class="row${open ? ' open' : ''}${isDoneId(id) ? ' is-done' : ''}" data-id="${esc(id)}" data-kind="${kind}" data-status="${st}" data-search="${esc(searchTxt)}">
+      <div class="row-main" data-act="row-toggle" data-id="${esc(id)}" role="button" tabindex="0" aria-expanded="${open ? 'true' : 'false'}">
+        ${leftTag}
+        <span class="row-body">
+          <span class="row-title">${esc(title)}</span>
+          ${note ? `<span class="row-note">${esc(note)}</span>` : ''}
+          <span class="row-chips">${chipsHTML(id)}</span>
+        </span>
+        <button type="button" class="st-badge ${STATUS[st].cls}" data-act="cycle-status" data-id="${esc(id)}" aria-label="진행 상태 바꾸기 (누르면 다음 단계로)">${STATUS[st].label}</button>
+        <span class="row-end"><span class="redit">${open ? '닫기' : '편집'}</span><span class="rchev" aria-hidden="true">⌄</span></span>
+      </div>
+      <div class="edit"><div class="edit-inner">
+        ${editFieldsHTML(id, kind, detail(id))}
+        <div class="edit-acts">
+          ${statusPicksHTML(id, st)}
+          ${custom ? `<button type="button" class="link-danger" data-act="del-item" data-kind="${kind}" data-id="${esc(id)}">항목 삭제</button>` : ''}
+        </div>
+      </div></div>
+    </div>`;
 }
 
 /* =========================================================
    본식 체크리스트 탭
    ========================================================= */
+function phaseMeta(p) {
+  const parts = String(p.when || '').split('·');
+  const step = (parts[0] || '').trim();
+  let rest = (parts.slice(1).join('·') || '').trim().replace(/\(.*$/, '').trim();
+  return { step, rest };
+}
+
+function statusOptions(cur) {
+  return [['all', '모든 상태'], ['none', '미정'], ['review', '검토필요'], ['booked', '예약완료'], ['paid', '결제완료']]
+    .map(([v, l]) => `<option value="${v}"${cur === v ? ' selected' : ''}>${l}</option>`).join('');
+}
+
 function renderChecklistView() {
   const view = document.getElementById('view');
   const t = totals();
   const phases = getAllPhases();
+  const all = weddingItems();
   const q = (document.getElementById('wSearch') || {}).value || '';
+  const allCollapsed = phases.every(p => state.collapsed.has(p.id));
 
   let html = `
     <section class="panel">
-      <div class="filters">
-        <select class="f-sel" id="wStatusFilter" aria-label="상태 필터">
-          ${[['all', '모든 상태 보기'], ['none', '미정'], ['review', '검토필요'], ['booked', '예약완료'], ['paid', '결제완료']]
-            .map(([v, l]) => `<option value="${v}"${state.wStatus === v ? ' selected' : ''}>${l}</option>`).join('')}
-        </select>
-        <input type="search" class="search" id="wSearch" placeholder="항목명 · 업체명 · 메모 검색" value="${esc(q)}" aria-label="검색">
-        <button type="button" class="btn-primary" data-act="add-toggle" data-kind="wedding">+ 본식 항목 추가</button>
+      <div class="frow">
+        <select class="f-sel" id="wStatusFilter" aria-label="상태 필터">${statusOptions(state.wStatus)}</select>
+        <button type="button" class="btn-primary" data-act="add-toggle" data-kind="wedding">+ 항목 추가</button>
       </div>
-      <div class="who-row">
-        ${[['all', '담당 전체'], ['common', '🤝 공통'], ['bride', '👰 신부'], ['groom', '🤵 신랑']]
-          .map(([v, l]) => `<button type="button" class="who-chip${state.wWho === v ? ' active' : ''}" data-act="chip-who" data-who="${v}">${l}</button>`).join('')}
-      </div>
-      <div class="chips">
-        <button type="button" class="chip${state.wPhase === 'all' ? ' active' : ''}" data-act="chip-phase" data-phase="all">전체 단계<span class="n">${weddingItems().length}</span></button>
-        ${phases.map((p, i) => `<button type="button" class="chip${state.wPhase === p.id ? ' active' : ''}" data-act="chip-phase" data-phase="${p.id}">${i + 1}단계<span class="n">${p.items.length}</span></button>`).join('')}
+      <input type="search" class="search" id="wSearch" placeholder="항목명 · 업체명 · 메모 검색" value="${esc(q)}" aria-label="검색">
+      <div class="chiprow">
+        <div class="cgroup">
+          ${[['all', '담당 전체'], ['common', '공통'], ['bride', '신부'], ['groom', '신랑']]
+            .map(([v, l]) => `<button type="button" class="who-chip${state.wWho === v ? ' active' : ''}" data-act="chip-who" data-who="${v}">${l}</button>`).join('')}
+        </div>
+        <span class="csep" aria-hidden="true"></span>
+        <div class="cgroup">
+          <button type="button" class="chip${state.wPhase === 'all' ? ' active' : ''}" data-act="chip-phase" data-phase="all">전체 단계<span class="n">${all.length}</span></button>
+          ${phases.map((p, i) => `<button type="button" class="chip${state.wPhase === p.id ? ' active' : ''}" data-act="chip-phase" data-phase="${p.id}">${i + 1}단계<span class="n">${p.items.length}</span></button>`).join('')}
+        </div>
       </div>
       ${state.addOpen.wedding ? addFormHTML('wedding', phases) : ''}
     </section>
 
     <div class="sumstrip">
-      <span>본식 전체 금액 <b id="wSumEst">${fmtW(t.w.est)}</b></span>
+      <span>본식 예상 <b id="wSumEst">${fmtW(t.w.est)}</b></span>
       <span class="tag">·</span>
-      <span>실지출 합계 <b id="wSumAct">${fmtW(t.w.act)}</b></span>
-      <span class="tag">필터와 관계없이 본식 전체 기준</span>
+      <span>지출 <b id="wSumAct">${fmtW(t.w.act)}</b></span>
+      <button type="button" class="linkbtn" data-act="toggle-all" data-kind="wedding">${allCollapsed ? '모든 단계 펼치기' : '모든 단계 접기'}</button>
     </div>
 
-    <div class="tbl" id="wList">
-      <div class="tbl-head">
-        <span>담당</span><span>세부 항목명</span><span>진행 상태</span><span>업체명</span>
-        <span class="r">예상 비용</span><span class="r">실제 지출</span><span>예약/일정일</span><span>상세 메모</span><span></span>
-      </div>
-  `;
+    <div class="list" id="wList">`;
 
   phases.forEach(p => {
     const doneCnt = p.items.filter(it => isDoneId(it.id)).length;
+    const meta = phaseMeta(p);
     const collapsed = state.collapsed.has(p.id);
-    const when = p.when.split('·')[0].trim();
-    const whenRest = p.when.split('·').slice(1).join('·').trim();
     html += `
       <div class="pgroup${collapsed ? ' collapsed' : ''}" data-pid="${p.id}">
-        <button type="button" class="phead" data-act="collapse" data-pid="${p.id}">
-          <span class="pwhen">${esc(when)}</span>
-          <span class="ptitle">${esc(p.title)}</span>
-          ${whenRest ? `<span class="ptitle pwhen-extra" style="flex:0 0 auto;font-weight:600;color:#A79A90;font-size:10.5px">${esc(whenRest)}</span>` : ''}
-          <span class="pbadge${doneCnt === p.items.length ? ' all' : ''}">${doneCnt}/${p.items.length}</span>
-          <span class="chev">▾</span>
+        <button type="button" class="phead" data-act="collapse" data-pid="${p.id}" aria-expanded="${collapsed ? 'false' : 'true'}">
+          <span class="pl">
+            <span class="pk">${esc(meta.step)}${meta.rest ? `<span class="when">· ${esc(meta.rest)}</span>` : ''}</span>
+            <span class="ptitle">${esc(p.title)}</span>
+          </span>
+          <span class="pr">
+            <span class="pbadge${doneCnt === p.items.length ? ' all' : ''}">${doneCnt}/${p.items.length}</span>
+            <span class="chev">⌄</span>
+          </span>
+          <span class="pbar"><i style="width:${p.items.length ? Math.round(doneCnt / p.items.length * 100) : 0}%"></i></span>
         </button>
         <div class="pbody">
           ${p.items.map(it => wRowHTML(it, p.id)).join('')}
         </div>
-      </div>
-    `;
+      </div>`;
   });
 
   html += `<div class="empty" id="wEmpty" hidden>조건에 맞는 항목이 없어요. 검색어나 필터를 바꿔 보세요.</div></div>`;
-
   view.innerHTML = html;
-
-  const sel = document.getElementById('wStatusFilter');
-  if (sel) sel.onchange = () => { state.wStatus = sel.value; applyFilters('wedding'); };
-  const search = document.getElementById('wSearch');
-  if (search) search.oninput = () => applyFilters('wedding');
-
+  wireFilter('wedding');
   applyFilters('wedding');
 }
 
@@ -1183,21 +1250,9 @@ function wRowHTML(it, phaseId) {
   const st = STATUS[d.status] ? d.status : 'none';
   const who = it.who || 'common';
   const wLabel = who === 'bride' ? '신부' : (who === 'groom' ? '신랑' : '공통');
-  const searchTxt = [it.title, it.note, d.vendor, d.memo].filter(Boolean).join(' ').toLowerCase();
-  return `<div class="trow${isDoneId(it.id) ? ' is-done' : ''}" data-id="${esc(it.id)}" data-status="${st}" data-who="${who}" data-search="${esc(searchTxt)}">
-    <div class="cell c-who" data-label="담당"><span class="who-tag ${who}">${wLabel}</span></div>
-    <div class="cell c-title">
-      <div class="it-title">${esc(it.title)}</div>
-      ${it.note ? `<div class="it-note">${esc(it.note)}</div>` : ''}
-    </div>
-    <div class="cell c-status" data-label="진행 상태">${statusSelect(it.id, 'wedding', st)}</div>
-    <div class="cell c-vendor" data-label="업체명">${textInput(it.id, 'wedding', 'vendor', d.vendor, '업체명', '업체명')}</div>
-    <div class="cell c-est" data-label="예상 비용">${moneyInput(it.id, 'wedding', 'est', d.est, '예상 비용')}</div>
-    <div class="cell c-actual" data-label="실제 지출">${moneyInput(it.id, 'wedding', 'actual', d.actual, '실제 지출')}</div>
-    <div class="cell c-date" data-label="예약/일정일">${dateInput(it.id, 'wedding', d.date)}</div>
-    <div class="cell c-memo" data-label="상세 메모">${textInput(it.id, 'wedding', 'memo', d.memo, '메모', '상세 메모')}</div>
-    <div class="cell c-del">${it.custom ? `<button type="button" class="row-del" data-act="del-item" data-kind="wedding" data-id="${esc(it.id)}" aria-label="이 항목 삭제">×</button>` : ''}</div>
-  </div>`;
+  const open = state.open.has(it.id);
+  const tag = `<span class="who-tag ${who}">${wLabel}</span>`;
+  return rowShell(it.id, 'wedding', open, st, tag, it.title, it.note, !!it.custom);
 }
 
 /* =========================================================
@@ -1208,69 +1263,62 @@ function renderHoneyView() {
   const t = totals();
   const items = honeyItems();
   const q = (document.getElementById('hSearch') || {}).value || '';
+  const cats = HONEY_CATS.filter(c => items.some(it => (it.cat || '기타') === c));
+  const allCollapsed = cats.every(c => state.collapsed.has('h_' + c));
 
   let html = `
     <section class="panel">
-      <div class="filters">
-        <select class="f-sel" id="hStatusFilter" aria-label="상태 필터">
-          ${[['all', '모든 상태 보기'], ['none', '미정'], ['review', '검토필요'], ['booked', '예약완료'], ['paid', '결제완료']]
-            .map(([v, l]) => `<option value="${v}"${state.hStatus === v ? ' selected' : ''}>${l}</option>`).join('')}
-        </select>
-        <input type="search" class="search" id="hSearch" placeholder="항목명 · 업체/지역 · 메모 검색" value="${esc(q)}" aria-label="검색">
-        <button type="button" class="btn-primary" data-act="add-toggle" data-kind="honey">+ 허니문 항목 추가</button>
+      <div class="frow">
+        <select class="f-sel" id="hStatusFilter" aria-label="상태 필터">${statusOptions(state.hStatus)}</select>
+        <button type="button" class="btn-primary" data-act="add-toggle" data-kind="honey">+ 항목 추가</button>
       </div>
-      <div class="chips">
-        <button type="button" class="chip${state.hCat === 'all' ? ' active' : ''}" data-act="chip-cat" data-cat="all">전체<span class="n">${items.length}</span></button>
-        ${HONEY_CATS.map(c => {
-          const n = items.filter(it => (it.cat || '기타') === c).length;
-          return `<button type="button" class="chip${state.hCat === c ? ' active' : ''}" data-act="chip-cat" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
-        }).join('')}
+      <input type="search" class="search" id="hSearch" placeholder="항목명 · 업체/지역 · 메모 검색" value="${esc(q)}" aria-label="검색">
+      <div class="chiprow">
+        <div class="cgroup">
+          <button type="button" class="chip${state.hCat === 'all' ? ' active' : ''}" data-act="chip-cat" data-cat="all">전체<span class="n">${items.length}</span></button>
+          ${HONEY_CATS.map(c => {
+            const n = items.filter(it => (it.cat || '기타') === c).length;
+            if (!n) return '';
+            return `<button type="button" class="chip${state.hCat === c ? ' active' : ''}" data-act="chip-cat" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
+          }).join('')}
+        </div>
       </div>
       ${state.addOpen.honey ? addFormHTML('honey') : ''}
     </section>
 
     <div class="sumstrip">
-      <span>허니문 전체 금액 <b id="hSumEst">${fmtW(t.h.est)}</b></span>
+      <span>허니문 예상 <b id="hSumEst">${fmtW(t.h.est)}</b></span>
       <span class="tag">·</span>
-      <span>실지출 합계 <b id="hSumAct">${fmtW(t.h.act)}</b></span>
-      <span class="tag">예상·실지출은 위 대시보드에 합산돼요</span>
+      <span>지출 <b id="hSumAct">${fmtW(t.h.act)}</b></span>
+      <button type="button" class="linkbtn" data-act="toggle-all" data-kind="honey">${allCollapsed ? '모두 펼치기' : '모두 접기'}</button>
     </div>
 
-    <div class="tbl" id="honeyList">
-      <div class="tbl-head">
-        <span>카테고리</span><span>세부 항목명</span><span>진행 상태</span><span>업체 · 지역</span>
-        <span class="r">예상 비용</span><span class="r">실제 지출</span><span>예약/일정일</span><span>상세 메모</span><span></span>
-      </div>
-  `;
+    <div class="list" id="hList">`;
 
-  HONEY_CATS.forEach(cat => {
+  cats.forEach(cat => {
     const catItems = items.filter(it => (it.cat || '기타') === cat);
-    if (!catItems.length) return;
     const doneCnt = catItems.filter(it => isDoneId(it.id)).length;
     const collapsed = state.collapsed.has('h_' + cat);
     html += `
       <div class="pgroup${collapsed ? ' collapsed' : ''}" data-pid="h_${esc(cat)}">
-        <button type="button" class="phead" data-act="collapse" data-pid="h_${esc(cat)}">
-          <span class="pwhen">${esc(cat)}</span>
-          <span class="ptitle">${catItems.length}개 항목</span>
-          <span class="pbadge${doneCnt === catItems.length ? ' all' : ''}">${doneCnt}/${catItems.length}</span>
-          <span class="chev">▾</span>
+        <button type="button" class="phead" data-act="collapse" data-pid="h_${esc(cat)}" aria-expanded="${collapsed ? 'false' : 'true'}">
+          <span class="pl">
+            <span class="pk"><span class="when">${catItems.length}개 항목</span></span>
+            <span class="ptitle">${esc(cat)}</span>
+          </span>
+          <span class="pr">
+            <span class="pbadge${doneCnt === catItems.length ? ' all' : ''}">${doneCnt}/${catItems.length}</span>
+            <span class="chev">⌄</span>
+          </span>
+          <span class="pbar"><i style="width:${catItems.length ? Math.round(doneCnt / catItems.length * 100) : 0}%"></i></span>
         </button>
-        <div class="pbody">
-          ${catItems.map(it => hRowHTML(it)).join('')}
-        </div>
-      </div>
-    `;
+        <div class="pbody">${catItems.map(it => hRowHTML(it)).join('')}</div>
+      </div>`;
   });
 
   html += `<div class="empty" id="hEmpty" hidden>조건에 맞는 항목이 없어요. 검색어나 필터를 바꿔 보세요.</div></div>`;
   view.innerHTML = html;
-
-  const sel = document.getElementById('hStatusFilter');
-  if (sel) sel.onchange = () => { state.hStatus = sel.value; applyFilters('honey'); };
-  const search = document.getElementById('hSearch');
-  if (search) search.oninput = () => applyFilters('honey');
-
+  wireFilter('honey');
   applyFilters('honey');
 }
 
@@ -1278,45 +1326,34 @@ function hRowHTML(it) {
   const d = detail(it.id);
   const st = STATUS[d.status] ? d.status : 'none';
   const cat = it.cat || '기타';
-  const searchTxt = [it.title, it.note, d.vendor, d.memo, cat].filter(Boolean).join(' ').toLowerCase();
-  return `<div class="trow${isDoneId(it.id) ? ' is-done' : ''}" data-id="${esc(it.id)}" data-status="${st}" data-cat="${esc(cat)}" data-search="${esc(searchTxt)}">
-    <div class="cell c-who" data-label="카테고리"><span class="cat-tag">${esc(cat)}</span></div>
-    <div class="cell c-title">
-      <div class="it-title">${esc(it.title)}</div>
-      ${it.note ? `<div class="it-note">${esc(it.note)}</div>` : ''}
-    </div>
-    <div class="cell c-status" data-label="진행 상태">${statusSelect(it.id, 'honey', st)}</div>
-    <div class="cell c-vendor" data-label="업체 · 지역">${textInput(it.id, 'honey', 'vendor', d.vendor, '업체 · 지역', '업체 또는 지역')}</div>
-    <div class="cell c-est" data-label="예상 비용">${moneyInput(it.id, 'honey', 'est', d.est, '예상 비용')}</div>
-    <div class="cell c-actual" data-label="실제 지출">${moneyInput(it.id, 'honey', 'actual', d.actual, '실제 지출')}</div>
-    <div class="cell c-date" data-label="예약/일정일">${dateInput(it.id, 'honey', d.date)}</div>
-    <div class="cell c-memo" data-label="상세 메모">${textInput(it.id, 'honey', 'memo', d.memo, '메모', '상세 메모')}</div>
-    <div class="cell c-del">${it.custom ? `<button type="button" class="row-del" data-act="del-item" data-kind="honey" data-id="${esc(it.id)}" aria-label="이 항목 삭제">×</button>` : ''}</div>
-  </div>`;
+  const open = state.open.has(it.id);
+  const tag = `<span class="cat-tag">${esc(cat)}</span>`;
+  return rowShell(it.id, 'honey', open, st, tag, it.title, it.note, !!it.custom);
 }
 
 /* =========================================================
    항목 추가 폼
    ========================================================= */
 function addFormHTML(kind, phases) {
+  const statusSel = `<select id="newStatus"><option value="none">미정</option><option value="review">검토필요</option><option value="booked">예약완료</option><option value="paid">결제완료</option></select>`;
+  const moneyPart = `
+    <div class="af"><label>예상 비용</label><input type="number" id="newEst" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
+    <div class="af"><label>실제 지출</label><input type="number" id="newActual" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
+    <div class="af"><label>예약/일정일</label><input type="date" id="newDate"></div>`;
   if (kind === 'wedding') {
     return `
       <div class="addform">
         <div class="addform-grid">
-          <div class="af"><label>단계</label>
+          <div class="af span2"><label>단계</label>
             <select id="newPhase">${(phases || getAllPhases()).map((p, i) => `<option value="${p.id}">${i + 1}단계 · ${esc(p.title)}</option>`).join('')}</select>
           </div>
           <div class="af"><label>담당</label>
-            <select id="newWhoBy"><option value="common">🤝 공통</option><option value="bride">👰 신부</option><option value="groom">🤵 신랑</option></select>
+            <select id="newWhoBy"><option value="common">공통</option><option value="bride">신부</option><option value="groom">신랑</option></select>
           </div>
           <div class="af span2"><label>항목명 *</label><input type="text" id="newTitle" placeholder="예: 축가 핀마이크 확인" maxlength="120"></div>
           <div class="af span2"><label>업체명</label><input type="text" id="newVendor" placeholder="업체 이름 (선택)" maxlength="60"></div>
-          <div class="af"><label>예상 비용</label><input type="number" id="newEst" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-          <div class="af"><label>실제 지출</label><input type="number" id="newActual" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-          <div class="af"><label>예약/일정일</label><input type="date" id="newDate"></div>
-          <div class="af"><label>진행 상태</label>
-            <select id="newStatus"><option value="none">미정</option><option value="review">검토필요</option><option value="booked">예약완료</option><option value="paid">결제완료</option></select>
-          </div>
+          ${moneyPart}
+          <div class="af"><label>진행 상태</label>${statusSel}</div>
           <div class="af span2"><label>메모</label><input type="text" id="newMemo" placeholder="상세 메모 (선택)" maxlength="120"></div>
         </div>
         <div class="addform-msg" id="addMsg"></div>
@@ -1324,23 +1361,18 @@ function addFormHTML(kind, phases) {
           <button type="button" class="btn" data-act="add-cancel" data-kind="wedding">취소</button>
           <button type="button" class="btn-primary" data-act="add-save" data-kind="wedding">추가하기</button>
         </div>
-      </div>
-    `;
+      </div>`;
   }
   return `
     <div class="addform">
       <div class="addform-grid">
-        <div class="af"><label>카테고리</label>
+        <div class="af span2"><label>카테고리</label>
           <select id="newCat">${HONEY_CATS.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
         </div>
         <div class="af span2"><label>항목명 *</label><input type="text" id="newTitle" placeholder="예: 리조트 스파 예약" maxlength="120"></div>
-        <div class="af"><label>업체 · 지역</label><input type="text" id="newVendor" placeholder="업체/지역" maxlength="60"></div>
-        <div class="af"><label>예상 비용</label><input type="number" id="newEst" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-        <div class="af"><label>실제 지출</label><input type="number" id="newActual" inputmode="numeric" min="0" step="1000" placeholder="0"></div>
-        <div class="af"><label>예약/일정일</label><input type="date" id="newDate"></div>
-        <div class="af"><label>진행 상태</label>
-          <select id="newStatus"><option value="none">미정</option><option value="review">검토필요</option><option value="booked">예약완료</option><option value="paid">결제완료</option></select>
-        </div>
+        <div class="af span2"><label>업체 · 지역</label><input type="text" id="newVendor" placeholder="업체/지역" maxlength="60"></div>
+        ${moneyPart}
+        <div class="af"><label>진행 상태</label>${statusSel}</div>
         <div class="af span2"><label>메모</label><input type="text" id="newMemo" placeholder="상세 메모 (선택)" maxlength="120"></div>
       </div>
       <div class="addform-msg" id="addMsg"></div>
@@ -1348,8 +1380,7 @@ function addFormHTML(kind, phases) {
         <button type="button" class="btn" data-act="add-cancel" data-kind="honey">취소</button>
         <button type="button" class="btn-primary" data-act="add-save" data-kind="honey">추가하기</button>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 function saveNewItem(kind) {
@@ -1364,7 +1395,7 @@ function saveNewItem(kind) {
   const id = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   const st = (document.getElementById('newStatus') || {}).value || 'none';
   const det = {
-    status: STATUS[st] ? st : 'none',
+    status: STATUS[st] && st !== 'none' ? st : '',
     vendor: (document.getElementById('newVendor') || {}).value || '',
     est: toNum((document.getElementById('newEst') || {}).value),
     actual: toNum((document.getElementById('newActual') || {}).value),
@@ -1372,68 +1403,180 @@ function saveNewItem(kind) {
     memo: (document.getElementById('newMemo') || {}).value || ''
   };
   const clean = {};
-  Object.keys(det).forEach(k => { if (det[k] !== '' && det[k] !== 0 && det[k] !== 'none') clean[k] = det[k]; });
+  Object.keys(det).forEach(k => { if (det[k] !== '' && det[k] !== 0) clean[k] = det[k]; });
   if (Object.keys(clean).length) DATA.details[id] = clean;
 
   if (kind === 'wedding') {
+    const phase = (document.getElementById('newPhase') || {}).value || 'p1';
     DATA.custom.push({
       id: id,
-      phase: (document.getElementById('newPhase') || {}).value || 'p1',
+      phase: phase,
       who: (document.getElementById('newWhoBy') || {}).value || 'common',
       title: title,
       note: '',
       custom: true
     });
+    state.collapsed.delete(phase);
   } else {
-    DATA.honeyCustom.push({
-      id: id,
-      cat: (document.getElementById('newCat') || {}).value || '기타',
-      title: title,
-      note: '',
-      custom: true
-    });
+    const cat = (document.getElementById('newCat') || {}).value || '기타';
+    DATA.honeyCustom.push({ id: id, cat: cat, title: title, note: '', custom: true });
+    state.collapsed.delete('h_' + cat);
   }
   saveAll();
+  state.open.add(id);
   state.addOpen[kind === 'wedding' ? 'wedding' : 'honey'] = false;
   renderView();
   renderDash();
-  toast('항목을 추가했어요.');
+  toast('항목을 추가했어요. 바로 업체·금액을 적어 보세요.');
 }
 
 /* =========================================================
-   필터 적용 (재렌더 없이 행 숨김)
+   필터 적용 (재렌더 없이 행 숨김 + 자동 펼침)
    ========================================================= */
+function wireFilter(kind) {
+  const sel = document.getElementById(kind === 'wedding' ? 'wStatusFilter' : 'hStatusFilter');
+  if (sel) sel.onchange = () => {
+    if (kind === 'wedding') state.wStatus = sel.value; else state.hStatus = sel.value;
+    applyFilters(kind);
+  };
+  const search = document.getElementById(kind === 'wedding' ? 'wSearch' : 'hSearch');
+  if (search) search.oninput = () => applyFilters(kind);
+}
+
+function filterActive(kind) {
+  if (kind === 'wedding') {
+    return state.wStatus !== 'all' || state.wWho !== 'all' || state.wPhase !== 'all';
+  }
+  return state.hStatus !== 'all' || state.hCat !== 'all';
+}
+
 function applyFilters(kind) {
   const isW = kind === 'wedding';
-  const root = document.getElementById(isW ? 'wList' : 'honeyList');
+  const root = document.getElementById(isW ? 'wList' : 'hList');
   if (!root) return;
   const searchEl = document.getElementById(isW ? 'wSearch' : 'hSearch');
   const q = (searchEl && searchEl.value || '').trim().toLowerCase();
   const st = isW ? state.wStatus : state.hStatus;
+  const active = q !== '' || filterActive(kind);
   let shown = 0;
 
   root.querySelectorAll('.pgroup').forEach(g => {
     const pid = g.dataset.pid;
     let vis = 0;
-    g.querySelectorAll('.trow').forEach(row => {
+    g.querySelectorAll('.row').forEach(row => {
       let ok = true;
       if (st !== 'all' && row.dataset.status !== st) ok = false;
       if (isW) {
         if (state.wWho !== 'all' && row.dataset.who !== state.wWho) ok = false;
         if (state.wPhase !== 'all' && pid !== state.wPhase) ok = false;
-      } else {
-        if (state.hCat !== 'all' && row.dataset.cat !== state.hCat) ok = false;
+      } else if (state.hCat !== 'all' && pid !== 'h_' + state.hCat) {
+        ok = false;
       }
       if (ok && q && (row.dataset.search || '').indexOf(q) < 0) ok = false;
       row.hidden = !ok;
       if (ok) vis++;
     });
     g.hidden = vis === 0;
+    g.classList.toggle('force-open', active && vis > 0);
     shown += vis;
   });
 
   const empty = document.getElementById(isW ? 'wEmpty' : 'hEmpty');
   if (empty) empty.hidden = shown !== 0;
+}
+
+/* =========================================================
+   행 상호작용
+   ========================================================= */
+function closeRowEl(row) {
+  if (!row) return;
+  row.classList.remove('open');
+  state.open.delete(row.dataset.id);
+  const m = row.querySelector('.row-main');
+  if (m) m.setAttribute('aria-expanded', 'false');
+  const redit = row.querySelector('.redit');
+  if (redit) redit.textContent = '편집';
+}
+
+function toggleRow(id) {
+  const row = document.querySelector('.row[data-id="' + cssEsc(id) + '"]');
+  if (!row) return;
+  const opening = !row.classList.contains('open');
+  document.querySelectorAll('.row.open').forEach(r => { if (r !== row) closeRowEl(r); });
+  if (!opening) { closeRowEl(row); return; }
+  row.classList.add('open');
+  state.open.add(id);
+  const m = row.querySelector('.row-main');
+  if (m) m.setAttribute('aria-expanded', 'true');
+  const redit = row.querySelector('.redit');
+  if (redit) redit.textContent = '닫기';
+  setTimeout(() => {
+    try { row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    const inp = row.querySelector('.edit input');
+    if (inp && window.matchMedia('(min-width: 781px)').matches) inp.focus();
+  }, 120);
+}
+
+function syncRow(id) {
+  const row = document.querySelector('.row[data-id="' + cssEsc(id) + '"]');
+  if (!row) return;
+  const d = detail(id);
+  const st = STATUS[d.status] ? d.status : 'none';
+  row.dataset.status = st;
+  row.classList.toggle('is-done', st === 'booked' || st === 'paid');
+  const badge = row.querySelector('.st-badge');
+  if (badge) { badge.className = 'st-badge ' + STATUS[st].cls; badge.textContent = STATUS[st].label; }
+  row.querySelectorAll('.st-pick').forEach(b => b.classList.toggle('active', b.dataset.st === st));
+  const chips = row.querySelector('.row-chips');
+  if (chips) chips.innerHTML = chipsHTML(id);
+  const title = row.querySelector('.row-title');
+  const note = row.querySelector('.row-note');
+  const cat = row.dataset.kind === 'honey' ? row.querySelector('.cat-tag') : null;
+  row.dataset.search = [title ? title.textContent : '', note ? note.textContent : '', cat ? cat.textContent : '', d.vendor || '', d.memo || '']
+    .join(' ').toLowerCase();
+}
+
+function setStatus(id, st, silent) {
+  const d = ensureDetail(id);
+  if (!STATUS[st] || st === 'none') delete d.status; else d.status = st;
+  if (Object.keys(d).length === 0 && DATA.details[id]) delete DATA.details[id];
+  saveAll();
+  syncRow(id);
+  refreshGroupBadges();
+  renderDash();
+  if (!silent) {
+    const msg = { none: '상태를 미정으로 되돌렸어요.', review: '검토필요로 표시했어요.', booked: '예약완료로 표시했어요.', paid: '결제완료로 표시했어요.' };
+    toast(msg[st] || '상태를 바꿨어요.');
+  }
+}
+
+function cycleStatus(id) {
+  const cur = STATUS[detail(id).status] ? detail(id).status : 'none';
+  const next = ST_CYCLE[(ST_CYCLE.indexOf(cur) + 1) % ST_CYCLE.length];
+  setStatus(id, next, false);
+}
+
+function refreshGroupBadges() {
+  document.querySelectorAll('.pgroup').forEach(g => {
+    const rows = g.querySelectorAll('.row');
+    let total = 0, done = 0;
+    rows.forEach(r => { total++; if (r.dataset.status === 'booked' || r.dataset.status === 'paid') done++; });
+    const b = g.querySelector('.pbadge');
+    if (b) { b.textContent = done + '/' + total; b.classList.toggle('all', done === total && total > 0); }
+    const bar = g.querySelector('.pbar i');
+    if (bar) bar.style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+  });
+}
+
+function toggleAllGroups(kind) {
+  const isW = kind === 'wedding';
+  const ids = isW
+    ? getAllPhases().map(p => p.id)
+    : HONEY_CATS.filter(c => honeyItems().some(it => (it.cat || '기타') === c)).map(c => 'h_' + c);
+  const allCollapsed = ids.every(id => state.collapsed.has(id));
+  ids.forEach(id => { if (allCollapsed) state.collapsed.delete(id); else state.collapsed.add(id); });
+  if (isW) renderChecklistView(); else renderHoneyView();
+  toast(allCollapsed ? '모든 단계를 펼쳤어요.' : '모든 단계를 접었어요.');
 }
 
 /* =========================================================
@@ -1500,7 +1643,7 @@ function renderCalendarView() {
 
   const selList = selEvs.length
     ? selEvs.map(e => evHTML(e, true)).join('')
-    : `<div class="panel-empty">선택한 날짜에 등록된 일정이 없어요.<br>우측 상단 <b>+ 일정 등록</b> 버튼으로 바로 추가해 보세요.</div>`;
+    : `<div class="panel-empty">선택한 날짜에 등록된 일정이 없어요.<br>위쪽 <b>+ 일정 등록</b> 버튼으로 바로 추가해 보세요.</div>`;
 
   const upList = upcoming.length
     ? upcoming.map(e => evHTML(e, true)).join('')
@@ -1535,7 +1678,7 @@ function renderCalendarView() {
         </section>
 
         <section class="panel">
-          <div class="panel-head"><div><small>Upcoming</small><b>다가오는 예약/일정 리스트</b></div></div>
+          <div class="panel-head"><div><small>Upcoming</small><b>다가오는 예약/일정</b></div></div>
           <div class="up-list">${upList}</div>
         </section>
       </aside>
@@ -1572,10 +1715,10 @@ function openModal(html) {
 function openSettings() {
   const s = DATA.settings;
   openModal(`
-    <h2>예산 · 디데이 설정</h2>
-    <p class="lead">총 예산과 예식일을 바꾸면 대시보드의 금액과 D-day가 바로 다시 계산돼요.</p>
+    <h2>설정</h2>
+    <p class="lead">예산·예식일·커플 이름을 바꾸면 대시보드와 D-day가 바로 다시 계산돼요.</p>
     <div class="field"><label>커플 이름</label>
-      <input type="text" id="setCouple" maxlength="60" value="${esc(s.couple || '')}" placeholder="혜진 ♥ 신랑 웨딩 플래너">
+      <input type="text" id="setCouple" maxlength="60" value="${esc(s.couple || '')}" placeholder="혜진 ♥ 신랑">
     </div>
     <div class="field"><label>총 설정 예산 (원)</label>
       <input type="number" id="setBudget" inputmode="numeric" min="0" step="100000" value="${toNum(s.budget) || ''}" placeholder="예: 45000000">
@@ -1585,13 +1728,20 @@ function openSettings() {
       <input type="date" id="setWeddingDate" value="${esc(s.weddingDate || '')}">
       <span class="hint">비워 두면 D-day는 'D-?'로 표시돼요</span>
     </div>
+    <div class="msect">
+      <div class="mlabel">데이터 · 백업</div>
+      <div class="mgrid">
+        <button type="button" class="btn" data-act="do-export">⬇ 백업</button>
+        <button type="button" class="btn" data-act="do-import">⬆ 복원</button>
+        <button type="button" class="btn-danger" data-act="do-reset">초기화</button>
+      </div>
+      <p style="font-size:10px;color:var(--muted);margin:7px 0 0;line-height:1.5">백업은 JSON 파일로 내려받아 다른 기기에서 복원할 수 있어요. 초기화는 되돌릴 수 없어요.</p>
+    </div>
     <div class="modal-acts">
-      <button type="button" class="btn" data-act="modal-close">취소</button>
+      <button type="button" class="btn" data-act="modal-close">닫기</button>
       <button type="button" class="btn-primary" data-act="settings-save">저장</button>
     </div>
   `);
-  const el = document.getElementById('setBudget');
-  if (el) setTimeout(() => el.focus(), 60);
 }
 
 function openEventModal(dateStr) {
@@ -1709,6 +1859,7 @@ function handleFile(file) {
       '복원하기',
       () => {
         DATA = next;
+        state.open = new Set();
         state.wStatus = 'all'; state.wWho = 'all'; state.wPhase = 'all';
         state.hStatus = 'all'; state.hCat = 'all';
         saveAll(); closeModal(); renderAll();
@@ -1732,44 +1883,15 @@ function handleField(e) {
   if (f === 'est' || f === 'actual') {
     const v = toNum(el.value);
     if (v) d[f] = v; else delete d[f];
-  } else if (f === 'status') {
-    const st = STATUS[el.value] ? el.value : 'none';
-    if (st === 'none') delete d.status; else d.status = st;
-    el.className = 'f status-sel ' + STATUS[st].cls;
-    const row = el.closest('.trow');
-    if (row) {
-      row.dataset.status = st;
-      row.classList.toggle('is-done', st === 'booked' || st === 'paid');
-    }
-    refreshGroupBadges();
   } else {
     const v = String(el.value || '').trim();
     if (v) d[f] = v; else delete d[f];
-    if (f === 'vendor' || f === 'memo') {
-      const row = el.closest('.trow');
-      if (row) {
-        const title = row.querySelector('.it-title');
-        const note = row.querySelector('.it-note');
-        row.dataset.search = [title ? title.textContent : '', note ? note.textContent : '', d.vendor || '', d.memo || ''].join(' ').toLowerCase();
-      }
-    }
-    if (f === 'date') { /* 일정·캘린더는 다음 렌더에서 반영 */ }
   }
-  if (!d || Object.keys(d).length === 0) {
-    if (DATA.details && DATA.details[id] && Object.keys(DATA.details[id]).length === 0) delete DATA.details[id];
-  }
+  if (Object.keys(d).length === 0 && DATA.details[id]) delete DATA.details[id];
   saveAll();
+  syncRow(id);
+  refreshGroupBadges();
   renderDash();
-}
-
-function refreshGroupBadges() {
-  document.querySelectorAll('.pgroup').forEach(g => {
-    const rows = g.querySelectorAll('.trow');
-    let total = 0, done = 0;
-    rows.forEach(r => { total++; if (r.dataset.status === 'booked' || r.dataset.status === 'paid') done++; });
-    const b = g.querySelector('.pbadge');
-    if (b) { b.textContent = done + '/' + total; b.classList.toggle('all', done === total && total > 0); }
-  });
 }
 
 function toast(text, isErr) {
@@ -1812,6 +1934,31 @@ function tabFromHash() {
 /* =========================================================
    시작
    ========================================================= */
+function startBudgetEdit() {
+  const el = document.getElementById('kpiBudgetVal');
+  if (!el || el.querySelector('input')) return;
+  const cur = toNum(DATA.settings.budget);
+  el.innerHTML = `<input type="number" class="kpi-input" inputmode="numeric" min="0" step="100000" value="${cur || ''}" placeholder="0">`;
+  const inp = el.querySelector('input');
+  inp.focus();
+  inp.select();
+  let done = false;
+  const commit = () => {
+    if (done) return;
+    done = true;
+    DATA.settings.budget = toNum(inp.value);
+    saveAll();
+    renderDash();
+  };
+  inp.addEventListener('blur', commit);
+  inp.addEventListener('keydown', (e) => {
+    e.stopPropagation();
+    if (e.key === 'Enter') { e.preventDefault(); commit(); }
+    if (e.key === 'Escape') { done = true; renderDash(); }
+  });
+  inp.addEventListener('click', (e) => e.stopPropagation());
+}
+
 function init() {
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('[data-act]');
@@ -1826,11 +1973,29 @@ function init() {
       renderView();
       return;
     }
+    if (act === 'dash-toggle') {
+      const dash = document.getElementById('dash');
+      if (!dash) return;
+      const open = dash.classList.toggle('open');
+      el.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    if (act === 'row-toggle') { toggleRow(el.dataset.id); return; }
+    if (act === 'cycle-status') {
+      ev.stopPropagation();
+      cycleStatus(el.dataset.id);
+      return;
+    }
+    if (act === 'set-status') { setStatus(el.dataset.id, el.dataset.st, false); return; }
+    if (act === 'toggle-all') { toggleAllGroups(el.dataset.kind); return; }
     if (act === 'collapse') {
       const pid = el.dataset.pid;
       if (state.collapsed.has(pid)) state.collapsed.delete(pid); else state.collapsed.add(pid);
       const g = el.closest('.pgroup');
-      if (g) g.classList.toggle('collapsed');
+      if (g) {
+        g.classList.toggle('collapsed');
+        el.setAttribute('aria-expanded', g.classList.contains('collapsed') ? 'false' : 'true');
+      }
       return;
     }
     if (act === 'chip-who') { state.wWho = el.dataset.who; renderChecklistView(); return; }
@@ -1856,6 +2021,7 @@ function init() {
         if (kind === 'wedding') DATA.custom = DATA.custom.filter(c => c.id !== id);
         else DATA.honeyCustom = DATA.honeyCustom.filter(c => c.id !== id);
         if (DATA.details[id]) delete DATA.details[id];
+        state.open.delete(id);
         saveAll(); closeModal(); renderAll();
         toast('항목을 삭제했어요.');
       });
@@ -1900,9 +2066,24 @@ function init() {
       if (act === 'overlay' && ev.target !== el) return;
       closeModal(); pendingConfirm = null; return;
     }
+    if (act === 'do-export') { exportJson(); return; }
+    if (act === 'do-import') { const fi = document.getElementById('fileInput'); if (fi) fi.click(); return; }
+    if (act === 'do-reset') {
+      confirmModal('전체 초기화할까요?', '체크 기록·금액·일정·직접 추가한 항목과 예산·예식일 설정까지 모두 지우고 처음 상태로 돌아가요. 되돌릴 수 없어요.', '전체 초기화', () => {
+        DATA = freshData();
+        state.open = new Set();
+        state.wStatus = 'all'; state.wWho = 'all'; state.wPhase = 'all';
+        state.hStatus = 'all'; state.hCat = 'all';
+        state.collapsed = new Set();
+        PHASES.slice(1).forEach(p => state.collapsed.add(p.id));
+        saveAll(); closeModal(); renderAll();
+        toast('처음 상태로 되돌렸어요.');
+      });
+      return;
+    }
     if (act === 'settings-save') {
       const couple = (document.getElementById('setCouple') || {}).value || '';
-      DATA.settings.couple = couple.trim() || '혜진 ♥ 신랑 웨딩 플래너';
+      DATA.settings.couple = couple.trim() || '혜진 ♥ 신랑';
       DATA.settings.budget = toNum((document.getElementById('setBudget') || {}).value);
       const wd = (document.getElementById('setWeddingDate') || {}).value || '';
       DATA.settings.weddingDate = /^\d{4}-\d{2}-\d{2}$/.test(wd) ? wd : '';
@@ -1933,6 +2114,10 @@ function init() {
   });
 
   document.addEventListener('keydown', (ev) => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest) {
+      const main = ev.target.closest('.row-main');
+      if (main) { ev.preventDefault(); toggleRow(main.dataset.id); return; }
+    }
     if (ev.key === 'Escape' && document.querySelector('.overlay')) { closeModal(); pendingConfirm = null; }
   });
 
@@ -1943,7 +2128,7 @@ function init() {
     });
     nameEl.addEventListener('blur', () => {
       const v = (nameEl.textContent || '').replace(/\s+/g, ' ').trim();
-      DATA.settings.couple = v || '혜진 ♥ 신랑 웨딩 플래너';
+      DATA.settings.couple = v || '혜진 ♥ 신랑';
       nameEl.textContent = DATA.settings.couple;
       saveAll();
     });
@@ -1956,52 +2141,15 @@ function init() {
   }
 
   document.getElementById('btnSettings').onclick = openSettings;
-  document.getElementById('btnExport').onclick = exportJson;
-  document.getElementById('btnImport').onclick = () => document.getElementById('fileInput').click();
   document.getElementById('fileInput').onchange = (e) => {
     const f = e.target.files && e.target.files[0];
     handleFile(f);
     e.target.value = '';
   };
-  document.getElementById('btnReset').onclick = () => {
-    confirmModal('전체 초기화할까요?', '체크 기록·금액·일정·직접 추가한 항목과 예산·예식일 설정까지 모두 지우고 처음 상태로 돌아가요. 되돌릴 수 없어요.', '전체 초기화', () => {
-      DATA = freshData();
-      state.wStatus = 'all'; state.wWho = 'all'; state.wPhase = 'all';
-      state.hStatus = 'all'; state.hCat = 'all';
-      state.collapsed = new Set();
-      saveAll(); closeModal(); renderAll();
-      toast('처음 상태로 되돌렸어요.');
-    });
-  };
 
   const fromHash = tabFromHash();
   if (fromHash) state.tab = fromHash;
   renderAll();
-}
-
-function startBudgetEdit() {
-  const el = document.getElementById('kpiBudgetVal');
-  if (!el || el.querySelector('input')) return;
-  const cur = toNum(DATA.settings.budget);
-  el.innerHTML = `<input type="number" class="kpi-input" inputmode="numeric" min="0" step="100000" value="${cur || ''}" placeholder="0">`;
-  const inp = el.querySelector('input');
-  inp.focus();
-  inp.select();
-  let done = false;
-  const commit = () => {
-    if (done) return;
-    done = true;
-    DATA.settings.budget = toNum(inp.value);
-    saveAll();
-    renderDash();
-  };
-  inp.addEventListener('blur', commit);
-  inp.addEventListener('keydown', (e) => {
-    e.stopPropagation();
-    if (e.key === 'Enter') { e.preventDefault(); commit(); }
-    if (e.key === 'Escape') { done = true; renderDash(); }
-  });
-  inp.addEventListener('click', (e) => e.stopPropagation());
 }
 
 init();
