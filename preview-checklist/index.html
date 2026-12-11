@@ -402,6 +402,10 @@
   .modal-acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; }
   .modal-msg { font-size: 11.5px; color: var(--warn); margin-top: 2px; }
 
+
+  .t-short { display: none; }
+  .kpi-label .en { font-weight: 800; }
+
   /* ---------- responsive ---------- */
   @media (max-width: 1000px) {
     .cal-layout { grid-template-columns: 1fr; }
@@ -409,6 +413,11 @@
   }
   @media (max-width: 780px) {
     .wrap { padding: 10px 10px calc(24px + env(safe-area-inset-bottom)); }
+    .top { gap: 8px; padding: 12px 14px; }
+    .t-full { display: none; }
+    .t-short { display: inline; }
+    .kpi-label .en, .kpi-label .dotsep { display: none; }
+    .kpi-label { font-size: 10px; letter-spacing: .04em; }
     .couple { font-size: 17px; }
     .acts { width: 100%; }
     .dday { order: -1; }
@@ -477,7 +486,7 @@
     </div>
     <div class="acts">
       <span class="dday" id="ddayBadge">Wedding Day D-?</span>
-      <button type="button" class="btn" id="btnSettings">⚙ 예산/디데이 설정</button>
+      <button type="button" class="btn" id="btnSettings">⚙ <span class="t-full">예산/디데이 설정</span><span class="t-short">설정</span></button>
       <button type="button" class="btn" id="btnExport">⬇ 백업</button>
       <button type="button" class="btn" id="btnImport">⬆ 복원</button>
       <button type="button" class="icon-btn" id="btnReset" title="전체 초기화" aria-label="전체 초기화">⟲</button>
@@ -488,22 +497,22 @@
   <section class="dash" aria-label="예산 · 진행 요약">
     <div class="kpis">
       <div class="kpi editable" id="kpiBudget" tabindex="0" role="button" title="눌러서 총 예산 수정">
-        <span class="kpi-label"><span>Total Budget · 총 설정 예산</span><span class="ic">👑</span></span>
+        <span class="kpi-label"><span><span class="en">Total Budget</span><span class="dotsep"> · </span>총 설정 예산</span><span class="ic">👑</span></span>
         <span class="kpi-value" id="kpiBudgetVal">₩0</span>
         <span class="kpi-sub" id="kpiBudgetSub">눌러서 예산을 입력해 보세요</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label"><span>Estimated Cost · 예상 비용</span><span class="ic">🧾</span></span>
+        <span class="kpi-label"><span><span class="en">Estimated Cost</span><span class="dotsep"> · </span>예상 비용</span><span class="ic">🧾</span></span>
         <span class="kpi-value" id="kpiEstVal">₩0</span>
         <span class="kpi-sub" id="kpiEstSub">본식 ₩0 · 허니문 ₩0</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label"><span>Actual Paid · 지출 완료</span><span class="ic">💳</span></span>
+        <span class="kpi-label"><span><span class="en">Actual Paid</span><span class="dotsep"> · </span>지출 완료</span><span class="ic">💳</span></span>
         <span class="kpi-value rose" id="kpiPaidVal">₩0</span>
         <span class="kpi-sub" id="kpiPaidSub">본식 ₩0 · 허니문 ₩0</span>
       </div>
       <div class="kpi">
-        <span class="kpi-label"><span>Remaining · 잔여 예산</span><span class="ic">🌿</span></span>
+        <span class="kpi-label"><span><span class="en">Remaining</span><span class="dotsep"> · </span>잔여 예산</span><span class="ic">🌿</span></span>
         <span class="kpi-value green" id="kpiRemainVal">₩0</span>
         <span class="kpi-sub" id="kpiRemainSub">예상비용 기준 잔여 ₩0</span>
       </div>
@@ -522,13 +531,13 @@
 
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button type="button" class="tab active" role="tab" data-act="tab" data-tab="checklist">
-      <span class="ic" aria-hidden="true">✦</span> 본식 준비 체크리스트 <span class="n" id="tabN1">0</span>
+      <span class="ic" aria-hidden="true">✦</span> <span class="t-full">본식 준비 체크리스트</span><span class="t-short">본식 체크리스트</span> <span class="n" id="tabN1">0</span>
     </button>
     <button type="button" class="tab" role="tab" data-act="tab" data-tab="honey">
-      <span class="ic" aria-hidden="true">✈</span> 신혼여행 (허니문) <span class="n" id="tabN2">0</span>
+      <span class="ic" aria-hidden="true">✈</span> <span class="t-full">신혼여행 (허니문)</span><span class="t-short">신혼여행</span> <span class="n" id="tabN2">0</span>
     </button>
     <button type="button" class="tab" role="tab" data-act="tab" data-tab="calendar">
-      <span class="ic" aria-hidden="true">▦</span> 예약 및 일정 캘린더 <span class="n" id="tabN3">0</span>
+      <span class="ic" aria-hidden="true">▦</span> <span class="t-full">예약 및 일정 캘린더</span><span class="t-short">캘린더</span> <span class="n" id="tabN3">0</span>
     </button>
   </nav>
 
@@ -1785,6 +1794,19 @@ function renderAll() {
   renderView();
 }
 
+function syncHash() {
+  const map = { checklist: '', honey: '#honey', calendar: '#calendar' };
+  try {
+    const next = location.pathname + location.search + (map[state.tab] || '');
+    history.replaceState(null, '', next);
+  } catch (e) {}
+}
+
+function tabFromHash() {
+  const h = (location.hash || '').replace('#', '');
+  return h === 'honey' || h === 'calendar' || h === 'checklist' ? h : null;
+}
+
 /* =========================================================
    시작
    ========================================================= */
@@ -1798,6 +1820,7 @@ function init() {
       if (state.tab === el.dataset.tab) return;
       state.tab = el.dataset.tab;
       document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === state.tab));
+      syncHash();
       renderView();
       return;
     }
@@ -1949,6 +1972,8 @@ function init() {
     });
   };
 
+  const fromHash = tabFromHash();
+  if (fromHash) state.tab = fromHash;
   renderAll();
 }
 
