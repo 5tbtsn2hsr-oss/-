@@ -2254,7 +2254,7 @@ function init() {
         try { first.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
       }
       const st = PHASES.find(p => p.id === s.phase);
-      toast(s.dd + ' · ' + (st ? st.step : s.name) + ' 단계로 이동했어요.');
+      toast(s.dd + ' · ' + (st ? st.step : s.name) + '로 이동했어요.');
       return;
     }
     if (act === 'open-settings') { openSettings(); return; }
