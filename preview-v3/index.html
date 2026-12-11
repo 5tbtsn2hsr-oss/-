@@ -105,7 +105,8 @@
     width: 100%; display: flex; align-items: center; gap: 8px;
     border: 0; background: transparent; padding: 0; cursor: pointer; text-align: left; min-width: 0;
   }
-  .dash-sum { display: flex; align-items: baseline; gap: 3px 12px; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+  .dash-sum { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
+  .dline { display: flex; align-items: baseline; gap: 3px 12px; flex-wrap: wrap; min-width: 0; }
   .dsum { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }
   .dsum .k { font-size: 9.5px; font-weight: 800; letter-spacing: .04em; color: var(--muted); }
   .dsum b { font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: var(--text); }
@@ -275,7 +276,7 @@
   }
   .tagchip.paid { background: #EDF6EE; color: #4B7A55; }
   .tagchip.date { background: #F7EFF4; color: #8A6B7C; }
-  .tagchip.empty { background: transparent; color: #C7BAB0; font-weight: 600; padding-left: 0; }
+  .tagchip.blank { background: transparent; color: #C7BAB0; font-weight: 600; padding-left: 0; }
   .st-badge {
     font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 99px;
     border: 1px solid; cursor: pointer; white-space: nowrap; line-height: 1.1;
@@ -285,7 +286,10 @@
   .st-review { color: #A9762B; border-color: #EED9B4; background: #FCF3E2; }
   .st-booked { color: #3F6C86; border-color: #CFE0EA; background: #EEF6FA; }
   .st-paid { color: #4B7A55; border-color: #CFE2D2; background: #EDF6EE; }
-  .redit { display: none; font-size: 9.5px; font-weight: 700; color: #B9ACA1; margin-top: 3px; }
+  .row-end { display: flex; align-items: center; gap: 3px; margin-top: 2px; }
+  .redit { display: none; font-size: 9.5px; font-weight: 700; color: #B9ACA1; }
+  .rchev { font-size: 10px; color: #C0B3A8; line-height: 1; transition: transform .18s ease; }
+  .row.open .rchev { transform: rotate(180deg); }
 
   .edit { max-height: 0; overflow: hidden; opacity: 0; background: #FFFDFA; transition: max-height .26s ease, opacity .2s ease; }
   .row.open .edit { max-height: 560px; opacity: 1; border-top: 1px dashed #F0E5D8; }
@@ -427,6 +431,8 @@
     .couple { font-size: 19px; }
     .mark { width: 40px; height: 40px; flex-basis: 40px; border-radius: 12px; font-size: 19px; }
     .dash { padding: 11px 14px 12px; border-radius: 20px; }
+    .dash-sum { flex-direction: row; flex-wrap: wrap; gap: 3px 16px; align-items: baseline; }
+    .dline { gap: 3px 16px; }
     .dsum b { font-size: 15px; }
     .kpi { padding: 10px 12px 11px; }
     .kval { font-size: 19px; }
@@ -435,10 +441,10 @@
     .search { max-width: 340px; }
     .frow { gap: 8px; }
     .f-sel { flex: 0 0 170px; }
-    .row-main { padding: 10px 14px; grid-template-columns: 62px minmax(0,1fr) auto 54px; }
+    .row-main { padding: 10px 14px; grid-template-columns: 62px minmax(0,1fr) auto 62px; }
     .row-title { font-size: 13px; }
     .row-note { font-size: 11px; }
-    .redit { display: inline-block; text-align: right; }
+    .redit { display: inline; }
     .st-badge { font-size: 10.5px; padding: 5px 10px; }
     .edit-inner { padding: 12px 14px 14px; }
     .edit-grid { grid-template-columns: 2fr 1fr 1fr 1.15fr; gap: 8px; }
@@ -485,9 +491,13 @@
   <section class="dash" id="dash" aria-label="예산 · 진행 요약">
     <button type="button" class="dash-head" data-act="dash-toggle" id="dashHead" aria-expanded="false">
       <span class="dash-sum">
-        <span class="dsum"><span class="k">예산</span><b id="sumBudget">₩0</b></span>
-        <span class="dsum"><span class="k">지출</span><b class="rose" id="sumPaid">₩0</b><i id="sumPaidPct">0%</i></span>
-        <span class="dsum"><span class="k">잔여</span><b class="green" id="sumRemain">₩0</b></span>
+        <span class="dline">
+          <span class="dsum"><span class="k">예산</span><b id="sumBudget">₩0</b></span>
+          <span class="dsum"><span class="k">지출</span><b class="rose" id="sumPaid">₩0</b><i id="sumPaidPct">0%</i></span>
+        </span>
+        <span class="dline">
+          <span class="dsum"><span class="k">잔여</span><b class="green" id="sumRemain">₩0</b></span>
+        </span>
       </span>
       <span class="dash-more"><span class="lbl"></span><span class="chev">⌄</span></span>
     </button>
@@ -1095,7 +1105,7 @@ function chipsHTML(id) {
   if (toNum(d.est)) out.push(`<span class="tagchip">예상 ${fmtW(d.est)}</span>`);
   if (toNum(d.actual)) out.push(`<span class="tagchip paid">지출 ${fmtW(d.actual)}</span>`);
   if (d.date) out.push(`<span class="tagchip date">📅 ${esc(fmtDateShort(d.date))}</span>`);
-  if (!out.length) out.push('<span class="tagchip empty">+ 업체 · 금액 · 날짜 입력</span>');
+  if (!out.length) out.push('<span class="tagchip blank">+ 업체 · 금액 · 날짜 입력</span>');
   return out.join('');
 }
 
@@ -1137,7 +1147,7 @@ function rowShell(id, kind, open, st, leftTag, title, note, custom) {
           <span class="row-chips">${chipsHTML(id)}</span>
         </span>
         <button type="button" class="st-badge ${STATUS[st].cls}" data-act="cycle-status" data-id="${esc(id)}" aria-label="진행 상태 바꾸기 (누르면 다음 단계로)">${STATUS[st].label}</button>
-        <span class="redit">${open ? '닫기' : '편집'}</span>
+        <span class="row-end"><span class="redit">${open ? '닫기' : '편집'}</span><span class="rchev" aria-hidden="true">⌄</span></span>
       </div>
       <div class="edit"><div class="edit-inner">
         ${editFieldsHTML(id, kind, detail(id))}
