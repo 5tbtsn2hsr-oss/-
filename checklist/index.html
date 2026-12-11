@@ -4,8 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF5EF">
-<meta name="description" content="예산·실지출 대시보드, 본식 111항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만 저장되는 무료 웨딩 플래너.">
-<title>웨딩 플래너 | 예산 대시보드 · 체크리스트 · 허니문 · 캘린더</title>
+<meta name="description" content="@hyezziii__ 의 웨딩 플래너. 예산·실지출 대시보드, 본식 111항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만 저장되는 무료 웨딩 기록 도구.">
+<title>hyezziii__ 웨딩 플래너 | 예산 · 체크리스트 · 허니문 · 캘린더</title>
+<link rel="canonical" href="https://5tbtsn2hsr-oss.github.io/-/checklist/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hyezziii__ 웨딩 기록">
+<meta property="og:title" content="hyezziii__ 웨딩 플래너 | 예산 · 체크리스트 · 허니문 · 캘린더">
+<meta property="og:description" content="@hyezziii__ 의 웨딩 플래너. 예산·실지출 대시보드와 D-day, 본식 111항목 체크리스트, 신혼여행 준비, 예약 캘린더까지 한 화면에. 기록은 내 브라우저에만.">
+<meta property="og:url" content="https://5tbtsn2hsr-oss.github.io/-/checklist/">
+<meta property="og:image" content="https://5tbtsn2hsr-oss.github.io/-/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="@hyezziii__ 웨딩 준비 기록 도구">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hyezziii__ 웨딩 플래너 | 예산 · 체크리스트 · 허니문 · 캘린더">
+<meta name="twitter:description" content="@hyezziii__ 의 웨딩 플래너. 예산 대시보드 · 111항목 체크리스트 · 허니문 · 캘린더.">
+<meta name="twitter:image" content="https://5tbtsn2hsr-oss.github.io/-/og-cover.png">
 <style>
   :root {
     color-scheme: light;
@@ -77,7 +92,11 @@
   .csub {
     margin-top: 1px; font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
     color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    display: flex; align-items: center; gap: 4px; min-width: 0;
   }
+  .csub .csep { color: var(--border); }
+  .csub .hdl { color: var(--accent-deep); text-decoration: none; overflow: hidden; text-overflow: ellipsis; }
+  .csub .hdl:hover { text-decoration: underline; }
   .tacts { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
   .dday {
     font-size: 11.5px; font-weight: 800; color: var(--accent-deep);
@@ -386,6 +405,14 @@
 
   /* ---------- footer / toast ---------- */
   .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 4px 0; font-size: 10px; color: var(--muted); }
+  .brand-foot {
+    margin-top: 10px; padding-top: 9px; border-top: 1px solid #F0E5D8;
+    text-align: center; font-size: 10px; color: var(--muted); line-height: 1.8;
+  }
+  .brand-foot .who { font-weight: 800; color: var(--accent-deep); text-decoration: none; }
+  .brand-foot a { color: var(--text-sub); font-weight: 700; text-decoration: none; }
+  .brand-foot a:hover { color: var(--accent-deep); }
+  .brand-foot .sep { margin: 0 4px; color: #E6D6C6; }
   .save-badge { font-size: 10px; font-weight: 700; color: var(--done); background: #E9F0EA; padding: 3px 8px; border-radius: 99px; transition: opacity .2s ease; }
   .toast {
     position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
@@ -488,7 +515,7 @@
       <div class="mark" aria-hidden="true">💍</div>
       <div class="btext">
         <h1 class="couple" id="coupleName" contenteditable="true" spellcheck="false" aria-label="커플 이름 (눌러서 수정)">혜진 ♥ 신랑</h1>
-        <div class="csub" id="wedDateTag">예식일 미정</div>
+        <div class="csub"><span id="wedDateTag">예식일 미정</span><span class="csep">·</span><a class="hdl" href="https://www.instagram.com/hyezziii__/" target="_blank" rel="noopener" title="@hyezziii__ Instagram">@hyezziii__</a></div>
       </div>
     </div>
     <div class="tacts">
@@ -564,6 +591,13 @@
   <div class="foot">
     <span>기록은 이 브라우저에만 저장돼요 · ⚙ 설정에서 백업(JSON)으로 옮길 수 있어요.</span>
     <span class="save-badge" id="saveBadge">자동 저장됨 ✓</span>
+  </div>
+  <div class="brand-foot">
+    by <a class="who" href="https://www.instagram.com/hyezziii__/" target="_blank" rel="noopener">@hyezziii__</a>
+    <span class="sep">·</span>
+    <a href="https://www.instagram.com/hyezziii__/" target="_blank" rel="noopener">Instagram</a> /
+    <a href="https://www.threads.com/@hyezziii__" target="_blank" rel="noopener">Threads</a> /
+    <a href="https://blog.naver.com/hyezziii__" target="_blank" rel="noopener">Blog</a>
   </div>
 </div>
 
@@ -848,7 +882,7 @@ function daysBetween(a, b) {
 function freshData() {
   return {
     version: 2,
-    settings: { couple: '혜진 ♥ 신랑 웨딩 플래너', weddingDate: '', budget: 0 },
+    settings: { couple: '혜진 ♥ 신랑', weddingDate: '', budget: 0 },
     details: {},
     custom: [],
     honeyCustom: [],
