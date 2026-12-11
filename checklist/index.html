@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
-<meta name="description" content="양가 인사부터 예식 후 정산까지, 10단계 97항목 결혼준비 체크리스트. 진행률·필터·항목 추가, 기록은 내 브라우저에만 저장되고 무료로 쓸 수 있어요.">
-<title>결혼준비 체크리스트 | 10단계 97항목</title>
+<meta name="description" content="양가 인사부터 예식 후 정산까지, 10단계 111항목 결혼준비 체크리스트. 진행률·필터·항목 추가, 기록은 내 브라우저에만 저장되고 무료로 쓸 수 있어요.">
+<title>결혼준비 체크리스트 | 10단계 111항목</title>
 <style>
 
   :root {
@@ -673,6 +673,15 @@ const PHASES = [
     ]
   }
 ];
+
+/* =========================================================
+   유틸
+   ========================================================= */
+function esc(v) {
+  return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
 
 /* =========================================================
    저장 / 불러오기 (체크리스트만)
