@@ -455,6 +455,7 @@
       <div class="brand">
         <h1>💍 결혼준비 체크리스트</h1>
         <p class="sub-note">10단계 117항목 · 1년 6개월 타임라인 반영 · 공통/신부/신랑 구분</p>
+        <p class="sub-note" id="ddayLine" style="margin-top:6px;font-weight:700;color:var(--accent);"></p>
       </div>
       <span class="save-badge" id="saveBadge">자동 저장됨 ✓</span>
     </div>
@@ -1169,6 +1170,15 @@ function renderToolsConfirm() {
    시작
    ========================================================= */
 function init() {
+  const ddayEl = document.getElementById('ddayLine');
+  if (ddayEl) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const target = new Date(2027, 11, 19);
+    const diff = Math.round((target - today) / 86400000);
+    const label = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${Math.abs(diff)}`;
+    ddayEl.textContent = `📅 예식일 2027.12.19 (일) · ${label}`;
+  }
   document.getElementById('btnExport').onclick = exportJson;
   document.getElementById('btnImport').onclick = () => document.getElementById('fileInput').click();
   document.getElementById('fileInput').onchange = (e) => {
