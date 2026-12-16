@@ -157,7 +157,14 @@
 
   /* ---------- checklist: controls ---------- */
   .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-  .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .filter-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .pay-toggle {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-sub);
+    font-family: inherit; font-size: 12.5px; font-weight: 600;
+    padding: 7px 10px; border-radius: 12px; cursor: pointer; white-space: nowrap;
+  }
+  .pay-toggle.active { background: var(--accent); color: #fff; border-color: var(--accent); }
   .seg { display: inline-flex; background: var(--surface-sub); padding: 3px; border-radius: 12px; gap: 2px; }
   .seg button {
     border: 0; background: transparent; color: var(--text-sub);
@@ -249,10 +256,27 @@
     border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
   }
   .phase-head {
-    width: 100%; border: 0; background: transparent; color: inherit;
-    font-family: inherit; text-align: left; padding: 16px 18px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer;
+    background: transparent; color: inherit; padding: 14px 16px 10px; cursor: pointer;
   }
+  .phase-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .phase-tools { margin-top: 8px; }
+  .phase-span { font-size: 11.5px; color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .bulk-btn {
+    border: 1px dashed var(--accent); background: var(--accent-soft); color: var(--accent);
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: transform 0.1s ease;
+  }
+  .bulk-btn:active { transform: scale(0.97); }
+  .bulk-btn.all-done { border-style: solid; background: var(--done-soft); color: var(--done); border-color: var(--done); }
+  .bulk-confirm {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin: 0 12px 8px; padding: 9px 11px; border-radius: 10px;
+    background: var(--warn-soft); border: 1px solid var(--warn);
+    font-size: 12px; color: var(--text);
+  }
+  .bulk-confirm span { margin-right: auto; }
+  .bulk-confirm .mini-danger, .bulk-confirm .mini-ghost { padding: 6px 11px; font-size: 12px; }
   .phase-title-wrap { min-width: 0; }
   .phase-when { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; margin-bottom: 2px; }
   .phase-title { font-size: 17px; font-weight: 700; margin: 0; }
@@ -446,6 +470,81 @@
   .page-nav a:hover { background: var(--surface-sub); color: var(--text); }
   .page-nav a.strong { color: var(--accent); }
   .sum-line { font-size: 12px; color: var(--text-muted); }
+
+  /* ---------- dday header editor ---------- */
+  .dday-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .dday-wrap #ddayLine { margin: 0; font-weight: 700; color: var(--accent); font-size: 12.5px; }
+  .dday-edit {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-sub);
+    font-family: inherit; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 8px; cursor: pointer;
+  }
+  .dday-editor { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+  .dday-editor[hidden] { display: none; }
+  .dday-editor input[type="date"] { width: auto; flex: 1; min-width: 130px; padding: 7px 9px; font-size: 13px; }
+  .dday-editor .btn-save, .dday-editor .btn-cancel { padding: 7px 11px; font-size: 12.5px; }
+  .dday-msg { font-size: 11.5px; color: var(--warn); margin: 4px 0 0; }
+  .dday-msg:empty { display: none; }
+
+  /* ---------- item: D-day badge, target date, payment date ---------- */
+  .d-badge {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); flex-shrink: 0; line-height: 1.3;
+    white-space: nowrap;
+  }
+  .d-badge.dday-today { background: var(--accent); color: #fff; }
+  .item.done .d-badge { opacity: 0.55; }
+  .item-when { font-size: 11.5px; color: var(--text-sub); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .item-when.overdue { color: var(--warn); font-weight: 600; }
+  .item-when.finished { color: var(--done); font-weight: 600; }
+  .item-pay { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .pay-label { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+  .pay-label input[type="date"] {
+    width: auto; padding: 4px 6px; border-radius: 8px; font-size: 11.5px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  }
+  .item-pay.has-pay .pay-label { color: var(--accent); }
+  .pay-chip {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+  }
+  .pay-chip.soon { background: var(--warn-soft); color: var(--warn); }
+  .pay-chip.past { background: var(--surface-sub); color: var(--text-muted); }
+  .pay-clear { border: 0; background: transparent; color: var(--text-muted); font-size: 14px; line-height: 1; padding: 2px 4px; cursor: pointer; }
+  .add-date-label { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; font-weight: 600; color: var(--text-sub); }
+
+  /* ---------- payment date summary ---------- */
+  .pay-summary {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow); margin-bottom: 14px; overflow: hidden;
+  }
+  .pay-summary-head {
+    width: 100%; border: 0; background: transparent; color: inherit; font-family: inherit;
+    display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer; text-align: left;
+  }
+  .pay-summary-head h2 { font-size: 14.5px; margin: 0; flex: 1; }
+  .pay-summary-cnt {
+    font-size: 11.5px; font-weight: 700; color: var(--accent);
+    background: var(--accent-soft); padding: 2px 8px; border-radius: 999px;
+  }
+  .pay-summary-list { border-top: 1px solid var(--border); padding: 4px 8px 8px; }
+  .pay-summary-list.collapsed { display: none; }
+  .pay-row {
+    display: flex; align-items: center; gap: 8px; width: 100%; border: 0;
+    background: transparent; color: inherit; font-family: inherit; text-align: left;
+    padding: 8px 6px; border-radius: 10px; cursor: pointer;
+  }
+  .pay-row + .pay-row { border-top: 1px dashed var(--border); }
+  .pay-row:active { background: var(--surface-sub); }
+  .pay-row-date {
+    font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px;
+    font-weight: 700; color: var(--text-sub); flex-shrink: 0; white-space: nowrap;
+  }
+  .pay-row-title { font-size: 12.5px; font-weight: 600; flex: 1; min-width: 0; word-break: keep-all; }
+  .pay-row.past .pay-row-title { color: var(--text-muted); }
+  .item.flash { animation: itemFlash 1.8s ease; }
+  @keyframes itemFlash { 0%, 35% { background: var(--accent-soft); } 100% { background: transparent; } }
 </style>
 </head>
 <body>
@@ -454,8 +553,17 @@
     <div class="topbar-head">
       <div class="brand">
         <h1>💍 결혼준비 체크리스트</h1>
-        <p class="sub-note">10단계 117항목 · 1년 6개월 타임라인 반영 · 공통/신부/신랑 구분</p>
-        <p class="sub-note" id="ddayLine" style="margin-top:6px;font-weight:700;color:var(--accent);"></p>
+        <p class="sub-note" id="subNote">10단계 117항목 · 1년 6개월 타임라인 반영 · 공통/신부/신랑 구분</p>
+        <div class="dday-wrap">
+          <p class="sub-note" id="ddayLine"></p>
+          <button type="button" class="dday-edit" id="btnEditDday">예식일 변경</button>
+        </div>
+        <div class="dday-editor" id="ddayEditor" hidden>
+          <input type="date" id="weddingDateInput" aria-label="예식일">
+          <button type="button" class="btn-save" id="btnSaveDday">저장</button>
+          <button type="button" class="btn-cancel" id="btnCancelDday">취소</button>
+        </div>
+        <p class="dday-msg" id="ddayMsg"></p>
       </div>
       <span class="save-badge" id="saveBadge">자동 저장됨 ✓</span>
     </div>
@@ -682,6 +790,30 @@ const PHASES = [
 ];
 
 /* =========================================================
+   예식일 · 항목별 목표 D-day
+   기준: 예식일에서 N일 전 = D-N (양수), 예식일 이후 = D+N (음수)
+   ========================================================= */
+const DEFAULT_WEDDING_DATE = '2027-12-19';
+const PHASE_DDAY = { p1: 400, p2: 330, p3: 240, p4: 120, p5: 90, p6: 150, p7: 60, p8: 45, p9: 14, p10: 3 };
+const ITEM_DDAY = {
+  p1_1: 420, p1_2: 410, p1_3: 358, p1_4: 450, p1_4b: 440, p1_5: 430, p1_6: 360, p1_6b: 365, p1_7: 365,
+  p2_1: 365, p2_2: 350, p2_3: 340, p2_3b: 330, p2_4: 320, p2_5: 300, p2_5b: 295, p2_5c: 290, p2_6: 280,
+  p3_0: 270, p3_1: 265, p3_2: 260, p3_2b: 255, p3_2c: 250, p3_3: 240, p3_3b: 250, p3_4a: 150, p3_4b: 145, p3_4c: 140,
+  p3_5: 130, p3_6: 120, p3_7a: 105, p3_7b: 100, p3_7c: 95,
+  p3_8a: 120, p3_8b: 100, p3_8c: 80, p3_9: 110, p3_9b: 90, p3_10a: 120, p3_10b: 115, p3_10c: 110, p3_11: 90,
+  p4_1: 300, p4_1b: 240, p4_2: 180, p4_2c: 170, p4_2b: 50, p4_3_0: 150, p4_3a: 90, p4_3b: 75, p4_4a: 80, p4_4b: 75,
+  p4_4c: 55, p4_5: 50, p4_5b: 40, p4_6: 30,
+  p5_1: 225, p5_1b: 220, p5_2: 180, p5_2b: 170, p5_3: 240, p5_3b: 230, p5_4: 120, p5_5a: 30, p5_5b: 40, p5_6: 45,
+  p6_1a: 120, p6_1b: 90, p6_1c: 80, p6_2: 85, p6_3a: 100, p6_3b: 60, p6_3c: 20, p6_3d: 90, p6_7: 45,
+  p6_4a: 90, p6_4b: 80, p6_4b2: 14, p6_4c: 75, p6_4d: 60, p6_4e: 45, p6_4e2: 30, p6_4f: 40, p6_5: 30, p6_6: 45,
+  p6_6b: 25, p6_6c: 30, p6_8a: 60, p6_8b: 60, p6_8c: 20,
+  p7_1: 60, p7_1b: 90, p7_2a: 7, p7_2b: 5, p7_3: 20, p7_4d: 30, p7_4e: 14, p7_4c: 75, p7_4: 21, p7_4b: 45,
+  p7_5a: 3, p7_5b: 3, p7_5c: 14, p7_6a: 2, p7_6c: 1, p7_6b: 1, p7_7a: 1, p7_7c: 2, p7_7b: 1,
+  p8_1: 0, p8_1b: 0, p8_2: -1, p8_3: -2, p8_4: -7, p8_5: -14, p8_6: -30, p8_7: -21
+};
+const BUILTIN_COUNT = PHASES.reduce((n, p) => n + p.items.length, 0);
+
+/* =========================================================
    유틸
    ========================================================= */
 function esc(v) {
@@ -694,7 +826,7 @@ function esc(v) {
    저장 / 불러오기 (체크리스트만)
    ========================================================= */
 function freshData() {
-  return { version: 1, done: {}, memos: {}, custom: [] };
+  return { version: 1, weddingDate: DEFAULT_WEDDING_DATE, done: {}, doneAt: {}, memos: {}, payDates: {}, custom: [] };
 }
 
 function normalizeData(raw) {
@@ -704,11 +836,18 @@ function normalizeData(raw) {
   // 이전 통합 버전 백업({checklist:{done,custom}})도 그대로 받아들인다
   const src = (raw.checklist && typeof raw.checklist === 'object') ? raw.checklist : raw;
 
+  if (typeof src.weddingDate === 'string' && parseYMD(src.weddingDate)) d.weddingDate = src.weddingDate;
   if (src.done && typeof src.done === 'object') {
     Object.keys(src.done).forEach(k => { if (src.done[k]) d.done[String(k)] = true; });
   }
+  if (src.doneAt && typeof src.doneAt === 'object') {
+    Object.keys(src.doneAt).forEach(k => { if (src.doneAt[k] && parseYMD(src.doneAt[k])) d.doneAt[String(k)] = String(src.doneAt[k]); });
+  }
   if (src.memos && typeof src.memos === 'object') {
     Object.keys(src.memos).forEach(k => { if (src.memos[k]) d.memos[String(k)] = String(src.memos[k]); });
+  }
+  if (src.payDates && typeof src.payDates === 'object') {
+    Object.keys(src.payDates).forEach(k => { if (src.payDates[k] && parseYMD(src.payDates[k])) d.payDates[String(k)] = String(src.payDates[k]); });
   }
   if (Array.isArray(src.custom)) {
     d.custom = src.custom
@@ -719,11 +858,38 @@ function normalizeData(raw) {
         who: String(c.who || 'common'),
         title: String(c.title),
         note: c.note ? String(c.note) : '',
+        ...(typeof c.dday === 'number' && isFinite(c.dday) ? { dday: Math.round(c.dday) } : {}),
         custom: true
       }));
   }
   return d;
 }
+
+/* 날짜 유틸 (로컬 기준) */
+const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+function pad2(n) { return String(n).padStart(2, '0'); }
+function parseYMD(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ''));
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], day = +m[3];
+  const dt = new Date(y, mo - 1, day);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== day) return null;
+  return dt;
+}
+function ymd(dt) { return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`; }
+function todayDate() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function addDays(dt, n) { const c = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); c.setDate(c.getDate() + n); return c; }
+function diffDays(from, to) { return Math.round((to - from) / 86400000); }
+function fmtFull(dt) { return `${dt.getFullYear()}.${pad2(dt.getMonth() + 1)}.${pad2(dt.getDate())} (${WEEKDAYS[dt.getDay()]})`; }
+function fmtShort(dt) { return `${pad2(dt.getMonth() + 1)}.${pad2(dt.getDate())} (${WEEKDAYS[dt.getDay()]})`; }
+function getWeddingDate() { return parseYMD(DATA.weddingDate) || parseYMD(DEFAULT_WEDDING_DATE); }
+function itemDday(it, phaseId) {
+  if (typeof ITEM_DDAY[it.id] === 'number') return ITEM_DDAY[it.id];
+  if (typeof it.dday === 'number') return it.dday;
+  return typeof PHASE_DDAY[phaseId] === 'number' ? PHASE_DDAY[phaseId] : 30;
+}
+function ddayLabel(d) { return d > 0 ? `D-${d}` : d === 0 ? 'D-DAY' : `D+${-d}`; }
+function remainLabel(n) { return n > 0 ? `${n}일 남았어요` : n === 0 ? '오늘이에요' : `${-n}일 지났어요`; }
 
 function loadData() {
   try {
@@ -763,6 +929,8 @@ let activePhase = 'all';
 let addPanelOpen = false;
 let pendingItemDelete = null;
 let pendingConfirm = null;
+let payOnly = false;
+let pendingBulkReset = null;
 
 /* =========================================================
    체크리스트
@@ -770,10 +938,48 @@ let pendingConfirm = null;
 function isDone(item) { return !!DATA.done[item.id]; }
 
 function toggleDone(item) {
-  if (DATA.done[item.id]) delete DATA.done[item.id];
-  else DATA.done[item.id] = true;
+  if (DATA.done[item.id]) {
+    delete DATA.done[item.id];
+    if (DATA.doneAt) delete DATA.doneAt[item.id];
+  } else {
+    DATA.done[item.id] = true;
+    if (!DATA.doneAt) DATA.doneAt = {};
+    DATA.doneAt[item.id] = ymd(todayDate());
+  }
   saveAll();
   render();
+}
+
+function completePhaseItems(phaseId) {
+  const p = getAllPhases().find(x => x.id === phaseId);
+  if (!p) return;
+  const today = ymd(todayDate());
+  if (!DATA.doneAt) DATA.doneAt = {};
+  p.items.forEach(it => {
+    if (!DATA.done[it.id]) {
+      DATA.done[it.id] = true;
+      DATA.doneAt[it.id] = today;
+    }
+  });
+}
+
+function resetPhaseItems(phaseId) {
+  const p = getAllPhases().find(x => x.id === phaseId);
+  if (!p) return;
+  p.items.forEach(it => {
+    delete DATA.done[it.id];
+    if (DATA.doneAt) delete DATA.doneAt[it.id];
+  });
+}
+
+function updateHeader() {
+  const sub = document.getElementById('subNote');
+  if (sub) sub.textContent = `10단계 ${BUILTIN_COUNT}항목 · 1년 6개월 타임라인 반영 · 공통/신부/신랑 구분`;
+  const w = getWeddingDate();
+  const diff = diffDays(todayDate(), w);
+  const label = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${Math.abs(diff)}`;
+  const line = document.getElementById('ddayLine');
+  if (line) line.textContent = `📅 예식일 ${fmtFull(w)} · ${label}`;
 }
 
 function getAllPhases() {
@@ -813,7 +1019,10 @@ function renderChecklist() {
           <button type="button" data-filter="todo" class="${checklistFilter === 'todo' ? 'active' : ''}">할 일</button>
           <button type="button" data-filter="done" class="${checklistFilter === 'done' ? 'active' : ''}">완료</button>
         </div>
-        <button type="button" class="add-btn" id="toggleAdd">+ 항목 추가</button>
+        <div class="filter-right">
+          <button type="button" class="pay-toggle ${payOnly ? 'active' : ''}" id="payToggle" aria-pressed="${payOnly ? 'true' : 'false'}">💳 결제일</button>
+          <button type="button" class="add-btn" id="toggleAdd">+ 항목 추가</button>
+        </div>
       </div>
       <div class="who-row" id="whoRow">
         <button type="button" class="who-btn ${activeWho === 'all' ? 'active' : ''}" data-who="all">담당 전체</button>
@@ -830,6 +1039,7 @@ function renderChecklist() {
         <select id="newWho" aria-label="담당자 선택"><option value="common">🤝 공통 담당</option><option value="bride">👰 신부 담당</option><option value="groom">🤵 신랑 담당</option></select>
         <input type="text" id="newTitle" placeholder="추가할 항목 이름 (예: 축가 핀마이크 확인)" maxlength="120">
         <input type="text" id="newNote" placeholder="메모나 기한 (선택)" maxlength="200">
+        <label class="add-date-label">💳 결제일 (선택 · 모르면 비워두세요)<input type="date" id="newPayDate"></label>
         <div class="add-msg" id="addMsg"></div>
         <div class="add-actions">
           <button type="button" class="btn-cancel" id="cancelAdd">취소</button>
@@ -837,6 +1047,8 @@ function renderChecklist() {
         </div>
       </div>
     </section>
+
+    <div id="paySummary"></div>
 
     <div class="phases" id="phases"></div>
   `;
@@ -847,6 +1059,8 @@ function renderChecklist() {
   document.querySelectorAll('.who-btn').forEach(btn => {
     btn.onclick = () => { activeWho = btn.dataset.who; render(); };
   });
+  const payToggleBtn = document.getElementById('payToggle');
+  if (payToggleBtn) payToggleBtn.onclick = () => { payOnly = !payOnly; render(); };
   document.getElementById('toggleAdd').onclick = () => {
     addPanelOpen = !addPanelOpen;
     document.getElementById('addPanel').classList.toggle('open', addPanelOpen);
@@ -864,6 +1078,7 @@ function renderChecklist() {
     const noteEl = document.getElementById('newNote');
     const phaseEl = document.getElementById('newPhase');
     const whoEl = document.getElementById('newWho');
+    const payEl = document.getElementById('newPayDate');
     const msg = document.getElementById('addMsg');
     const title = titleEl.value.trim();
     if (!title) {
@@ -871,14 +1086,19 @@ function renderChecklist() {
       titleEl.focus();
       return;
     }
+    const newId = 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     DATA.custom.push({
-      id: 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      id: newId,
       phase: phaseEl.value,
       who: whoEl ? whoEl.value : 'common',
       title: title,
       note: noteEl.value.trim(),
       custom: true
     });
+    if (payEl && payEl.value && parseYMD(payEl.value)) {
+      if (!DATA.payDates) DATA.payDates = {};
+      DATA.payDates[newId] = payEl.value;
+    }
     saveAll();
     addPanelOpen = false;
     render();
@@ -900,6 +1120,7 @@ function renderChecklist() {
       if (checklistFilter === 'done' && !d) return false;
       const w = it.who || 'common';
       if (activeWho !== 'all' && w !== activeWho) return false;
+      if (payOnly && !(DATA.payDates && DATA.payDates[it.id])) return false;
       return true;
     });
     if (visibleItems.length === 0) return;
@@ -909,23 +1130,78 @@ function renderChecklist() {
     card.className = 'phase';
     if (sessionStorage.getItem('wc_col_' + p.id) === '1') card.classList.add('collapsed');
 
-    const head = document.createElement('button');
-    head.type = 'button';
+    const allDonePhase = p.items.length > 0 && pDone === p.items.length;
+    const ddaysInPhase = p.items.map(it => itemDday(it, p.id));
+    const firstD = Math.max(...ddaysInPhase), lastD = Math.min(...ddaysInPhase);
+    const spanLabel = firstD === lastD ? `목표 ${ddayLabel(firstD)}` : `목표 ${ddayLabel(firstD)} ~ ${ddayLabel(lastD)}`;
+
+    const head = document.createElement('div');
     head.className = 'phase-head';
     head.innerHTML = `
-      <div class="phase-title-wrap">
-        <div class="phase-when">${esc(p.when)}</div>
-        <h2 class="phase-title">${esc(p.title)}</h2>
+      <div class="phase-head-row">
+        <div class="phase-title-wrap">
+          <div class="phase-when">${esc(p.when)}</div>
+          <h2 class="phase-title">${esc(p.title)}</h2>
+        </div>
+        <div class="phase-meta">
+          <span class="phase-badge ${allDonePhase ? 'all-done' : ''}">${pDone}/${p.items.length}</span>
+          <span class="chev">▾</span>
+        </div>
       </div>
-      <div class="phase-meta">
-        <span class="phase-badge ${pDone === p.items.length ? 'all-done' : ''}">${pDone}/${p.items.length}</span>
-        <span class="chev">▾</span>
+      <div class="phase-head-row phase-tools">
+        <span class="phase-span">${spanLabel}</span>
+        <button type="button" class="bulk-btn ${allDonePhase ? 'all-done' : ''}">${allDonePhase ? '✓ ' : ''}여기까지 다 했어요</button>
       </div>
     `;
-    head.onclick = () => {
+    const bulkBtn = head.querySelector('.bulk-btn');
+    if (bulkBtn) {
+      bulkBtn.onclick = (e) => {
+        e.stopPropagation();
+        const cur = getAllPhases().find(x => x.id === p.id);
+        if (!cur) return;
+        const todoItems = cur.items.filter(it => !isDone(it));
+        if (todoItems.length > 0) {
+          completePhaseItems(p.id);
+          pendingBulkReset = null;
+          saveAll();
+          render();
+        } else {
+          pendingBulkReset = pendingBulkReset === p.id ? null : p.id;
+          render();
+        }
+      };
+    }
+    head.onclick = (e) => {
+      if (e.target.closest('.bulk-btn')) return;
       const collapsed = card.classList.toggle('collapsed');
       try { sessionStorage.setItem('wc_col_' + p.id, collapsed ? '1' : '0'); } catch (e) {}
     };
+
+    card.appendChild(head);
+    if (pendingBulkReset === p.id) {
+      const bar = document.createElement('div');
+      bar.className = 'bulk-confirm';
+      bar.innerHTML = `<span>이 단계 ${p.items.length}개 항목의 체크를 모두 해제할까요?</span>`;
+      const yes = document.createElement('button');
+      yes.type = 'button';
+      yes.className = 'mini-danger';
+      yes.textContent = '모두 해제';
+      yes.onclick = (e) => {
+        e.stopPropagation();
+        resetPhaseItems(p.id);
+        pendingBulkReset = null;
+        saveAll();
+        render();
+      };
+      const no = document.createElement('button');
+      no.type = 'button';
+      no.className = 'mini-ghost';
+      no.textContent = '취소';
+      no.onclick = (e) => { e.stopPropagation(); pendingBulkReset = null; render(); };
+      bar.appendChild(yes);
+      bar.appendChild(no);
+      card.appendChild(bar);
+    }
 
     const list = document.createElement('div');
     list.className = 'phase-list';
@@ -943,6 +1219,9 @@ function renderChecklist() {
           e.stopPropagation();
           DATA.custom = DATA.custom.filter(c => c.id !== it.id);
           delete DATA.done[it.id];
+          if (DATA.doneAt) delete DATA.doneAt[it.id];
+          if (DATA.payDates) delete DATA.payDates[it.id];
+          if (DATA.memos) delete DATA.memos[it.id];
           pendingItemDelete = null;
           saveAll();
           render();
@@ -961,17 +1240,43 @@ function renderChecklist() {
       const d = isDone(it);
       const row = document.createElement('div');
       row.className = 'item' + (d ? ' done' : '');
+      row.id = 'item-' + it.id;
       const w = it.who || 'common';
       const wLabel = w === 'bride' ? '신부' : (w === 'groom' ? '신랑' : '공통');
+      const dday = itemDday(it, p.id);
+      const today = todayDate();
+      const target = addDays(getWeddingDate(), -dday);
+      const remain = diffDays(today, target);
+      let whenHtml = '';
+      if (d) {
+        const doneAt = DATA.doneAt && DATA.doneAt[it.id] ? parseYMD(DATA.doneAt[it.id]) : null;
+        whenHtml = `<div class="item-when finished">✓ ${doneAt ? fmtShort(doneAt) + ' 끝냄' : '완료됨'}</div>`;
+      } else {
+        whenHtml = `<div class="item-when ${remain < 0 ? 'overdue' : ''}">${fmtFull(target)} · ${remainLabel(remain)}</div>`;
+      }
+      const payVal = (DATA.payDates && DATA.payDates[it.id]) || '';
+      let payChipHtml = '';
+      if (payVal && parseYMD(payVal)) {
+        const payDays = diffDays(today, parseYMD(payVal));
+        const payCls = payDays < 0 ? 'past' : (payDays <= 7 ? 'soon' : '');
+        payChipHtml = `<span class="pay-chip ${payCls}">${ddayLabel(payDays)}</span>`;
+      }
       row.innerHTML = `
         <div class="box"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
         <div class="item-body">
           <div class="item-top">
+            <span class="d-badge ${dday === 0 ? 'dday-today' : ''}">${ddayLabel(dday)}</span>
             <span class="who-tag ${w}">${wLabel}</span>
             <div class="item-title"></div>
           </div>
+          ${whenHtml}
           ${it.note ? '<div class="item-note"></div>' : ''}
           <input type="text" class="item-memo" placeholder="예약 업체·날짜·금액 등 메모...">
+          <div class="item-pay ${payVal ? 'has-pay' : ''}">
+            <label class="pay-label">💳 결제일 <input type="date" class="item-pay-input" aria-label="결제일"></label>
+            ${payChipHtml}
+            ${payVal ? '<button type="button" class="pay-clear" aria-label="결제일 지우기">×</button>' : ''}
+          </div>
         </div>
       `;
       row.querySelector('.item-title').textContent = it.title;
@@ -985,6 +1290,28 @@ function renderChecklist() {
         else delete DATA.memos[it.id];
         saveAll();
       };
+      const payWrap = row.querySelector('.item-pay');
+      const payInp = row.querySelector('.item-pay-input');
+      payWrap.onclick = (e) => e.stopPropagation();
+      payInp.value = payVal;
+      payInp.onclick = (e) => e.stopPropagation();
+      payInp.onchange = (e) => {
+        const v = e.target.value;
+        if (!DATA.payDates) DATA.payDates = {};
+        if (v && parseYMD(v)) DATA.payDates[it.id] = v;
+        else delete DATA.payDates[it.id];
+        saveAll();
+        render();
+      };
+      const payClear = row.querySelector('.pay-clear');
+      if (payClear) {
+        payClear.onclick = (e) => {
+          e.stopPropagation();
+          if (DATA.payDates) delete DATA.payDates[it.id];
+          saveAll();
+          render();
+        };
+      }
 
       if (it.custom) {
         const del = document.createElement('button');
@@ -1004,13 +1331,78 @@ function renderChecklist() {
       list.appendChild(row);
     });
 
-    card.appendChild(head);
     card.appendChild(list);
     listEl.appendChild(card);
   });
 
   if (shownPhases === 0) {
-    listEl.innerHTML = `<div class="empty-state">${checklistFilter === 'done' ? '아직 완료한 항목이 없어요.' : '해당하는 항목이 모두 끝났어요! 🎉'}</div>`;
+    const emptyMsg = payOnly
+      ? '결제일이 입력된 항목이 없어요. 항목 아래 💳 결제일에서 날짜를 넣어 보세요.'
+      : (checklistFilter === 'done' ? '아직 완료한 항목이 없어요.' : '해당하는 항목이 모두 끝났어요! 🎉');
+    listEl.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
+  }
+  renderPaySummary();
+}
+
+function renderPaySummary() {
+  const box = document.getElementById('paySummary');
+  if (!box) return;
+  const today = todayDate();
+  const rows = [];
+  getAllPhases().forEach(p => p.items.forEach(it => {
+    const pd = DATA.payDates && DATA.payDates[it.id] ? parseYMD(DATA.payDates[it.id]) : null;
+    if (pd) rows.push({ p, it, pd });
+  }));
+  if (rows.length === 0) { box.innerHTML = ''; return; }
+  rows.sort((a, b) => a.pd - b.pd);
+  let collapsed = false;
+  try { collapsed = sessionStorage.getItem('wc_pay_open') === '0'; } catch (e) {}
+  box.innerHTML = `
+    <section class="pay-summary">
+      <button type="button" class="pay-summary-head" id="paySummaryHead" aria-expanded="${collapsed ? 'false' : 'true'}">
+        <h2>💳 결제일 일정</h2>
+        <span class="pay-summary-cnt">${rows.length}건</span>
+        <span class="chev" ${collapsed ? 'style="transform:rotate(-90deg)"' : ''}>▾</span>
+      </button>
+      <div class="pay-summary-list ${collapsed ? 'collapsed' : ''}">
+        ${rows.map(r => {
+          const days = diffDays(today, r.pd);
+          const cls = days < 0 ? 'past' : (days <= 7 ? 'soon' : '');
+          return `<button type="button" class="pay-row ${days < 0 ? 'past' : ''}" data-phase="${esc(r.p.id)}" data-item="${esc(r.it.id)}">
+            <span class="pay-chip ${cls}">${ddayLabel(days)}</span>
+            <span class="pay-row-date">${fmtFull(r.pd)}</span>
+            <span class="pay-row-title">${esc(r.it.title)}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </section>
+  `;
+  const head = document.getElementById('paySummaryHead');
+  if (head) head.onclick = () => {
+    const list = box.querySelector('.pay-summary-list');
+    const nowCollapsed = list.classList.toggle('collapsed');
+    try { sessionStorage.setItem('wc_pay_open', nowCollapsed ? '0' : '1'); } catch (e) {}
+    head.setAttribute('aria-expanded', nowCollapsed ? 'false' : 'true');
+    const chev = head.querySelector('.chev');
+    if (chev) chev.style.transform = nowCollapsed ? 'rotate(-90deg)' : '';
+  };
+  box.querySelectorAll('.pay-row').forEach(btn => {
+    btn.onclick = () => jumpToItem(btn.dataset.phase, btn.dataset.item);
+  });
+}
+
+function jumpToItem(phaseId, itemId) {
+  activePhase = phaseId;
+  activeWho = 'all';
+  checklistFilter = 'all';
+  payOnly = false;
+  try { sessionStorage.setItem('wc_col_' + phaseId, '0'); } catch (e) {}
+  render();
+  const el = document.getElementById('item-' + itemId);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1900);
   }
 }
 
@@ -1051,6 +1443,7 @@ function renderSelect() {
    화면 전환 (체크리스트 단일 화면)
    ========================================================= */
 function render() {
+  updateHeader();
   renderChecklist();
 }
 
@@ -1155,8 +1548,11 @@ function renderToolsConfirm() {
       DATA = freshData();
       activePhase = 'all';
       checklistFilter = 'all';
+      activeWho = 'all';
       addPanelOpen = false;
       pendingItemDelete = null;
+      pendingBulkReset = null;
+      payOnly = false;
       pendingConfirm = null;
       saveAll();
       renderToolsConfirm();
@@ -1170,14 +1566,40 @@ function renderToolsConfirm() {
    시작
    ========================================================= */
 function init() {
-  const ddayEl = document.getElementById('ddayLine');
-  if (ddayEl) {
-    const now = new Date();
-    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const target = new Date(2027, 11, 19);
-    const diff = Math.round((target - today) / 86400000);
-    const label = diff > 0 ? `D-${diff}` : diff === 0 ? 'D-DAY' : `D+${Math.abs(diff)}`;
-    ddayEl.textContent = `📅 예식일 2027.12.19 (일) · ${label}`;
+  const ddayEditor = document.getElementById('ddayEditor');
+  const weddingInput = document.getElementById('weddingDateInput');
+  const ddayMsg = document.getElementById('ddayMsg');
+  const editBtn = document.getElementById('btnEditDday');
+  if (editBtn && ddayEditor && weddingInput) {
+    editBtn.onclick = () => {
+      const opening = ddayEditor.hidden;
+      ddayEditor.hidden = !opening;
+      if (ddayMsg) ddayMsg.textContent = '';
+      editBtn.textContent = opening ? '닫기' : '예식일 변경';
+      if (opening) {
+        weddingInput.value = ymd(getWeddingDate());
+        weddingInput.focus();
+      }
+    };
+    document.getElementById('btnCancelDday').onclick = () => {
+      ddayEditor.hidden = true;
+      editBtn.textContent = '예식일 변경';
+      if (ddayMsg) ddayMsg.textContent = '';
+    };
+    document.getElementById('btnSaveDday').onclick = () => {
+      const v = weddingInput.value;
+      if (!parseYMD(v)) {
+        if (ddayMsg) ddayMsg.textContent = '예식일을 정확히 선택해 주세요.';
+        return;
+      }
+      DATA.weddingDate = v;
+      saveAll();
+      ddayEditor.hidden = true;
+      editBtn.textContent = '예식일 변경';
+      if (ddayMsg) ddayMsg.textContent = '';
+      render();
+      showToolsMsg('예식일을 ' + fmtFull(parseYMD(v)) + '로 바꿨어요. 항목별 목표일이 다시 계산됐어요.');
+    };
   }
   document.getElementById('btnExport').onclick = exportJson;
   document.getElementById('btnImport').onclick = () => document.getElementById('fileInput').click();
