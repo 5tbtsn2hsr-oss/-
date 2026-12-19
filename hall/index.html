@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="description" content="@hyezziii__ 의 웨딩홀 투어 비교노트. 8개 섹션 상세 기록과 7항목 별점, 한눈에 비교표, 예상 견적·축의금 계산까지. 기록은 내 브라우저에만 저장되고 무료로 쓸 수 있어요.">
-<title>hyezziii__ 웨딩홀 투어 비교노트 | 기록 · 비교 · 견적</title>
+<title>hyezziii__ 웨딩홀 투어</title>
 <link rel="canonical" href="https://5tbtsn2hsr-oss.github.io/-/hall/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="hyezziii__ 웨딩 기록">
@@ -388,6 +388,13 @@
   /* ---------- budget ---------- */
   .budget-note { font-size: 12px; color: var(--text-muted); margin: 8px 2px 0; }
 
+  .ask-footer { margin-top: 16px; text-align: center; }
+  .ask-link {
+    display: inline-block; font-size: 13px; font-weight: 600;
+    color: var(--accent); text-decoration: none;
+    padding: 10px 16px; border-radius: 12px; background: var(--accent-soft);
+  }
+
   /* ---------- footer: data tools ---------- */
   .data-tools {
     margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
@@ -431,16 +438,11 @@
         <p class="sub-note">투어 기록 · 한눈에 비교 · 견적·축의금</p>
         <a class="brand-badge" href="https://www.instagram.com/hyezziii__/" target="_blank" rel="noopener">@hyezziii__ 웨딩 기록</a>
       </div>
-      <span class="save-badge" id="saveBadge">자동 저장됨 ✓</span>
     </div>
     <nav class="nav-tabs" role="tablist" aria-label="메뉴">
       <button type="button" class="active" data-tab="tour" role="tab">투어 기록</button>
       <button type="button" data-tab="compare" role="tab">한눈에 비교</button>
       <button type="button" data-tab="budget" role="tab">견적·축의금</button>
-    </nav>
-    <nav class="page-nav" aria-label="페이지 이동">
-      <a href="../">← 전체 페이지</a>
-      <a class="strong" href="../checklist/">결혼준비 체크리스트 →</a>
     </nav>
   </header>
 
@@ -458,6 +460,10 @@
     <div id="toolsConfirm"></div>
     <div class="tools-msg" id="toolsMsg" role="status" aria-live="polite"></div>
   </footer>
+
+  <div class="ask-footer">
+    <a class="ask-link" href="prompt:웨딩홀 투어 비교노트 보고 어느 홀이 제일 나은지 같이 골라 줘">💬 투어 기록 보고 어떤 홀이 나은지 상담하기</a>
+  </div>
 
   <div class="brand-foot">
     by <a class="who" href="https://www.instagram.com/hyezziii__/" target="_blank" rel="noopener">@hyezziii__</a>
@@ -482,19 +488,22 @@ const DEFAULT_SCORES = { loc: 3, hall: 3, bride: 3, lobby: 3, meal: 3, price: 3,
    ========================================================= */
 const HALL_BLANK = {
   name: '', hall: '', date: '', time: '', contact: '',
-  transit: '', shuttle: '', shuttleMin: '', parking: '', parkingExt: '', freePark: '', busPark: '', elev: '', atm: '',
-  isSolo: '', fee: '', interval: '', ceremonyMin: '', mood: '', seats: '', virgin: '', ceiling: '',
-  flowerType: '', flowerFee: '', showerFee: '', sound: '', included: [],
-  lobbySize: '', chukPos: '', photoTbl: '', wreath: '',
-  brideConn: '', brideMood: '', brideWc: '',
-  banquetFloor: '', banquetSolo: '', banquetMove: '',
-  mealAdult: '', mealChild: '', mealFixed: '', drinkInc: '', mealMin: '', mealType: '',
+  availDates: '', ceremonyStyle: '', dailyCount: '', hallFloor: '', atmLoc: '', quoteValid: '',
+  transit: '', shuttle: '', shuttleMin: '', shuttleStop: '', parking: '', parkingExt: '', parkingSolo: '', carReg: '', freePark: '', freeParkNote: '', overParkFee: '', parentPark: '', busPark: '', elev: '', atm: '',
+  isSolo: '', fee: '', feeIncludeNote: '', interval: '', ceremonyMin: '', mood: '', seats: '', standingOk: '', virgin: '', ceiling: '',
+  flowerType: '', flowerFee: '', rehearsal: '', screenInfo: '', showerFee: '', showerType: '', songSupport: '', mcInfo: '', orderChange: '', marchEffect: '', marchMusic: '', sound: '', included: [],
+  lobbySize: '', chukPos: '', photoTbl: '', photoTblDetail: '', photoBooth: '', wreath: '',
+  brideConn: '', brideMood: '', brideFlower: '', brideWc: '', brideAmenity: '',
+  banquetFloor: '', banquetSeats: '', banquetSolo: '', banquetMove: '', banquetTime: '',
+  mealAdult: '', mealChild: '', mealChildAge: '', mealFixed: '', mealSettle: '', mealSplit: '', mealVat: '', staffMeal: '', drinkInc: '', drinkPrice: '', mealFreeInc: '', mealMin: '', mealType: '', mealTicket: '', familyMeal: '',
   tastingFree: '', tastingCost: '',
   guarMin: '', guarChange: '', overMeal: '',
-  pkgReq: '', extAllow: '', extFee: '', helperFee: '', pyebaek: '',
-  preDeposit: '', depositNote: '', vatInc: '', cardSame: '', cashReceipt: '',
-  benefit: '', cancelRule: '', contractDoc: '',
-  parentMake: '', parentLocker: '', hanbokRent: '',
+  pkgReq: '', requiredVendors: '', extAllow: '', extFee: '', helperFee: '', weddingSupplies: '', pyebaek: '',
+  preDeposit: '', depositNote: '', midBalance: '', payMethod: '', vatInc: '', vatRate: '', cardSame: '', cashReceipt: '',
+  benefit: '', cancelRule: '', changeRule: '', contractDoc: '', extraBenefit: '', renewalInfo: '', hallPackage: '',
+  parentMake: '', parentMakeDetail: '', parentLocker: '', hanbokRent: '', familyStorage: '', sdmInfo: '',
+  giftSafe: '', returnGift: '', incidentInfo: '', cleanupInfo: '',
+  dvdInfo: '', snapInfo: '', albumInfo: '',
   extras: [], memo: ''
 };
 
@@ -854,71 +863,166 @@ function renderHallDetail(h) {
 
     <div class="sec-chips">
       <button type="button" class="sec-chip" data-jump="s_basic">기본정보</button>
-      <button type="button" class="sec-chip" data-jump="s_guest">하객·주차</button>
-      <button type="button" class="sec-chip" data-jump="s_hall">웨딩홀</button>
-      <button type="button" class="sec-chip" data-jump="s_lobby">로비·대기실</button>
-      <button type="button" class="sec-chip" data-jump="s_meal">연회장·식사</button>
-      <button type="button" class="sec-chip" data-jump="s_cost">보증·추가금</button>
-      <button type="button" class="sec-chip" data-jump="s_rule">계약·규정</button>
+      <button type="button" class="sec-chip" data-jump="s_cost">계약·비용</button>
+      <button type="button" class="sec-chip" data-jump="s_meal">식대·연회장</button>
+      <button type="button" class="sec-chip" data-jump="s_hall">홀·예식진행</button>
+      <button type="button" class="sec-chip" data-jump="s_wait">대기실·혼주실</button>
+      <button type="button" class="sec-chip" data-jump="s_ops">연회·운영인력</button>
+      <button type="button" class="sec-chip" data-jump="s_media">사진·영상</button>
+      <button type="button" class="sec-chip" data-jump="s_traffic">교통·주차</button>
+      <button type="button" class="sec-chip" data-jump="s_etc">기타·특약</button>
       <button type="button" class="sec-chip" data-jump="s_score">점수·견적</button>
     </div>
 
     <div class="card" id="s_basic">
-      <h3>기본 정보</h3>
+      <h3>1. 기본 정보</h3>
       <div class="row-2">
         <div class="field"><label>웨딩홀 이름</label><input type="text" data-k="name" value="${esc(h.name)}" maxlength="60"></div>
         <div class="field"><label>세부 홀 이름</label><input type="text" data-k="hall" value="${esc(h.hall)}" maxlength="60"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>투어 / 희망일</label><input type="date" data-k="date" value="${esc(h.date)}"></div>
-        <div class="field"><label>예식 희망 시간</label><input type="time" data-k="time" value="${esc(h.time)}"></div>
+        <div class="field"><label>방문 · 상담일</label><input type="date" data-k="date" value="${esc(h.date)}"></div>
+        <div class="field"><label>담당자 성함 · 연락처</label><input type="text" data-k="contact" placeholder="예: 김OO 실장 010-..." value="${esc(h.contact)}" maxlength="80"></div>
       </div>
-      <div class="field"><label>담당자 · 연락처</label><input type="text" data-k="contact" placeholder="예: 김OO 실장 010-..." value="${esc(h.contact)}" maxlength="80"></div>
+      <div class="row-2">
+        <div class="field"><label>예식 가능일 (희망 2~3개)</label><input type="text" data-k="availDates" placeholder="예: 12/19(일), 12/26(일)" value="${esc(h.availDates)}" maxlength="120"></div>
+        <div class="field"><label>예식 시간 (시작/원하는 타임)</label><input type="time" data-k="time" value="${esc(h.time)}"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>예식 형태</label>${pillGroupHtml('ceremonyStyle', ['동시예식', '분리예식'], h.ceremonyStyle)}</div>
+        <div class="field"><label>홀 형태</label>${pillGroupHtml('isSolo', ['단독홀', '복수홀', '아님'], h.isSolo)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>예식 간격</label><div class="input-unit"><input type="number" data-k="interval" placeholder="90" value="${esc(h.interval)}"><span class="unit">분</span></div></div>
+        <div class="field"><label>하루 예식 횟수 · 홀 층수</label><input type="text" data-k="dailyCount" placeholder="예: 1일 4회 / 3층" value="${esc(h.dailyCount)}" maxlength="60"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>ATM 유무</label>${pillGroupHtml('atm', ['있음', '없음'], h.atm)}</div>
+        <div class="field"><label>ATM 위치</label><input type="text" data-k="atmLoc" placeholder="예: 1층 로비 옆" value="${esc(h.atmLoc)}" maxlength="60"></div>
+      </div>
+      <div class="field"><label>전체 견적 유효기간</label><input type="text" data-k="quoteValid" placeholder="언제까지 적용되는 견적인지" value="${esc(h.quoteValid)}" maxlength="80"></div>
     </div>
 
-    <div class="card" id="s_guest">
-      <h3>1. 하객 · 교통 · 주차</h3>
-      <div class="field"><label>대중교통 접근성</label><input type="text" data-k="transit" placeholder="역 도보 시간 등" value="${esc(h.transit)}" maxlength="100"></div>
+    <div class="card" id="s_cost">
+      <h3>2. 계약 및 비용</h3>
       <div class="row-2">
-        <div class="field"><label>셔틀버스</label>${pillGroupHtml('shuttle', ['있음', '없음'], h.shuttle)}</div>
-        <div class="field"><label>운행 간격</label><div class="input-unit"><input type="number" data-k="shuttleMin" placeholder="10" value="${esc(h.shuttleMin)}"><span class="unit">분</span></div></div>
+        <div class="field"><label>대관료 (할인가)</label><div class="input-unit"><input type="number" data-k="fee" placeholder="300" value="${esc(h.fee)}"><span class="unit">만원</span></div></div>
+        <div class="field"><label>대관료 포함 메모</label><input type="text" data-k="feeIncludeNote" placeholder="포함 항목 요약" value="${esc(h.feeIncludeNote)}" maxlength="100"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>주차 가능 대수</label><div class="input-unit"><input type="number" data-k="parking" placeholder="300" value="${esc(h.parking)}"><span class="unit">대</span></div></div>
-        <div class="field"><label>무료 주차 시간</label><div class="input-unit"><input type="number" data-k="freePark" placeholder="2" value="${esc(h.freePark)}"><span class="unit">시간</span></div></div>
+        <div class="field"><label>계약금 (금액/납부기한)</label><input type="text" data-k="preDeposit" placeholder="예: 30만원 / 당일" value="${esc(h.preDeposit)}" maxlength="100"></div>
+        <div class="field"><label>중도금 · 잔금 (납부일/정산 시점)</label><input type="text" data-k="midBalance" placeholder="예: 예식 후 당일 정산" value="${esc(h.midBalance)}" maxlength="120"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>외부/제2주차장</label>${pillGroupHtml('parkingExt', ['있음', '없음'], h.parkingExt)}</div>
-        <div class="field"><label>전세버스 주차</label>${pillGroupHtml('busPark', ['가능', '불가'], h.busPark)}</div>
+        <div class="field"><label>결제 방법</label>${pillGroupHtml('payMethod', ['카드', '현금', '계좌이체', '혼합 결제'], h.payMethod)}</div>
+        <div class="field"><label>카드 · 현금 가격 차이</label>${pillGroupHtml('cardSame', ['동일', '차이 있음'], h.cardSame)}</div>
       </div>
       <div class="row-2">
-        <div class="field"><label>엘리베이터 개수</label><div class="input-unit"><input type="number" data-k="elev" placeholder="4" value="${esc(h.elev)}"><span class="unit">대</span></div></div>
-        <div class="field"><label>홀 내 ATM</label>${pillGroupHtml('atm', ['있음', '없음'], h.atm)}</div>
+        <div class="field"><label>현금영수증 가능 여부</label>${pillGroupHtml('cashReceipt', ['가능', '불가능'], h.cashReceipt)}</div>
+        <div class="field"><label>부가세 · 봉사료</label>${pillGroupHtml('vatInc', ['포함', '별도'], h.vatInc)}</div>
+      </div>
+      <div class="field"><label>부가세 · 봉사료 % 메모</label><input type="text" data-k="vatRate" placeholder="예: 부가세 10% 별도, 봉사료 없음" value="${esc(h.vatRate)}" maxlength="80"></div>
+      <div class="field"><label>계약 환불 · 취소 (날짜별 위약금/환불 기준)</label><input type="text" data-k="cancelRule" placeholder="예: 7일 이내 전액 환불, 3개월 전 위약금 10%" value="${esc(h.cancelRule)}" maxlength="160"></div>
+      <div class="field"><label>날짜 · 시간 · 홀 변경 (가능 여부/수수료)</label><input type="text" data-k="changeRule" placeholder="변경 가능 횟수, 수수료 여부" value="${esc(h.changeRule)}" maxlength="120"></div>
+      <div class="field"><label>당일 계약 혜택 (할인액/서비스 제공)</label><input type="text" data-k="benefit" placeholder="식대 할인, 플라워샤워 서비스 등" value="${esc(h.benefit)}" maxlength="160"></div>
+    </div>
+
+    <div class="card" id="s_meal">
+      <h3>3. 식대 및 연회장</h3>
+      <div class="row-2">
+        <div class="field"><label>성인 식대 (1인)</label><div class="input-unit"><input type="number" data-k="mealAdult" placeholder="55000" value="${esc(h.mealAdult)}"><span class="unit">원</span></div></div>
+        <div class="field"><label>아동 식대 (1인)</label><div class="input-unit"><input type="number" data-k="mealChild" placeholder="25000" value="${esc(h.mealChild)}"><span class="unit">원</span></div></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>아동 연령 기준 · 할인</label><input type="text" data-k="mealChildAge" placeholder="예: 미취학 무료 / 초등 50%" value="${esc(h.mealChildAge)}" maxlength="80"></div>
+        <div class="field"><label>식사 형식</label>${pillGroupHtml('mealType', ['뷔페', '코스', '한상', '동시'], h.mealType)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>최소 보증 인원</label><div class="input-unit"><input type="number" data-k="guarMin" placeholder="250" value="${esc(h.guarMin)}"><span class="unit">명</span></div></div>
+        <div class="field"><label>보증 인원 조정 기한/합산 여부</label><input type="text" data-k="guarChange" placeholder="예: 14일 전까지 하향 가능 · 합산" value="${esc(h.guarChange)}" maxlength="100"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>식대 정산 기준 (미달·초과)</label>${pillGroupHtml('mealSettle', ['계약 인원', '실제 인원', '식권 기준'], h.mealSettle)}</div>
+        <div class="field"><label>식대 정산 방식</label>${pillGroupHtml('mealSplit', ['합산', '신랑·신부 각자'], h.mealSplit)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>초과 인원 수용 · 추가 단가</label><input type="text" data-k="overMeal" placeholder="추가 단가 / 좌석 확보 여부" value="${esc(h.overMeal)}" maxlength="100"></div>
+        <div class="field"><label>식대 부가세 · 봉사료</label>${pillGroupHtml('mealVat', ['포함', '별도'], h.mealVat)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>식대 인상 조건</label>${pillGroupHtml('mealFixed', ['금액 고정', '인상 가능'], h.mealFixed)}</div>
+        <div class="field"><label>진행 인력 식사 제공 (작가·헬퍼)</label><input type="text" data-k="staffMeal" placeholder="무료 여부 / 별도 식권" value="${esc(h.staffMeal)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>음료 · 주류</label>${pillGroupHtml('drinkInc', ['포함', '별도'], h.drinkInc)}</div>
+        <div class="field"><label>종류별 단가 메모</label><input type="text" data-k="drinkPrice" placeholder="소주·맥주·음료 단가" value="${esc(h.drinkPrice)}" maxlength="80"></div>
+      </div>
+      <div class="field"><label>식대 무료 포함 항목</label><input type="text" data-k="mealFreeInc" placeholder="식대에 포함된 서비스" value="${esc(h.mealFreeInc)}" maxlength="120"></div>
+      <div class="row-2">
+        <div class="field"><label>시식 무료 인원</label><div class="input-unit"><input type="number" data-k="tastingFree" placeholder="4" value="${esc(h.tastingFree)}"><span class="unit">명</span></div></div>
+        <div class="field"><label>시식 시기 · 추가 비용</label><input type="text" data-k="tastingCost" placeholder="예: 2개월 전 / 추가 1인 3만" value="${esc(h.tastingCost)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>연회장 위치 · 동선</label>${pillGroupHtml('banquetMove', ['같은 층', '다른 층', '다른 건물'], h.banquetMove)}</div>
+        <div class="field"><label>연회장 층 · 좌석 수</label><input type="text" data-k="banquetFloor" placeholder="예: 2층 · 450석" value="${esc(h.banquetFloor)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>연회장 사용</label>${pillGroupHtml('banquetSolo', ['단독 사용', '홀별 분리', '공유'], h.banquetSolo)}</div>
+        <div class="field"><label>연회장 이용 시간 (회전 간격)</label><input type="text" data-k="banquetTime" placeholder="예: 예식 30분 전~2시간" value="${esc(h.banquetTime)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>식권 운영</label>${pillGroupHtml('mealTicket', ['제공', '개인 준비'], h.mealTicket)}</div>
+        <div class="field"><label>혼주 · 신랑신부 식사</label><input type="text" data-k="familyMeal" placeholder="별도 공간 / 제공 시간" value="${esc(h.familyMeal)}" maxlength="80"></div>
       </div>
     </div>
 
     <div class="card" id="s_hall">
-      <h3>2. 웨딩홀 분위기 · 연출</h3>
+      <h3>4. 홀 및 예식 진행</h3>
       <div class="row-2">
-        <div class="field"><label>단독홀 여부</label>${pillGroupHtml('isSolo', ['단독홀', '아님'], h.isSolo)}</div>
-        <div class="field"><label>홀 분위기</label>${pillGroupHtml('mood', ['밝은 홀', '어두운 홀', '야외·가든'], h.mood)}</div>
+        <div class="field"><label>홀 분위기</label>${pillGroupHtml('mood', ['밝음', '어두움', '자연광'], h.mood)}</div>
+        <div class="field"><label>조명 · 음향 상태</label>${pillGroupHtml('sound', ['아주 좋음', '좋음', '보통'], h.sound)}</div>
       </div>
       <div class="row-2">
-        <div class="field"><label>예식 간격</label><div class="input-unit"><input type="number" data-k="interval" placeholder="90" value="${esc(h.interval)}"><span class="unit">분</span></div></div>
-        <div class="field"><label>본식 진행 시간</label><div class="input-unit"><input type="number" data-k="ceremonyMin" placeholder="40" value="${esc(h.ceremonyMin)}"><span class="unit">분</span></div></div>
+        <div class="field"><label>착석 좌석 수</label><div class="input-unit"><input type="number" data-k="seats" placeholder="250" value="${esc(h.seats)}"><span class="unit">석</span></div></div>
+        <div class="field"><label>입석 가능 여부</label>${pillGroupHtml('standingOk', ['가능', '불가'], h.standingOk)}</div>
       </div>
       <div class="row-2">
-        <div class="field"><label>좌석 수</label><div class="input-unit"><input type="number" data-k="seats" placeholder="250" value="${esc(h.seats)}"><span class="unit">석</span></div></div>
         <div class="field"><label>버진로드 / 천고</label><input type="text" data-k="virgin" placeholder="예: 18m / 8m" value="${esc(h.virgin)}" maxlength="60"></div>
+        <div class="field"><label>예식 진행 시간 (입장~퇴장/촬영)</label><div class="input-unit"><input type="number" data-k="ceremonyMin" placeholder="40" value="${esc(h.ceremonyMin)}"><span class="unit">분</span></div></div>
       </div>
       <div class="row-2">
         <div class="field"><label>꽃장식 종류</label>${pillGroupHtml('flowerType', ['생화', '조화', '생화+조화'], h.flowerType)}</div>
         <div class="field"><label>꽃장식 추가금</label><div class="input-unit"><input type="number" data-k="flowerFee" placeholder="0" value="${esc(h.flowerFee)}"><span class="unit">만원</span></div></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>플라워 샤워 비용</label><div class="input-unit"><input type="number" data-k="showerFee" placeholder="0" value="${esc(h.showerFee)}"><span class="unit">만원</span></div></div>
-        <div class="field"><label>조명·음향 상태</label>${pillGroupHtml('sound', ['아주 좋음', '좋음', '보통'], h.sound)}</div>
+        <div class="field"><label>리허설 (가능/횟수/비용)</label><input type="text" data-k="rehearsal" placeholder="예: 당일 30분 전 무료" value="${esc(h.rehearsal)}" maxlength="80"></div>
+        <div class="field"><label>스크린 · 영상 장비 (위치/규격)</label><input type="text" data-k="screenInfo" placeholder="예: 16:9 MP4, 양측 스크린" value="${esc(h.screenInfo)}" maxlength="80"></div>
       </div>
+      <div class="row-2">
+        <div class="field"><label>플라워 샤워 방식</label>${pillGroupHtml('showerType', ['기계', '수동', '없음'], h.showerType)}</div>
+        <div class="field"><label>플라워 샤워 비용</label><div class="input-unit"><input type="number" data-k="showerFee" placeholder="0" value="${esc(h.showerFee)}"><span class="unit">만원</span></div></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>축가 · 축사 지원 (음원 접수)</label><input type="text" data-k="songSupport" placeholder="예: 1주 전 이메일 / USB" value="${esc(h.songSupport)}" maxlength="80"></div>
+        <div class="field"><label>사회자 (제공/외부 반입/비용)</label><input type="text" data-k="mcInfo" placeholder="예: 전문사회 30만 / 지인 가능" value="${esc(h.mcInfo)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>식순 변경 (가능/추가 시간)</label><input type="text" data-k="orderChange" placeholder="예: 가능, 추가비용 없음" value="${esc(h.orderChange)}" maxlength="80"></div>
+        <div class="field"><label>행진 · 퇴장 연출 (종류/비용)</label><input type="text" data-k="marchEffect" placeholder="예: 버블/스모그 무료" value="${esc(h.marchEffect)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>행진 · 퇴장곡</label>${pillGroupHtml('marchMusic', ['제공', '개인 준비'], h.marchMusic)}</div>
+        <div class="field"><label>엘리베이터 가능 대수</label><div class="input-unit"><input type="number" data-k="elev" placeholder="4" value="${esc(h.elev)}"><span class="unit">대</span></div></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>포토테이블</label>${pillGroupHtml('photoTbl', ['무료', '유료'], h.photoTbl)}</div>
+        <div class="field"><label>포토테이블 위치 · 액자 수</label><input type="text" data-k="photoTblDetail" placeholder="예: 로비 우측, 액자 6개" value="${esc(h.photoTblDetail)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>포토부스 (가능/사용료/위치)</label><input type="text" data-k="photoBooth" placeholder="예: 로비 가능, 별도 비용 없음" value="${esc(h.photoBooth)}" maxlength="80"></div>
+        <div class="field"><label>홀 패키지 필수 여부</label>${pillGroupHtml('pkgReq', ['선택', '골든타임 필수', '전시간 필수'], h.pkgReq)}</div>
+      </div>
+      <div class="field"><label>필수 제휴업체 (지정 업체/선택권)</label><input type="text" data-k="requiredVendors" placeholder="예: 드레스(디어비바)·원판(디보션) 등" value="${esc(h.requiredVendors)}" maxlength="140"></div>
       <div class="field">
         <label>대관료 포함 항목 (복수 선택)</label>
         <div class="pill-group" id="incGroup">
@@ -927,80 +1031,108 @@ function renderHallDetail(h) {
       </div>
     </div>
 
-    <div class="card" id="s_lobby">
-      <h3>3. 로비 · 신부대기실</h3>
+    <div class="card" id="s_wait">
+      <h3>5. 대기실 · 혼주실</h3>
+      <div class="row-2">
+        <div class="field"><label>신부대기실 → 홀 동선</label>${pillGroupHtml('brideConn', ['연결', '분리'], h.brideConn)}</div>
+        <div class="field"><label>신부대기실 크기 · 분위기</label>${pillGroupHtml('brideMood', ['넓음', '중간', '작음'], h.brideMood)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>신부대기실 꽃장식</label>${pillGroupHtml('brideFlower', ['기본 포함', '추가금'], h.brideFlower)}</div>
+        <div class="field"><label>전용 화장실</label>${pillGroupHtml('brideWc', ['있음', '없음'], h.brideWc)}</div>
+      </div>
+      <div class="field"><label>대기실 부대시설 (화장실/소파/테이블/음료)</label><input type="text" data-k="brideAmenity" placeholder="예: 소파 넉넉, 다과 제공" value="${esc(h.brideAmenity)}" maxlength="100"></div>
       <div class="row-2">
         <div class="field"><label>로비 크기</label>${pillGroupHtml('lobbySize', ['넓음', '보통', '좁음'], h.lobbySize)}</div>
         <div class="field"><label>화환 반입</label>${pillGroupHtml('wreath', ['가능', '불가'], h.wreath)}</div>
       </div>
+      <div class="field"><label>축의대 위치</label><input type="text" data-k="chukPos" placeholder="동선 겹침 확인" value="${esc(h.chukPos)}" maxlength="80"></div>
       <div class="row-2">
-        <div class="field"><label>축의대 위치</label><input type="text" data-k="chukPos" placeholder="동선 겹침 확인" value="${esc(h.chukPos)}" maxlength="80"></div>
-        <div class="field"><label>포토테이블</label>${pillGroupHtml('photoTbl', ['무료', '유료'], h.photoTbl)}</div>
+        <div class="field"><label>혼주대기실 · 탈의실</label>${pillGroupHtml('parentLocker', ['있음', '없음'], h.parentLocker)}</div>
+        <div class="field"><label>혼주 · 가족 짐 보관 (보관함/공간)</label><input type="text" data-k="familyStorage" placeholder="예: 개별 사물함 20개" value="${esc(h.familyStorage)}" maxlength="80"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>대기실→홀 연결</label>${pillGroupHtml('brideConn', ['연결', '분리'], h.brideConn)}</div>
-        <div class="field"><label>전용 화장실</label>${pillGroupHtml('brideWc', ['있음', '없음'], h.brideWc)}</div>
-      </div>
-      <div class="field"><label>신부대기실 분위기·크기</label>${pillGroupHtml('brideMood', ['화사함', '고급스러움', '아늑함', '좁은 편'], h.brideMood)}</div>
-    </div>
-
-    <div class="card" id="s_meal">
-      <h3>4. 연회장 · 식사 · 시식</h3>
-      <div class="row-2">
-        <div class="field"><label>연회장 분리</label>${pillGroupHtml('banquetSolo', ['단독 사용', '홀별 분리', '동시 사용'], h.banquetSolo)}</div>
-        <div class="field"><label>홀↔연회장 동선</label>${pillGroupHtml('banquetMove', ['같은 층', '다른 층', '다른 건물'], h.banquetMove)}</div>
+        <div class="field"><label>혼주 헤어 · 메이크업</label>${pillGroupHtml('parentMake', ['가능', '불가'], h.parentMake)}</div>
+        <div class="field"><label>혼주 메이크업 비용 · 시간</label><input type="text" data-k="parentMakeDetail" placeholder="예: 1인 22만, 2시간 전" value="${esc(h.parentMakeDetail)}" maxlength="80"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>성인 식대 (1인)</label><div class="input-unit"><input type="number" data-k="mealAdult" placeholder="55000" value="${esc(h.mealAdult)}"><span class="unit">원</span></div></div>
-        <div class="field"><label>소인 식대 (1인)</label><div class="input-unit"><input type="number" data-k="mealChild" placeholder="25000" value="${esc(h.mealChild)}"><span class="unit">원</span></div></div>
+        <div class="field"><label>혼주 한복 · 예복 대여</label><input type="text" data-k="hanbokRent" placeholder="가능 여부 / 제휴·외부 반입" value="${esc(h.hanbokRent)}" maxlength="100"></div>
+        <div class="field"><label>컨시어지(도우미) 인원 · 비용</label><input type="text" data-k="helperFee" placeholder="예: 1명 무료 포함 / 유료 20만" value="${esc(h.helperFee)}" maxlength="100"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>식대 인상 조건</label>${pillGroupHtml('mealFixed', ['금액 고정', '인상 가능'], h.mealFixed)}</div>
-        <div class="field"><label>주류·음료</label>${pillGroupHtml('drinkInc', ['포함', '별도'], h.drinkInc)}</div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>식사 형태</label>${pillGroupHtml('mealType', ['뷔페', '한상차림', '코스'], h.mealType)}</div>
-        <div class="field"><label>시식 무료 인원</label><div class="input-unit"><input type="number" data-k="tastingFree" placeholder="4" value="${esc(h.tastingFree)}"><span class="unit">명</span></div></div>
+        <div class="field"><label>스드메 제휴 · 반입료</label><input type="text" data-k="sdmInfo" placeholder="스튜디오·드레스·메이크업 / 반입료" value="${esc(h.sdmInfo)}" maxlength="120"></div>
+        <div class="field"><label>혼구 용품 제공 (장갑·방명록 등)</label><input type="text" data-k="weddingSupplies" placeholder="기본 제공 항목" value="${esc(h.weddingSupplies)}" maxlength="100"></div>
       </div>
     </div>
 
-    <div class="card" id="s_cost">
-      <h3>5. 보증인원 · 숨은 비용 · 외부 반입</h3>
+    <div class="card" id="s_ops">
+      <h3>6. 연회 · 운영 인력</h3>
       <div class="row-2">
-        <div class="field"><label>최소 보증인원</label><div class="input-unit"><input type="number" data-k="guarMin" placeholder="250" value="${esc(h.guarMin)}"><span class="unit">명</span></div></div>
-        <div class="field"><label>보증인원 조정</label><input type="text" data-k="guarChange" placeholder="예: 14일 전까지 하향 가능" value="${esc(h.guarChange)}" maxlength="100"></div>
+        <div class="field"><label>축의금 보관 (보안/금고/전달)</label><input type="text" data-k="giftSafe" placeholder="예: 금고 대여, 종료 후 인계" value="${esc(h.giftSafe)}" maxlength="100"></div>
+        <div class="field"><label>답례품 제공 (여부/금액)</label><input type="text" data-k="returnGift" placeholder="예: 자체 준비 / 제휴 할인" value="${esc(h.returnGift)}" maxlength="100"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>홀 패키지 필수 여부</label>${pillGroupHtml('pkgReq', ['선택', '골든타임 필수', '전시간 필수'], h.pkgReq)}</div>
-        <div class="field"><label>외부 스냅·DVD·사회</label>${pillGroupHtml('extAllow', ['반입 가능', '반입비 있음', '반입 불가'], h.extAllow)}</div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>반입비 / 도우미비</label><input type="text" data-k="extFee" placeholder="예: 반입비 20만 / 도우미 포함" value="${esc(h.extFee)}" maxlength="100"></div>
-        <div class="field"><label>폐백실 · 수모비</label><input type="text" data-k="pyebaek" placeholder="예: 생략 / 유료 20만" value="${esc(h.pyebaek)}" maxlength="100"></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>혼주 메이크업</label>${pillGroupHtml('parentMake', ['가능', '불가'], h.parentMake)}</div>
-        <div class="field"><label>혼주 락커·탈의실</label>${pillGroupHtml('parentLocker', ['있음', '없음'], h.parentLocker)}</div>
+        <div class="field"><label>행사 중 사고 · 분실 대응</label><input type="text" data-k="incidentInfo" placeholder="담당자 / 보상 안내" value="${esc(h.incidentInfo)}" maxlength="100"></div>
+        <div class="field"><label>예식 종료 후 정리 (회수/철수)</label><input type="text" data-k="cleanupInfo" placeholder="꽃·소품 회수, 철수 시간" value="${esc(h.cleanupInfo)}" maxlength="100"></div>
       </div>
     </div>
 
-    <div class="card" id="s_rule">
-      <h3>6. 견적 · 결제 · 계약 규정</h3>
+    <div class="card" id="s_media">
+      <h3>7. 연회장 사진 · 영상</h3>
       <div class="row-2">
-        <div class="field"><label>대관료</label><div class="input-unit"><input type="number" data-k="fee" placeholder="300" value="${esc(h.fee)}"><span class="unit">만원</span></div></div>
-        <div class="field"><label>부가세·봉사료</label>${pillGroupHtml('vatInc', ['포함', '별도'], h.vatInc)}</div>
+        <div class="field"><label>영상 · DVD (필수/선택/비용)</label><input type="text" data-k="dvdInfo" placeholder="예: 선택 / 외부 반입 가능" value="${esc(h.dvdInfo)}" maxlength="100"></div>
+        <div class="field"><label>원판 · 스냅 (필수/선택/비용)</label><input type="text" data-k="snapInfo" placeholder="예: 필수 / 110만원" value="${esc(h.snapInfo)}" maxlength="100"></div>
       </div>
       <div class="row-2">
-        <div class="field"><label>가계약금 · 환불</label><input type="text" data-k="preDeposit" placeholder="예: 30만 / 7일 환불" value="${esc(h.preDeposit)}" maxlength="100"></div>
-        <div class="field"><label>현금영수증·카드가</label>${pillGroupHtml('cardSame', ['동일·가능', '차이 있음'], h.cardSame)}</div>
+        <div class="field"><label>앨범 · 원본 제공 (보정/수령 시기)</label><input type="text" data-k="albumInfo" placeholder="원본 파일·보정본·수령 시기" value="${esc(h.albumInfo)}" maxlength="100"></div>
+        <div class="field"><label>외부 업체 반입 (아이폰 스냅/영상)</label>${pillGroupHtml('extAllow', ['반입 가능', '반입비 있음', '반입 불가'], h.extAllow)}</div>
       </div>
-      <div class="field"><label>당일 계약 혜택</label><input type="text" data-k="benefit" placeholder="식대 할인, 플라워샤워 서비스 등" value="${esc(h.benefit)}" maxlength="160"></div>
-      <div class="field"><label>위약금 · 천재지변 · 특약 문서화</label><input type="text" data-k="cancelRule" placeholder="변경 가능 횟수, 계약서 특약 기재 여부" value="${esc(h.cancelRule)}" maxlength="160"></div>
+      <div class="field"><label>외부 업체 반입료 · 조건 메모</label><input type="text" data-k="extFee" placeholder="예: 예도비 45 / 아이폰 스냅 반입비 없음" value="${esc(h.extFee)}" maxlength="120"></div>
+    </div>
+
+    <div class="card" id="s_traffic">
+      <h3>8. 교통 및 주차</h3>
+      <div class="field"><label>주소 · 대중교통 (지하철·버스 접근성)</label><input type="text" data-k="transit" placeholder="역 도보 시간 등" value="${esc(h.transit)}" maxlength="120"></div>
+      <div class="row-2">
+        <div class="field"><label>셔틀버스 유무</label>${pillGroupHtml('shuttle', ['있음', '없음'], h.shuttle)}</div>
+        <div class="field"><label>배차 간격</label><div class="input-unit"><input type="number" data-k="shuttleMin" placeholder="10" value="${esc(h.shuttleMin)}"><span class="unit">분</span></div></div>
+      </div>
+      <div class="field"><label>셔틀 탑승지</label><input type="text" data-k="shuttleStop" placeholder="예: 동대구역 2번 출구" value="${esc(h.shuttleStop)}" maxlength="80"></div>
+      <div class="row-2">
+        <div class="field"><label>주차 가능 총 대수</label><div class="input-unit"><input type="number" data-k="parking" placeholder="300" value="${esc(h.parking)}"><span class="unit">대</span></div></div>
+        <div class="field"><label>자체 / 외부 주차장</label>${pillGroupHtml('parkingExt', ['있음', '없음'], h.parkingExt)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>주차장 단독 여부</label>${pillGroupHtml('parkingSolo', ['단독', '공동 이용'], h.parkingSolo)}</div>
+        <div class="field"><label>하객 차량 등록</label>${pillGroupHtml('carReg', ['별도 등록', '자동·불필요'], h.carReg)}</div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>무료 주차 시간 (하객)</label><div class="input-unit"><input type="number" data-k="freePark" placeholder="2" value="${esc(h.freePark)}"><span class="unit">시간</span></div></div>
+        <div class="field"><label>혼주 · 신랑신부 무료 주차</label><input type="text" data-k="freeParkNote" placeholder="예: 종일 무료" value="${esc(h.freeParkNote)}" maxlength="80"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>초과 주차 요금 (시간당/정산)</label><input type="text" data-k="overParkFee" placeholder="예: 10분당 500원" value="${esc(h.overParkFee)}" maxlength="80"></div>
+        <div class="field"><label>혼주 주차 (전용 자리/발렛)</label><input type="text" data-k="parentPark" placeholder="예: 전용 4대, 발렛 가능" value="${esc(h.parentPark)}" maxlength="80"></div>
+      </div>
+      <div class="field"><label>전세버스 주차</label>${pillGroupHtml('busPark', ['가능', '불가'], h.busPark)}</div>
+    </div>
+
+    <div class="card" id="s_etc">
+      <h3>9. 기타 · 특약</h3>
+      <div class="field"><label>구두 협의 서비스 특약 기입</label><input type="text" data-k="contractDoc" placeholder="계약서에 꼭 적을 구두 약속" value="${esc(h.contractDoc)}" maxlength="160"></div>
+      <div class="row-2">
+        <div class="field"><label>추가 할인 · 혜택</label><input type="text" data-k="extraBenefit" placeholder="지인 소개/박람회 할인 등" value="${esc(h.extraBenefit)}" maxlength="120"></div>
+        <div class="field"><label>폐백실 여부 · 수모비</label><input type="text" data-k="pyebaek" placeholder="예: 생략 / 유료 20만" value="${esc(h.pyebaek)}" maxlength="100"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>리뉴얼 여부</label><input type="text" data-k="renewalInfo" placeholder="예: 2025년 리모델링 완료" value="${esc(h.renewalInfo)}" maxlength="100"></div>
+        <div class="field"><label>홀 패키지 여부</label><input type="text" data-k="hallPackage" placeholder="예: 스드메 결합 조건" value="${esc(h.hallPackage)}" maxlength="100"></div>
+      </div>
       <div class="field"><label>투어 총평 메모</label><textarea data-k="memo" placeholder="느낌, 장단점 자유롭게 기록" maxlength="1000"></textarea></div>
     </div>
 
     <div class="card" id="s_score">
-      <h3 id="scoreTitle">7. 내 점수 (★ ${avgScore(h)}) &amp; 예상 견적</h3>
+      <h3 id="scoreTitle">10. 내 점수 (★ ${avgScore(h)}) &amp; 예상 견적</h3>
       ${SCORE_KEYS.map(([k, lbl]) => `
         <div class="star-row">
           <span class="star-lbl">${esc(lbl)}</span>
@@ -1086,7 +1218,7 @@ function renderHallDetail(h) {
         saveHall(h);
         st.querySelectorAll('.star-btn').forEach(x => x.classList.toggle('active', parseInt(x.dataset.sv, 10) === h.scores[sk]));
         const title = document.getElementById('scoreTitle');
-        if (title) title.textContent = `7. 내 점수 (★ ${avgScore(h)}) & 예상 견적`;
+        if (title) title.textContent = `10. 내 점수 (★ ${avgScore(h)}) & 예상 견적`;
       };
     });
   });
@@ -1174,13 +1306,23 @@ function renderCompare() {
   }
   const rows = [
     ['내 평점', h => `★ ${avgScore(h)}`],
-    ['예식 간격', h => h.interval ? `${esc(h.interval)}분` : '-'],
-    ['홀 분위기', h => esc(h.mood) || '-'],
-    ['좌석 수', h => h.seats ? `${esc(h.seats)}석` : '-'],
-    ['주차 대수', h => h.parking ? `${esc(h.parking)}대` : '-'],
+    ['상담일 / 가능일', h => [h.date, h.availDates].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['예식 형태 / 간격', h => [h.ceremonyStyle, h.interval ? `${h.interval}분` : ''].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['홀 분위기 / 좌석', h => [h.mood, h.seats ? `${h.seats}석` : ''].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['견적 유효기간', h => esc(h.quoteValid) || '-'],
     ['대관료', h => h.fee ? `${esc(h.fee)}만원` : '-'],
-    ['성인 식대', h => h.mealAdult ? `${Number(h.mealAdult).toLocaleString('ko-KR')}원` : '-'],
+    ['성인 / 아동 식대', h => [h.mealAdult ? `${Number(h.mealAdult).toLocaleString('ko-KR')}원` : '', h.mealChild ? `아동 ${Number(h.mealChild).toLocaleString('ko-KR')}원` : ''].filter(Boolean).join(' / ') || '-'],
     ['최소 보증', h => h.guarMin ? `${esc(h.guarMin)}명` : '-'],
+    ['식대 정산', h => [h.mealSettle, h.mealSplit].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['연회장', h => [h.banquetSolo, h.banquetMove].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['결제 / 현금영수증', h => [h.payMethod, h.cashReceipt ? `현영 ${h.cashReceipt}` : ''].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['꽃장식', h => [h.flowerType, h.flowerFee ? `+${h.flowerFee}만` : ''].filter(Boolean).map(esc).join(' ') || '-'],
+    ['필수 제휴', h => esc(h.requiredVendors || h.pkgReq) || '-'],
+    ['외부 반입', h => [h.extAllow, h.extFee].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['주차', h => [h.parking ? `${h.parking}대` : '', h.parkingSolo, h.freePark ? `무료 ${h.freePark}h` : ''].filter(Boolean).map(esc).join(' · ') || '-'],
+    ['초과 주차 요금', h => esc(h.overParkFee) || '-'],
+    ['리뉴얼', h => esc(h.renewalInfo) || '-'],
+    ['특약 기입', h => esc(h.contractDoc) || '-'],
     ['예상 총견적', h => { const e = calcEstimate(h); return e.total ? fmtMan(e.total) : '-'; }],
     ['축의금 대비', h => {
       const e = calcEstimate(h);
